@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>污水厂加药加氯间 · 2.5D 组态 HMI</title>
+<style>
+:root {
+  --navy: #12346b;
+  --ink: #1b3460;
+  --ink-2: #4a5d7a;
+  --blue: #1d6ee6;
+  --blue-d: #0b4fc0;
+  --line: #d7e3f1;
+  --panel: rgba(255, 255, 255, 0.88);
+  --bg: #e4edf6;
+  --ok: #17955d;
+  --warn: #d97706;
+  --danger: #d23a3f;
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --num: "DIN Alternate", "Bahnschrift", "Consolas", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; font-family: var(--font); color: var(--ink); }
+button { font-family: inherit; }
+
+#viewport { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 30%, #f1f6fc, #dbe6f2); }
+#screen {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  transform-origin: 0 0; overflow: hidden;
+  background: linear-gradient(180deg, #eaf2fa 0%, #e4edf6 48%, #dde8f3 100%);
+}
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; outline: none; }
+#labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+
+/* ---------------- 顶栏 ---------------- */
+#header {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 74px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.74) 72%, rgba(255,255,255,0) 100%);
+  z-index: 5;
+}
+.hd-left { display: flex; align-items: center; gap: 12px; padding-left: 24px; width: 650px; }
+.brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #2a7ff0, #0b4fc0); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 3px 8px rgba(16,80,190,.25); }
+.brand-txt { display: flex; align-items: center; line-height: 1; }
+.brand-txt b { font: 700 17px/1 var(--num); letter-spacing: .8px; color: var(--navy); }
+.brand-txt b span { margin-left: 4px; font-weight: 600; color: var(--blue); }
+.brand-txt em { position: relative; margin-left: 10px; padding-left: 10px; font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--ink-2); }
+.brand-txt em::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 14px; margin-top: -7px; background: #b9c8dc; }
+.hd-sep { flex: none; width: 1px; height: 30px; background: linear-gradient(#0000, #9db4d3, #0000); }
+.plc-group { display: flex; gap: 8px; white-space: nowrap; }
+.plc {
+  display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 4px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; font-size: 12px; color: var(--ink-2);
+  box-shadow: 0 2px 6px rgba(30,80,150,.08);
+}
+.plc b { font-size: 11px; color: #fff; background: linear-gradient(#2c7be5, #1557c2); border-radius: 10px; padding: 2px 8px; font-weight: 600; }
+.plc .dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 3px rgba(229,72,77,.18); }
+.plc.ok .dot { background: #22b573; box-shadow: 0 0 0 3px rgba(34,181,115,.2); }
+.plc.ok span { color: var(--ok); font-weight: 600; }
+.plc span { color: var(--danger); font-weight: 600; }
+.plc.cpu b { background: linear-gradient(#5a6f8f, #3b4e6c); }
+.cpu-bar { width: 44px; height: 8px; border-radius: 4px; background: #e6edf5; overflow: hidden; }
+.cpu-bar i { display: block; height: 100%; background: linear-gradient(90deg, #22b573, #7bd88f); border-radius: 4px; transition: width .4s; }
+
+.hd-title { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+.title-plate {
+  position: relative; width: 660px; height: 62px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #2a7ff0 0%, #0f55c8 55%, #0a43a8 100%);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  box-shadow: inset 0 -2px 0 rgba(255,255,255,.4);
+}
+.title-plate::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: 3px; height: 2px;
+  background: linear-gradient(90deg, transparent, #8fe3ff, #ffffff, #8fe3ff, transparent);
+}
+.title-plate h1 {
+  position: relative; margin: 0; color: #fff; font-size: 27px; font-weight: 700; letter-spacing: 3px;
+  text-shadow: 0 2px 6px rgba(0,30,90,.45);
+}
+.hd-right { display: flex; align-items: center; gap: 12px; padding-right: 26px; width: 650px; justify-content: flex-end; }
+.q-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 14px;
+  background: rgba(255,255,255,.92); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-2);
+}
+.q-badge b { color: var(--blue-d); }
+.hd-time { font-family: var(--num); font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: .5px; }
+.hd-user {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: 16px; background: rgba(255,255,255,.92); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: var(--ink);
+}
+
+/* ---------------- 导航栏 ---------------- */
+#nav {
+  position: absolute; left: 14px; right: 14px; top: 76px; height: 42px; z-index: 5;
+  display: flex; align-items: center; gap: 4px; padding: 0 8px;
+  background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.95); border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(40,90,160,.10); backdrop-filter: blur(8px);
+}
+#nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; height: 32px;
+  border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; user-select: none; white-space: nowrap; transition: all .15s;
+}
+#nav a:hover { background: rgba(29,110,230,.08); color: var(--blue-d); }
+#nav a.active { background: linear-gradient(180deg, #2a7ff0, #1258cc); color: #fff; box-shadow: 0 2px 8px rgba(18,88,204,.28); }
+.nav-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.switch { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; margin-right: 4px; }
+.switch input { display: none; }
+.switch i { position: relative; width: 38px; height: 20px; border-radius: 10px; background: #cbd5e1; transition: background .2s; }
+.switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.switch input:checked + i { background: #22b573; }
+.switch input:checked + i::after { transform: translateX(18px); }
+.tool-btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px;
+  border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.tool-btn:hover { border-color: var(--blue); color: var(--blue); }
+.tool-btn.warn { color: #b91c1c; border-color: #fecaca; background: #fff5f5; }
+.tool-btn.warn:hover { background: #fee2e2; }
+.tool-btn.primary { background: linear-gradient(180deg, #2a7ff0, #1258cc); color: #fff; border-color: transparent; }
+.tool-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------- 玻璃面板与图例 ---------------- */
+.glass {
+  background: var(--panel); border: 1px solid rgba(255,255,255,.95); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(24,58,110,.12); backdrop-filter: blur(10px);
+}
+.card-hd { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--navy); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.hd-ico { width: 22px; height: 22px; border-radius: 6px; background: rgba(29,110,230,.12); color: var(--blue); display: grid; place-items: center; }
+.hd-ico.red { background: rgba(229,72,77,.14); color: var(--danger); }
+.hd-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+
+#legend-wrap {
+  position: absolute; left: 18px; top: 130px; z-index: 4; display: flex; flex-direction: column; gap: 8px;
+}
+.legend-bar {
+  padding: 7px 14px; display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: var(--ink);
+}
+.lg-title { color: var(--ink-2); font-weight: 700; padding-right: 6px; border-right: 1px solid var(--line); }
+.legend-bar span { display: inline-flex; align-items: center; gap: 5px; }
+.legend-bar i { width: 14px; height: 5px; border-radius: 3px; background: var(--c); display: inline-block; }
+.legend-bar i.dot { width: 9px; height: 9px; border-radius: 50%; }
+
+/* ---------------- 右上运行参数卡 ---------------- */
+#param-card { position: absolute; right: 18px; top: 130px; width: 392px; padding: 12px 14px; z-index: 4; }
+#param-card .fold { margin-left: auto; width: 26px; height: 26px; border-radius: 13px; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; }
+#param-card .fold svg { width: 16px; height: 16px; fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+#param-card.collapsed .fold svg { transform: rotate(180deg); }
+#param-card.collapsed .param-body { display: none; }
+.ptable { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.ptable td { padding: 5px 4px; border-bottom: 1px dashed #e2ecf6; }
+.ptable td.k { color: var(--ink-2); font-weight: 600; }
+.ptable td.v { text-align: right; font-family: var(--num); font-weight: 700; color: var(--navy); }
+.ptable .val { display: inline-block; min-width: 56px; padding: 2px 7px; border-radius: 4px; background: #142a4f; color: #7ce8ff; text-align: right; font-size: 13px; }
+.ptable .val.warn { background: #78350f; color: #fde68a; }
+.ptable .val.alarm { background: #7f1d1d; color: #fecaca; }
+.ptable .unit { margin-left: 5px; font-size: 11px; color: var(--ink-2); font-weight: 600; width: 38px; display: inline-block; text-align: left; }
+#trend-box { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.trend-hd { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+#trendChart { width: 100%; height: 132px; }
+
+/* ---------------- 设备详情卡 ---------------- */
+#detail-card {
+  position: absolute; top: 130px; left: 18px; width: 368px; max-height: 730px; overflow-y: auto;
+  padding: 14px; z-index: 6;
+}
+#detail-card.on-right { left: auto; right: 18px; top: 530px; max-height: 330px; }
+.det-hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.det-tag { padding: 2px 8px; border-radius: 5px; background: #e0edff; color: var(--blue-d); font: 700 12px var(--num); }
+.det-title { font-size: 15px; font-weight: 700; color: var(--navy); flex: 1; }
+.det-pill { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.det-pill.ok { background: #dcfce7; color: #15803d; }
+.det-pill.fault { background: #fee2e2; color: #b91c1c; }
+.det-pill.off { background: #e2e8f0; color: #475569; }
+.det-close { border: 0; background: transparent; font-size: 18px; color: var(--ink-2); cursor: pointer; line-height: 1; }
+.det-sec { margin-top: 10px; }
+.det-sec-title { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.dev-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px;
+  border-radius: 7px; background: rgba(241,246,252,.85); border: 1px solid var(--line); margin-bottom: 6px; font-size: 12px;
+}
+.dev-row b { color: var(--navy); font-family: var(--num); }
+.dev-ops { display: flex; gap: 4px; }
+.mini-btn {
+  height: 24px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--line); background: #fff;
+  font-size: 11px; font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.mini-btn.on { background: var(--blue); color: #fff; border-color: transparent; }
+.mini-btn.run { background: #16a34a; color: #fff; border-color: transparent; }
+.mini-btn.rst { background: #dc2626; color: #fff; border-color: transparent; }
+.mini-btn:disabled { opacity: .45; cursor: not-allowed; }
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+.spec-item { padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,.7); border: 1px solid #e4edf6; }
+.spec-item span { display: block; font-size: 11px; color: var(--ink-2); }
+.spec-item b { color: var(--navy); }
+.lock-note { margin-top: 8px; padding: 7px 9px; border-radius: 6px; background: #fffbeb; border: 1px solid #fde68a; font-size: 11px; color: #92400e; line-height: 1.5; }
+
+/* ---------------- 左下视角条 & 底部报警区 ---------------- */
+#views {
+  position: absolute; left: 18px; bottom: 204px; z-index: 4; padding: 0 12px; height: 40px;
+  display: flex; align-items: center; gap: 7px;
+}
+#views button {
+  height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff;
+  font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap;
+}
+#views button.on { color: #fff; border-color: transparent; background: linear-gradient(180deg, #2f86f6, #0f5bd3); }
+
+#footer {
+  position: absolute; left: 18px; right: 18px; bottom: 14px; height: 178px; z-index: 4;
+  display: grid; grid-template-columns: 1fr 340px; gap: 14px;
+}
+.panel { padding: 10px 14px; display: flex; flex-direction: column; min-height: 0; }
+.badge { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; background: #e5484d; color: #fff; font: 700 12px var(--num); }
+.atable { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+.atable th { text-align: left; color: var(--ink-2); font-weight: 700; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.atable td { padding: 5px 6px; border-bottom: 1px dashed #e6eef7; color: var(--ink); }
+.atable td.empty { text-align: center; color: var(--ink-2); padding: 18px; }
+.atable tr { cursor: pointer; }
+.atable tr:hover td { background: rgba(29,110,230,.05); }
+.statusbar { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+.sb-warn { display: inline-flex; align-items: center; gap: 6px; color: var(--danger); font-weight: 600; }
+.sb-warn.ok { color: var(--ok); }
+.sb-warn .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.q-btn {
+  height: 36px; border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--navy);
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s;
+}
+.q-btn:hover { border-color: var(--blue); color: var(--blue); background: #f4f8ff; }
+
+/* ---------------- 三维投影标签 ---------------- */
+.lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
+.lbl.name {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px;
+  background: linear-gradient(180deg, rgba(22,74,162,.92), rgba(14,51,118,.94));
+  color: #fff; font-size: 13px; font-weight: 700; border: 1px solid rgba(135,197,255,.55);
+  box-shadow: 0 4px 12px rgba(10,35,80,.24);
+}
+.lbl.name.sm { font-size: 12px; padding: 3px 8px; }
+.lbl.name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22e58a; box-shadow: 0 0 6px #22e58a; }
+.lbl.name.st-fault::before { background: #ff4d4f; box-shadow: 0 0 8px #ff4d4f; animation: blink .7s infinite; }
+.lbl.name.st-off::before { background: #94a3b8; box-shadow: none; }
+@keyframes blink { 50% { opacity: .3; } }
+
+.lbl.tag {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 5px;
+  background: rgba(16, 36, 68, .88); color: #fff; border: 1px solid rgba(97,201,255,.45);
+  font: 700 12px var(--num); box-shadow: 0 3px 10px rgba(0,0,0,.22);
+}
+.lbl.tag .ic { color: #7ce8ff; font-size: 11px; }
+.lbl.tag .v { color: #ffffff; }
+.lbl.tag .u { color: #9ec5eb; font-size: 11px; }
+.lbl.tag.warn { border-color: #f59e0b; background: rgba(120, 53, 15, .92); }
+.lbl.tag.alarm { border-color: #ef4444; background: rgba(127, 29, 29, .94); }
+
+.lbl.pump {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 10px;
+  background: rgba(255,255,255,.92); border: 1px solid #cbd5e1; color: var(--ink); font: 700 11px var(--num);
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+.lbl.pump::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+.lbl.pump.run::before { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+.lbl.pump.fault::before { background: #dc2626; animation: blink .7s infinite; }
+
+.lbl.flow {
+  padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,.88); border: 1px solid var(--line);
+  color: var(--navy); font-size: 11px; font-weight: 700;
+}
+#screen.far .lbl.pump, #screen.far .lbl.flow, #screen.far .lbl.tag.sec { display: none !important; }
+
+/* ---------------- 全屏仅场景 / 提示 ---------------- */
+#fs-exit {
+  display: none; position: absolute; right: 22px; top: 18px; z-index: 30; height: 34px; padding: 0 14px;
+  border-radius: 17px; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.78);
+  font: 700 13px var(--font); color: var(--ink); cursor: pointer; align-items: center; gap: 6px; opacity: .75;
+}
+#fs-exit:hover { opacity: 1; }
+#fs-exit svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+#screen.only #fs-exit { display: inline-flex; }
+#screen.only #header, #screen.only #nav, #screen.only #footer, #screen.only #legend-wrap, #screen.only #param-card, #screen.only #views, #screen.only #detail-card { display: none !important; }
+
+#tooltip {
+  position: absolute; display: none; pointer-events: none; z-index: 20; min-width: 190px;
+  padding: 9px 12px; border-radius: 8px; background: rgba(15, 34, 66, .93); color: #e2e8f0;
+  border: 1px solid rgba(97,201,255,.45); font-size: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.28);
+}
+#tooltip h4 { margin: 0 0 6px; font-size: 13px; color: #7ce8ff; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 4px; }
+#tooltip .r { display: flex; justify-content: space-between; gap: 14px; line-height: 1.6; }
+#toast {
+  position: absolute; left: 50%; top: 132px; transform: translateX(-50%); z-index: 25;
+  padding: 8px 18px; border-radius: 20px; background: rgba(15, 34, 66, .92); color: #fff;
+  font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="screen" :class="{ far: isFar, only: isOnlyScene }">
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+
+  <header id="header">
+    <div class="hd-left">
+      <div class="brand">
+        <div class="brand-mark">HD</div>
+        <div class="brand-txt"><b>HYDRO<span>SCADA</span></b><em>二期加药间</em></div>
+      </div>
+      <span class="hd-sep"></span>
+      <div class="plc-group">
+        <div class="plc" :class="{ ok: sim.demo }"><b>IOT2</b><i class="dot"></i><span>{{ sim.demo ? '通信正常' : '通信失败' }}</span></div>
+        <div class="plc cpu"><b>CPU</b><span class="cpu-bar"><i :style="{ width: cpuPct + '%' }"></i></span></div>
+      </div>
+    </div>
+    <div class="hd-title"><div class="title-plate"><h1>加药加氯间 · 2.5D 组态 HMI</h1></div></div>
+    <div class="hd-right">
+      <span class="q-badge">数据质量: <b>{{ sim.demo ? 'GOOD (演示仿真)' : 'BAD (离线)' }}</b></span>
+      <span class="hd-time">{{ clockText }}</span>
+      <span class="hd-user">工艺值守</span>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <a v-for="v in viewsList" :key="v.k" :class="{ active: activeView === v.k }" @click="flyView(v.k)">{{ v.label }}</a>
+    <div class="nav-tools">
+      <label class="switch"><input type="checkbox" v-model="sim.demo" @change="onDemoToggle"><i></i><span>演示数据</span></label>
+      <button id="btn-fault" class="tool-btn warn" @click="triggerFault">模拟异常</button>
+      <button id="btn-reset-fault" class="tool-btn" @click="resetFault">故障复位</button>
+      <button id="btn-reset" class="tool-btn" @click="flyView('all')">复位视角</button>
+      <button id="btn-fullscreen" class="tool-btn" @click="toggleFullscreen" title="全屏：只显示模型场景 (F)">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg><span>全屏</span>
+      </button>
+      <button id="btn-export" class="tool-btn primary" @click="exportPNG">导出PNG</button>
+    </div>
+  </nav>
+
+  <div id="legend-wrap">
+    <section class="glass legend-bar">
+      <span class="lg-title">管线图例</span>
+      <span><i style="--c:#f09a36"></i>乙酸钠(碳源)</span>
+      <span><i style="--c:#22b573"></i>除磷剂</span>
+      <span><i style="--c:#8b6cf6"></i>PAM溶液</span>
+      <span><i style="--c:#38bdf8"></i>次氯酸钠</span>
+      <span><i style="--c:#e07a5f"></i>复合载体</span>
+      <span><i style="--c:#94a3b8"></i>中水/冲洗</span>
+    </section>
+    <section class="glass legend-bar">
+      <span class="lg-title">设备状态</span>
+      <span><i class="dot" style="--c:#22e58a"></i>正常</span>
+      <span><i class="dot" style="--c:#ff4d4f"></i>故障报警</span>
+      <span><i class="dot" style="--c:#94a3b8"></i>通信离线</span>
+      <span style="color:var(--ink-2);margin-left:6px">点击 3D 设备查看台账与手/自动控制</span>
+    </section>
+  </div>
+
+  <section id="param-card" class="glass" :class="{ collapsed: paramCollapsed }">
+    <div class="card-hd">
+      <span class="hd-ico"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0 M12 18l4-6"/></svg></span>
+      <span>运行参数 · 药剂与水质联动</span>
+      <button class="fold" @click="toggleFold" title="收起 / 展开"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="param-body">
+      <table class="ptable">
+        <tbody>
+          <tr v-for="row in paramRows" :key="row.k">
+            <td class="k">{{ row.name }}</td>
+            <td class="v"><span class="val" :class="row.cls">{{ row.val }}</span><span class="unit">{{ row.unit }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="trend-box">
+        <div class="trend-hd"><span>投加流量 &amp; 高沉池正磷酸盐趋势</span><span>更新时间: {{ lastSeen }}</span></div>
+        <div id="trendChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detail-card" class="glass" v-if="selectedDevGroup" :class="{ 'on-right': detailOnRight }">
+    <div class="det-hd">
+      <span class="det-tag">{{ selectedDevGroup.tag }}</span>
+      <span class="det-title">{{ selectedDevGroup.title }}</span>
+      <span class="det-pill" :class="groupStateClass">{{ groupStateText }}</span>
+      <button class="det-close" @click="selectedDevGroup = null">×</button>
+    </div>
+    <div class="det-sec" v-if="selectedDevGroup.ids.length">
+      <div class="det-sec-title">设备控制（仅手动模式可启停）</div>
+      <div class="dev-row" v-for="id in selectedDevGroup.ids" :key="id">
+        <div>
+          <b>{{ devMeta[id].tag }}</b> {{ devMeta[id].name }}
+          <div style="font-size:11px;color:var(--ink-2)">{{ devPillText(id) }}</div>
+        </div>
+        <div class="dev-ops">
+          <button class="mini-btn" :class="{ on: devState[id].auto }" :disabled="!sim.demo" @click="toggleAuto(id)">{{ devState[id].auto ? '自动' : '手动' }}</button>
+          <button class="mini-btn" :class="{ run: devState[id].run }" :disabled="!sim.demo || devState[id].auto || devState[id].fault" @click="toggleRun(id)">{{ devState[id].run ? '停止' : '启动' }}</button>
+          <button class="mini-btn rst" v-if="devState[id].fault" :disabled="!sim.demo" @click="resetOneFault(id)">复位</button>
+        </div>
+      </div>
+    </div>
+    <div class="det-sec">
+      <div class="det-sec-title">实时测点</div>
+      <div class="spec-grid">
+        <div class="spec-item" v-for="r in selectedLiveRows" :key="r[0]">
+          <span>{{ r[0] }}</span><b>{{ r[1] }}</b>
+        </div>
+      </div>
+    </div>
+    <div class="det-sec" v-if="selectedSpecs.length">
+      <div class="det-sec-title">图纸铭牌参数（5加药间_t3.dwg）</div>
+      <div class="spec-grid">
+        <div class="spec-item" v-for="sp in selectedSpecs" :key="sp[0]">
+          <span>{{ sp[0] }}</span><b>{{ sp[1] }}</b>
+        </div>
+      </div>
+    </div>
+    <div class="lock-note" v-if="selectedLock"><b>联锁说明：</b>{{ selectedLock }}</div>
+  </section>
+
+  <section id="views" class="glass">
+    <span class="lg-title">分区视角</span>
+    <button v-for="v in viewsList" :key="v.k" :class="{ on: activeView === v.k }" @click="flyView(v.k)">{{ v.label }}</button>
+  </section>
+
+  <footer id="footer">
+    <section class="panel glass">
+      <div class="card-hd">
+        <span class="hd-ico red"><svg viewBox="0 0 24 24"><path d="M12 3l9 17H3z M12 10v4 M12 17v.5"/></svg></span>
+        <span>报警与联锁事件</span>
+        <span class="badge">{{ activeAlarmCount }}</span>
+        <span style="margin-left:auto;font-size:11px;color:var(--ink-2)">点击报警行确认</span>
+      </div>
+      <div style="overflow-y:auto;flex:1">
+        <table class="atable">
+          <thead><tr><th style="width:96px">日期</th><th style="width:84px">时间</th><th>事件与联锁信息</th><th style="width:80px">确认</th><th style="width:74px">状态</th></tr></thead>
+          <tbody>
+            <tr v-if="!displayAlarms.length"><td colspan="5" class="empty">暂无报警信息，加药各工段运行平稳</td></tr>
+            <tr v-for="a in displayAlarms" :key="a.id" @click="ackAlarm(a)">
+              <td>{{ a.date }}</td>
+              <td>{{ a.time }}</td>
+              <td :style="{ color: a.clr || a.l==='i' ? 'var(--ink)' : '#c62f34', fontWeight: 600 }">{{ a.text }}</td>
+              <td>{{ a.ack ? '已确认' : '未确认' }}</td>
+              <td>{{ a.clr ? '已恢复' : ({ a: '报警中', w: '预警', i: '信息' }[a.l]) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="statusbar">
+        <span class="sb-warn" :class="{ ok: sim.demo }"><i class="dot"></i><span>{{ sim.demo ? 'IOT2 边缘基站及各投加系统电控箱通信正常。' : '所有现场电控箱通信连接失败。' }}</span></span>
+        <span>数据更新时间: {{ lastSeen }}</span>
+      </div>
+    </section>
+    <section class="panel glass">
+      <div class="card-hd">
+        <span class="hd-ico"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/></svg></span>
+        <span>工况快捷演练</span>
+      </div>
+      <div class="quick-grid">
+        <button class="q-btn" @click="triggerFault">计量泵故障切换</button>
+        <button class="q-btn" @click="simulateLowLevel">储罐低液位预警</button>
+        <button class="q-btn" @click="resetFault">一键全部复位</button>
+        <button class="q-btn" @click="flyView('all')">回到全厂视角</button>
+      </div>
+      <div style="margin-top:auto;font-size:11px;color:var(--ink-2);line-height:1.5">
+        当前模式：<b>纯前端离线演示模式</b>（依据 <code>5加药间_t3.dwg</code> 及自控设备清册构建，未连接现场 PLC）。
+      </div>
+    </section>
+  </footer>
+
+  <button id="fs-exit" @click="toggleFullscreen"><svg viewBox="0 0 24 24"><path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5"/></svg>退出全屏</button>
+  <div id="tooltip" ref="tooltipEl"></div>
+  <div id="toast" :class="{ show: !!toastMsg }">{{ toastMsg }}</div>
+</div>
+</div>
+
+<script src="../../vendor/vue.global.prod.js"></script>
+<script src="../../vendor/echarts.min.js"></script>
+<script src="../../vendor/three.min.js"></script>
+<script src="../../vendor/OrbitControls.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  function safeInit(fn) {
+    try { fn(); } catch (err) { console.error('[safeInit]', err); }
+  }
+
+  function applyScale() {
+    const el = document.getElementById('screen');
+    if (!el) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.min(vw / 1920, vh / 1080);
+    el.style.transform = `translate(${(vw - 1920 * s) / 2}px, ${(vh - 1080 * s) / 2}px) scale(${s})`;
+  }
+  window.addEventListener('resize', applyScale);
+  applyScale();
+
+  const QS = new URLSearchParams(location.search);
+  const two = n => String(n).padStart(2, '0');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // ==================== 1. 台账与工艺仿真层（与画面解耦） ====================
+  const DEV = {};
+  const def = (id, o) => (DEV[id] = { id, ...o });
+  const pr = (a, b) => [a, b];
+
+  // 碳源投加系统 (JYAC03)
+  def('CS-TK1', { kind: 'tank', tag: 'CS-TK01', name: '1#乙酸钠储罐', spec: [pr('容积', '25 m³'), pr('材质', 'PE'), pr('液位计', '磁翻板+远传')], lock: '低液位 < 0.8m 联锁停碳源计量泵；配 De110 卸料与 De32 呼吸管' });
+  def('CS-TK2', { kind: 'tank', tag: 'CS-TK02', name: '2#乙酸钠储罐', spec: [pr('容积', '25 m³'), pr('材质', 'PE'), pr('液位计', '磁翻板+远传')], lock: '两罐并联供液，低液位报警 0.8m，高液位 3.8m' });
+  def('P-CS0', { kind: 'pump', tag: 'P-CS00', name: '乙酸钠卸料泵', spec: [pr('流量 / 扬程', '50 m³/h · 2 bar'), pr('功率', '7.5 kW')], lock: '罐车卸料用，储罐高高液位联锁停泵' });
+  ['1', '2', '3'].forEach(k => def('P-CS' + k, { kind: 'pump', tag: 'JY03-P' + k, name: '碳源计量泵', spec: [pr('型号', '机械隔膜计量泵'), pr('流量 / 压力', '0-120 L/h · 3 bar'), pr('功率', '0.25 kW (变频)')], lock: '2 用 1 备；De25 投加至生化池；故障自动切换备用泵' }));
+
+  // 除磷剂投加系统 (JYAC01)
+  def('PAC-TK1', { kind: 'tank', tag: 'PAC-TK01', name: '1#除磷剂储罐', spec: [pr('容积', '15 m³'), pr('材质', 'PE'), pr('搅拌器', '2.2 kW')], lock: '带搅拌器防沉淀；液位 < 0.7m 联锁停除磷计量泵' });
+  def('PAC-TK2', { kind: 'tank', tag: 'PAC-TK02', name: '2#除磷剂储罐', spec: [pr('容积', '15 m³'), pr('材质', 'PE'), pr('搅拌器', '2.2 kW')], lock: 'De50 放空管接至排水沟，液位远传至 JYAC01' });
+  def('P-PAC0', { kind: 'pump', tag: 'P-PAC00', name: '除磷剂卸料泵', spec: [pr('流量 / 扬程', '25 m³/h · 2 bar'), pr('功率', '4.0 kW')], lock: '就地/远程启停，高高液位联锁停泵' });
+  ['1', '2'].forEach(k => def('P-PAC' + k, { kind: 'pump', tag: 'JY01-P' + k, name: '除磷剂计量泵', spec: [pr('型号', '机械隔膜计量泵'), pr('流量 / 压力', '0-120 L/h · 3.5 bar'), pr('功率', '0.25 kW')], lock: '1 用 1 备；正磷酸盐反馈 + TP 补偿智控，De25 投加至高沉池' }));
+
+  // PAM 一体化制备与投加系统 (JYAC02)
+  def('PAM-SYS', { kind: 'tank', tag: 'PAM-SYS', name: 'PAM一体化制备装置', spec: [pr('制备能力', '2000 L/h'), pr('投加能力', '3.5 kg/h'), pr('配制浓度', '0.05%~0.4%')], lock: '三级搅拌熟化，配真空上料机与在线稀释装置 (DN32)' });
+  ['1', '2', '3'].forEach(k => def('P-PAM' + k, { kind: 'pump', tag: 'JY02-P' + k, name: 'PAM加药螺杆泵', spec: [pr('流量 / 压力', '1.0 m³/h · 3 bar'), pr('功率', '0.75 kW (变频)')], lock: '2 用 1 备；De40 PAM 管至高效沉淀池，低液位干转保护' }));
+
+  // 次氯酸钠投加系统 (JYAC04)
+  def('CL-TK1', { kind: 'tank', tag: 'CL-TK01', name: '1#次氯酸钠储罐', spec: [pr('容积', '6.0 m³'), pr('材质', 'PE'), pr('液位计', '磁翻板+远传')], lock: '低液位 < 0.6m 停加氯泵；De32 呼吸管引至室外' });
+  def('CL-TK2', { kind: 'tank', tag: 'CL-TK02', name: '2#次氯酸钠储罐', spec: [pr('容积', '6.0 m³'), pr('材质', 'PE'), pr('液位计', '磁翻板+远传')], lock: '避光防晒储罐，高液位 2.6m 报警' });
+  def('P-CL0', { kind: 'pump', tag: 'P-CL00', name: '次氯酸钠卸料泵', spec: [pr('流量 / 扬程', '12.5 m³/h · 2 bar'), pr('功率', '1.5 kW')], lock: '卸料防溢流联锁' });
+  ['1', '2'].forEach(k => def('P-CL' + k, { kind: 'pump', tag: 'JY04-P' + k, name: '次氯酸钠计量泵', spec: [pr('流量 / 压力', '0-120 L/h · 3 bar'), pr('功率', '0.25 kW (变频)')], lock: '1 用 1 备；De25 加氯管至紫外消毒渠，按出水余氯/流量复合闭环' }));
+
+  // 高浓度复合颗粒载体投加系统 (HPBAC02)
+  def('HPB-SILO', { kind: 'tank', tag: 'HPB-01', name: '复合颗粒载体撬装系统', spec: [pr('料仓容积', '10 m³'), pr('流量范围', '0-10000 L/h'), pr('投加管径', 'de63 至生化池')], lock: '含智能料仓真空上料、配药罐、搅拌器与加药泵一体撬装' });
+  ['1', '2'].forEach(k => def('P-HPB' + k, { kind: 'pump', tag: 'HPB-P' + k, name: '载体加药泵', spec: [pr('压力', '1.0 MPa'), pr('控制箱', 'HPBAC02')], lock: '1 用 1 备，自动轮换与故障切换' }));
+
+  const PUMPS = ['P-CS0', 'P-CS1', 'P-CS2', 'P-CS3', 'P-PAC0', 'P-PAC1', 'P-PAC2', 'P-PAM1', 'P-PAM2', 'P-PAM3', 'P-CL0', 'P-CL1', 'P-CL2', 'P-HPB1', 'P-HPB2'];
+  const DUTY_GROUPS = [
+    { ids: ['P-CS1', 'P-CS2', 'P-CS3'], n: 2, lvKey: 'L_cs', lo: 0.7 },
+    { ids: ['P-PAC1', 'P-PAC2'], n: 1, lvKey: 'L_pac', lo: 0.6 },
+    { ids: ['P-PAM1', 'P-PAM2', 'P-PAM3'], n: 2, lvKey: 'L_pam', lo: 0.5 },
+    { ids: ['P-CL1', 'P-CL2'], n: 1, lvKey: 'L_cl', lo: 0.5 },
+    { ids: ['P-HPB1', 'P-HPB2'], n: 1, lvKey: 'L_hpb', lo: 0.5 },
+  ];
+
+  const D = Vue.reactive({});
+  PUMPS.forEach(id => { D[id] = { run: false, fault: false, auto: true, rt: 0 }; });
+  // 卸料泵默认待机
+  ['P-CS0', 'P-PAC0', 'P-CL0'].forEach(id => { D[id].auto = false; });
+
+  const S = Vue.reactive({
+    t: 0,
+    demo: QS.get('demo') !== '0',
+    L_cs: 2.85,
+    L_pac: 2.40,
+    L_pam: 1.65,
+    L_cl: 1.85,
+    L_hpb: 2.10,
+    q_cs: 162,
+    q_pac: 84,
+    q_pam: 1180,
+    q_cl: 62,
+    q_hpb: 3200,
+    po4: 0.24,
+    cl_res: 0.35,
+    alarms: [],
+    active: {},
+    hist: { t: [], pac: [], po4: [], cs: [] }
+  });
+
+  const run = id => S.demo && D[id].run && !D[id].fault;
+  const LIM = {
+    L_cs: [0.6, 0.9, 3.6, 4.0],
+    L_pac: [0.5, 0.8, 3.2, 3.5],
+    L_pam: [0.4, 0.6, 2.0, 2.2],
+    L_cl: [0.4, 0.6, 2.5, 2.8],
+    po4: [null, null, 0.42, 0.50]
+  };
+  const VAL_FN = { L_cs: () => S.L_cs, L_pac: () => S.L_pac, L_pam: () => S.L_pam, L_cl: () => S.L_cl, po4: () => S.po4 };
+  const LIM_NAME = { L_cs: '乙酸钠储罐液位', L_pac: '除磷剂储罐液位', L_pam: 'PAM制备槽液位', L_cl: '次氯酸钠储罐液位', po4: '高沉池正磷酸盐' };
+
+  function lvl(k, v) {
+    const m = LIM[k]; if (!m) return '';
+    if ((m[0] != null && v < m[0]) || (m[3] != null && v > m[3])) return 'alarm';
+    if ((m[1] != null && v < m[1]) || (m[2] != null && v > m[2])) return 'warn';
+    return '';
+  }
+
+  function emitAlarm(l, text) {
+    const now = new Date();
+    S.alarms.unshift({
+      id: 'e' + Math.random().toString(36).slice(2, 8),
+      l, text,
+      date: `${now.getFullYear()}/${two(now.getMonth() + 1)}/${two(now.getDate())}`,
+      time: `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`,
+      ack: l === 'i', clr: l === 'i'
+    });
+    if (S.alarms.length > 40) S.alarms.length = 40;
+  }
+
+  function duty(ids, n, want) {
+    const need = want ? n : 0;
+    const cand = ids.filter(i => D[i].auto && !D[i].fault).sort((a, b) => D[a].rt - D[b].rt);
+    const pick = cand.filter(i => D[i].run).slice(0, need);
+    cand.forEach(i => { if (pick.length < need && !pick.includes(i)) pick.push(i); });
+    ids.filter(i => D[i].auto).forEach(i => {
+      const next = pick.includes(i);
+      if (!D[i].run && next && S.t > 2 && ids.some(j => D[j].fault)) {
+        emitAlarm('i', `${DEV[i].tag} ${DEV[i].name}备用自动投运`);
+      }
+      D[i].run = next;
+    });
+  }
+
+  function control() {
+    DUTY_GROUPS.forEach(g => duty(g.ids, g.n, S[g.lvKey] > g.lo));
+  }
+
+  function evalAlarms() {
+    const nowMap = {};
+    Object.keys(LIM).forEach(k => {
+      const v = VAL_FN[k](), l = lvl(k, v);
+      if (l) {
+        nowMap[k] = {
+          l: l === 'alarm' ? 'a' : 'w',
+          text: `${LIM_NAME[k]} ${LIM[k][1] != null && v < LIM[k][1] ? '过低' : '超标'}（${v.toFixed(2)}）`
+        };
+      }
+    });
+    PUMPS.forEach(id => {
+      if (D[id].fault) nowMap['f_' + id] = { l: 'a', text: `${DEV[id].tag} ${DEV[id].name} 故障停机` };
+    });
+    Object.keys(nowMap).forEach(k => {
+      if (!S.active[k]) {
+        const now = new Date();
+        const a = {
+          id: k, ...nowMap[k],
+          date: `${now.getFullYear()}/${two(now.getMonth() + 1)}/${two(now.getDate())}`,
+          time: `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`,
+          ack: false, clr: false
+        };
+        S.alarms.unshift(a);
+        S.active[k] = a;
+      } else {
+        S.active[k].l = nowMap[k].l;
+        S.active[k].text = nowMap[k].text;
+      }
+    });
+    Object.keys(S.active).forEach(k => {
+      if (!nowMap[k]) { S.active[k].clr = true; delete S.active[k]; }
+    });
+  }
+
+  function stepSim(dt) {
+    if (!S.demo) return;
+    S.t += dt;
+    control();
+
+    const nCS = ['P-CS1', 'P-CS2', 'P-CS3'].filter(run).length;
+    const nPAC = ['P-PAC1', 'P-PAC2'].filter(run).length;
+    const nPAM = ['P-PAM1', 'P-PAM2', 'P-PAM3'].filter(run).length;
+    const nCL = ['P-CL1', 'P-CL2'].filter(run).length;
+    const nHPB = ['P-HPB1', 'P-HPB2'].filter(run).length;
+
+    const tgtCS = nCS * 82 + (nCS ? 6 * Math.sin(S.t / 19) : 0);
+    const tgtPAC = nPAC * 85 + (nPAC ? 5 * Math.sin(S.t / 15) : 0);
+    const tgtPAM = nPAM * 590 + (nPAM ? 30 * Math.cos(S.t / 23) : 0);
+    const tgtCL = nCL * 64 + (nCL ? 4 * Math.sin(S.t / 21) : 0);
+    const tgtHPB = nHPB * 3200 + (nHPB ? 150 * Math.sin(S.t / 29) : 0);
+
+    const k1 = 1 - Math.exp(-dt / 4);
+    S.q_cs += (tgtCS - S.q_cs) * k1;
+    S.q_pac += (tgtPAC - S.q_pac) * k1;
+    S.q_pam += (tgtPAM - S.q_pam) * k1;
+    S.q_cl += (tgtCL - S.q_cl) * k1;
+    S.q_hpb += (tgtHPB - S.q_hpb) * k1;
+
+    // 储罐液位缓慢变化 + 卸料补液
+    const fillCS = run('P-CS0') ? 0.08 : 0.0022;
+    const fillPAC = run('P-PAC0') ? 0.07 : 0.0018;
+    const fillCL = run('P-CL0') ? 0.06 : 0.0014;
+    S.L_cs = clamp(S.L_cs + (fillCS - S.q_cs * 0.000012) * dt, 0.3, 4.1);
+    S.L_pac = clamp(S.L_pac + (fillPAC - S.q_pac * 0.000018) * dt, 0.3, 3.6);
+    S.L_pam = clamp(S.L_pam + (0.004 - S.q_pam * 0.000003) * dt, 0.4, 2.2);
+    S.L_cl = clamp(S.L_cl + (fillCL - S.q_cl * 0.000018) * dt, 0.3, 2.8);
+    S.L_hpb = clamp(S.L_hpb + (0.003 - S.q_hpb * 0.0000008) * dt, 0.4, 3.0);
+
+    // 药剂投加 -> 正磷酸盐 / 余氯因果联动
+    const tgtPO4 = nPAC > 0 ? clamp(0.24 + 0.03 * Math.sin(S.t / 25) + (85 - S.q_pac) * 0.002, 0.12, 0.45) : 0.68;
+    const tgtCLRes = nCL > 0 ? clamp(0.35 + 0.04 * Math.cos(S.t / 18), 0.15, 0.6) : 0.04;
+    S.po4 += (tgtPO4 - S.po4) * (1 - Math.exp(-dt / 8));
+    S.cl_res += (tgtCLRes - S.cl_res) * (1 - Math.exp(-dt / 8));
+
+    PUMPS.forEach(id => { if (run(id)) D[id].rt += dt; });
+    evalAlarms();
+  }
+
+  // 预热
+  if (S.demo) {
+    const warmSec = +(QS.get('warm') || 90);
+    for (let i = 0; i < warmSec * 2; i++) stepSim(0.5);
+    S.alarms.length = 0; S.active = {};
+  }
+  if (QS.get('fault') === '1' && S.demo) {
+    D['P-PAC1'].fault = true; D['P-PAC1'].run = false;
+    control(); evalAlarms();
+  }
+
+  // ==================== 2. Three.js 2.5D 组态场景构建（在 Vue 挂载后执行） ====================
+  const PIPE_COLORS = {
+    cs: '#f09a36',    // 乙酸钠碳源
+    pac: '#22b573',   // 除磷剂
+    pam: '#8b6cf6',   // PAM
+    cl: '#38bdf8',    // 次氯酸钠
+    hpb: '#e07a5f',   // 复合载体
+    water: '#94a3b8'  // 中水/冲洗水
+  };
+
+  const flowTextures = [];
+  const animated = [];
+  const selectables = [];
+  const labelList = [];
+  const tankVisuals = [];
+  let canvas, renderer, scene, camera, controls;
+
+  const VIEWS = {
+    all: { target: new THREE.Vector3(10, 1.5, -1), pos: new THREE.Vector3(10, 68, 128) },
+    cs: { target: new THREE.Vector3(-31, 2, -2), pos: new THREE.Vector3(-27, 24, 40) },
+    pac: { target: new THREE.Vector3(-12, 2, -2), pos: new THREE.Vector3(-9, 24, 38) },
+    pam: { target: new THREE.Vector3(6.5, 2, -2), pos: new THREE.Vector3(8, 22, 36) },
+    cl: { target: new THREE.Vector3(22.5, 2, -2), pos: new THREE.Vector3(23, 22, 36) },
+    hpb: { target: new THREE.Vector3(38, 2, -1), pos: new THREE.Vector3(36, 24, 40) }
+  };
+
+  function setViewDirect(k) {
+    if (!camera || !controls) return;
+    const v = VIEWS[k] || VIEWS.all;
+    camera.position.copy(v.pos);
+    controls.target.copy(v.target);
+    controls.update();
+  }
+
+  function init3DScene() {
+    function makeCanvasTex(w, h, draw, repeat = false) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      draw(c.getContext('2d'), w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+      t.anisotropy = 4;
+      return t;
+    }
+
+    const gridTex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#eef2f6'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#d3dbe4'; g.lineWidth = 2;
+      for (let i = 0; i <= 8; i++) {
+        const p = i * 32;
+        g.beginPath(); g.moveTo(p, 0); g.lineTo(p, h); g.stroke();
+        g.beginPath(); g.moveTo(0, p); g.lineTo(w, p); g.stroke();
+      }
+    }, true);
+    gridTex.repeat.set(24, 11);
+
+    const flowTexBase = makeCanvasTex(256, 16, (g, w, h) => {
+      const grd = g.createLinearGradient(0, 0, w, 0);
+      grd.addColorStop(0.0, 'rgba(255,255,255,0)');
+      grd.addColorStop(0.55, 'rgba(255,255,255,0)');
+      grd.addColorStop(0.85, 'rgba(255,255,255,0.88)');
+      grd.addColorStop(0.92, 'rgba(255,255,255,1)');
+      grd.addColorStop(1.0, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    }, true);
+
+    const MAT = {
+      concrete: new THREE.MeshStandardMaterial({ color: '#dfe6ee', roughness: 0.85 }),
+      wall: new THREE.MeshStandardMaterial({ color: '#eef3f9', roughness: 0.75, transparent: true, opacity: 0.68 }),
+      grid: new THREE.MeshStandardMaterial({ map: gridTex, roughness: 0.95 }),
+      steel: new THREE.MeshStandardMaterial({ color: '#dfe6ed', metalness: 0.55, roughness: 0.28 }),
+      steelD: new THREE.MeshStandardMaterial({ color: '#9aa8b8', metalness: 0.6, roughness: 0.35 }),
+      peWhite: new THREE.MeshStandardMaterial({ color: '#f3f6fa', metalness: 0.12, roughness: 0.35 }),
+      peBlue: new THREE.MeshStandardMaterial({ color: '#d8e9fa', metalness: 0.15, roughness: 0.32 }),
+      glass: new THREE.MeshPhysicalMaterial({ color: '#d6ecff', transparent: true, opacity: 0.34, roughness: 0.12 }),
+      pump: new THREE.MeshStandardMaterial({ color: '#2a78dc', metalness: 0.45, roughness: 0.32 }),
+      pumpD: new THREE.MeshStandardMaterial({ color: '#174ea6', metalness: 0.5, roughness: 0.35 }),
+      red: new THREE.MeshStandardMaterial({ color: '#e0383e', roughness: 0.4 }),
+      yellow: new THREE.MeshStandardMaterial({ color: '#f2c230', roughness: 0.45 }),
+      trench: new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.8 }),
+      cabinet: new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.4, roughness: 0.4 })
+    };
+
+    function makeBox(w, h, d, mat) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.castShadow = true; m.receiveShadow = true;
+      return m;
+    }
+
+    function makeVTank(r, h, { mat = MAT.peWhite, liquidColor = '#38bdf8', hasMixer = false, legs = 0.5 } = {}) {
+      const g = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.08, r * 1.12, 0.22, 24), MAT.concrete);
+      base.position.y = 0.11; base.receiveShadow = true; g.add(base);
+
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 28), mat);
+      body.position.y = legs + h / 2; body.castShadow = true; body.receiveShadow = true; g.add(body);
+
+      const top = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat);
+      top.scale.y = 0.32; top.position.y = legs + h; top.castShadow = true; g.add(top);
+
+      const winBg = makeBox(0.28, h * 0.78, 0.12, MAT.glass);
+      winBg.position.set(0, legs + h * 0.48, r + 0.02);
+      g.add(winBg);
+      const liqMat = new THREE.MeshStandardMaterial({ color: liquidColor, emissive: liquidColor, emissiveIntensity: 0.18, roughness: 0.25 });
+      const liqBar = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1, 0.14), liqMat);
+      liqBar.position.set(0, legs + h * 0.1, r + 0.03);
+      g.add(liqBar);
+      g.userData.liqBar = liqBar;
+      g.userData.liqH = h * 0.76;
+      g.userData.liqBaseY = legs + h * 0.1;
+
+      if (hasMixer) {
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.65, 16), MAT.pumpD);
+        motor.position.y = legs + h + r * 0.32 + 0.32; motor.castShadow = true; g.add(motor);
+        const fan = makeBox(0.75, 0.08, 0.14, MAT.yellow);
+        fan.position.y = motor.position.y + 0.36;
+        g.add(fan);
+        animated.push({ update: (t, dt) => { if (S.demo) fan.rotation.y += dt * 4.2; } });
+      }
+      return g;
+    }
+
+    function makePump(scale = 1) {
+      const g = new THREE.Group();
+      const skid = makeBox(2.2 * scale, 0.22 * scale, 1.15 * scale, MAT.steelD);
+      skid.position.y = 0.11 * scale; g.add(skid);
+      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.42 * scale, 0.42 * scale, 1.05 * scale, 16), MAT.pump);
+      motor.rotation.z = Math.PI / 2; motor.position.set(-0.38 * scale, 0.65 * scale, 0); motor.castShadow = true; g.add(motor);
+      const volute = new THREE.Mesh(new THREE.CylinderGeometry(0.46 * scale, 0.46 * scale, 0.38 * scale, 16), MAT.pumpD);
+      volute.rotation.z = Math.PI / 2; volute.position.set(0.55 * scale, 0.65 * scale, 0); volute.castShadow = true; g.add(volute);
+      const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.14 * scale, 0.14 * scale, 0.52 * scale, 12), MAT.steel);
+      nozzle.position.set(0.55 * scale, 1.12 * scale, 0); nozzle.castShadow = true; g.add(nozzle);
+      return g;
+    }
+
+    function makePipe(pts, { kind = 'water', r = 0.14, flow = true, actId = null } = {}) {
+      const g = new THREE.Group();
+      const vecs = pts.map(p => new THREE.Vector3(...p));
+      const curve = new THREE.CurvePath();
+      for (let i = 0; i < vecs.length - 1; i++) {
+        curve.add(new THREE.LineCurve3(vecs[i], vecs[i + 1]));
+      }
+      const geo = new THREE.TubeGeometry(curve, vecs.length * 10, r, 10, false);
+      const mat = new THREE.MeshStandardMaterial({ color: PIPE_COLORS[kind] || '#94a3b8', metalness: 0.35, roughness: 0.35 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      g.add(mesh);
+
+      if (flow) {
+        const fTex = flowTexBase.clone();
+        fTex.needsUpdate = true;
+        const len = curve.getLength();
+        fTex.repeat.set(Math.max(2, len * 0.45), 1);
+        const fGeo = new THREE.TubeGeometry(curve, vecs.length * 10, r * 1.12, 10, false);
+        const fMat = new THREE.MeshBasicMaterial({ map: fTex, transparent: true, opacity: 0.9, depthWrite: false });
+        const fMesh = new THREE.Mesh(fGeo, fMat);
+        g.add(fMesh);
+        flowTextures.push({ tex: fTex, mesh: fMesh, kind, actId });
+      }
+      return g;
+    }
+
+    canvas = document.getElementById('gl');
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(1920, 1080, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color('#e3ecf5');
+    scene.fog = new THREE.Fog('#e3ecf5', 220, 520);
+
+    const hemi = new THREE.HemisphereLight('#ffffff', '#a9bcd2', 1.05);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#fffaf0', 1.85);
+    sun.position.set(-45, 85, 65);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -65, right: 65, top: 45, bottom: -45, near: 5, far: 250 });
+    scene.add(sun);
+
+    camera = new THREE.PerspectiveCamera(22, 1920 / 1080, 1, 900);
+    controls = new THREE.OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.maxPolarAngle = Math.PI * 0.46;
+    controls.minDistance = 24;
+    controls.maxDistance = 175;
+    setViewDirect(QS.get('view') || 'all');
+
+    const floor = makeBox(96, 0.5, 42, MAT.grid);
+    floor.position.set(2, -0.25, 0); floor.receiveShadow = true; scene.add(floor);
+
+    const trench = makeBox(82, 0.08, 2.2, MAT.trench);
+    trench.position.set(0, 0.04, 7.2); scene.add(trench);
+
+    [-21, -2, 15, 31].forEach(wx => {
+      const w = makeBox(0.35, 3.2, 34, MAT.wall);
+      w.position.set(wx, 1.6, 0); scene.add(w);
+    });
+
+    const regSel = (group, title, tag, ids, rowsFn, specs = [], lock = '') => {
+      group.traverse(c => { if (c.isMesh) c.userData.selRoot = group; });
+      const rec = { group, title, tag, ids, rowsFn, specs, lock };
+      group.userData.selRec = rec;
+      selectables.push(rec);
+      return rec;
+    };
+    const labelContainer = document.getElementById('labels');
+    const addLabel = (kind, text, pos, extra = {}) => {
+      const el = document.createElement('div');
+      el.className = 'lbl ' + kind + (extra.sm ? ' sm' : '') + (extra.sec ? ' sec' : '');
+      if (kind === 'tag') {
+        el.innerHTML = `<span class="ic">${extra.ic || ''}</span><span class="v">--</span><span class="u">${extra.unit || ''}</span>`;
+      } else {
+        el.textContent = text;
+      }
+      labelContainer.appendChild(el);
+      const rec = { kind, text, pos: new THREE.Vector3(...pos), el, ...extra };
+      labelList.push(rec);
+      return rec;
+    };
+
+    // --- 1) 碳源投加间 ---
+    const csTk1 = makeVTank(2.3, 4.6, { liquidColor: '#f59e0b' });
+    csTk1.position.set(-34, 0, -8); scene.add(csTk1);
+    tankVisuals.push({ g: csTk1, lvKey: 'L_cs', max: 4.2 });
+    regSel(csTk1, '1#乙酸钠储罐 (25m³)', 'CS-TK01', ['CS-TK1'], () => [['液位', S.demo ? S.L_cs.toFixed(2) + ' m' : '--'], ['介质', '乙酸钠溶液']], DEV['CS-TK1'].spec, DEV['CS-TK1'].lock);
+
+    const csTk2 = makeVTank(2.3, 4.6, { liquidColor: '#f59e0b' });
+    csTk2.position.set(-28, 0, -8); scene.add(csTk2);
+    tankVisuals.push({ g: csTk2, lvKey: 'L_cs', max: 4.2 });
+    regSel(csTk2, '2#乙酸钠储罐 (25m³)', 'CS-TK02', ['CS-TK2'], () => [['液位', S.demo ? S.L_cs.toFixed(2) + ' m' : '--'], ['介质', '乙酸钠溶液']], DEV['CS-TK2'].spec, DEV['CS-TK2'].lock);
+
+    addLabel('name', '碳源投加间', [-31, 6.4, -8]);
+    addLabel('tag', '', [-34, 5.2, -5.2], { ic: 'L', key: 'L_cs', unit: 'm' });
+
+    const pCs0 = makePump(1.05); pCs0.position.set(-36, 0, 10.5); scene.add(pCs0);
+    regSel(pCs0, '乙酸钠卸料泵', 'P-CS00', ['P-CS0'], () => [['流量', '50 m³/h'], ['功率', '7.5 kW']], DEV['P-CS0'].spec, DEV['P-CS0'].lock);
+    addLabel('pump', '卸料', [-36, 2.2, 10.5], { pid: 'P-CS0' });
+
+    [-33, -29.5, -26].forEach((px, idx) => {
+      const id = 'P-CS' + (idx + 1);
+      const pm = makePump(0.75); pm.position.set(px, 0, 3.2); pm.rotation.y = -Math.PI / 2; scene.add(pm);
+      regSel(pm, `${idx + 1}# 碳源计量泵`, DEV[id].tag, [id], () => [['状态', D[id].run ? '运行中' : '待机'], ['流量', S.demo ? (S.q_cs / 2).toFixed(1) + ' L/h' : '--']], DEV[id].spec, DEV[id].lock);
+      addLabel('pump', `${idx + 1}#`, [px, 1.8, 3.2], { pid: id });
+      scene.add(makePipe([[px, 0.85, 3.2], [px, 2.6, 3.2], [px, 2.6, -3]], { kind: 'cs', r: 0.1, actId: id }));
+    });
+    scene.add(makePipe([[-34, 1.0, -5.7], [-34, 1.0, -2.8], [-26, 1.0, -2.8]], { kind: 'cs', r: 0.14, flow: false }));
+    scene.add(makePipe([[-28, 1.0, -5.7], [-28, 1.0, -2.8]], { kind: 'cs', r: 0.14, flow: false }));
+    scene.add(makePipe([[-33, 2.6, -3], [-25, 2.6, -3], [-25, 2.6, -15]], { kind: 'cs', r: 0.13, actId: 'P-CS1' }));
+    addLabel('flow', 'De25 碳源 → 生化池', [-25, 3.6, -14]);
+    addLabel('tag', '', [-25, 4.2, -3], { ic: 'F', key: 'q_cs', unit: 'L/h', sec: true });
+
+    // --- 2) 除磷剂投加区 ---
+    const pacTk1 = makeVTank(2.0, 4.2, { liquidColor: '#22c55e', hasMixer: true });
+    pacTk1.position.set(-15, 0, -8); scene.add(pacTk1);
+    tankVisuals.push({ g: pacTk1, lvKey: 'L_pac', max: 3.7 });
+    regSel(pacTk1, '1#除磷剂储罐 (15m³)', 'PAC-TK01', ['PAC-TK1'], () => [['液位', S.demo ? S.L_pac.toFixed(2) + ' m' : '--'], ['搅拌', '2.2 kW']], DEV['PAC-TK1'].spec, DEV['PAC-TK1'].lock);
+
+    const pacTk2 = makeVTank(2.0, 4.2, { liquidColor: '#22c55e', hasMixer: true });
+    pacTk2.position.set(-9, 0, -8); scene.add(pacTk2);
+    tankVisuals.push({ g: pacTk2, lvKey: 'L_pac', max: 3.7 });
+    regSel(pacTk2, '2#除磷剂储罐 (15m³)', 'PAC-TK02', ['PAC-TK2'], () => [['液位', S.demo ? S.L_pac.toFixed(2) + ' m' : '--'], ['搅拌', '2.2 kW']], DEV['PAC-TK2'].spec, DEV['PAC-TK2'].lock);
+
+    addLabel('name', '除磷剂投加区', [-12, 6.4, -8]);
+    addLabel('tag', '', [-15, 5.0, -5.4], { ic: 'L', key: 'L_pac', unit: 'm' });
+
+    const pPac0 = makePump(0.95); pPac0.position.set(-15, 0, 10.5); scene.add(pPac0);
+    regSel(pPac0, '除磷剂卸料泵', 'P-PAC00', ['P-PAC0'], () => [['流量', '25 m³/h'], ['功率', '4.0 kW']], DEV['P-PAC0'].spec, DEV['P-PAC0'].lock);
+    addLabel('pump', '卸料', [-15, 2.1, 10.5], { pid: 'P-PAC0' });
+
+    [-13.5, -9.5].forEach((px, idx) => {
+      const id = 'P-PAC' + (idx + 1);
+      const pm = makePump(0.75); pm.position.set(px, 0, 3.2); pm.rotation.y = -Math.PI / 2; scene.add(pm);
+      regSel(pm, `${idx + 1}# 除磷剂计量泵`, DEV[id].tag, [id], () => [['状态', D[id].run ? '运行中' : '待机'], ['流量', S.demo ? S.q_pac.toFixed(1) + ' L/h' : '--']], DEV[id].spec, DEV[id].lock);
+      addLabel('pump', `${idx + 1}#`, [px, 1.8, 3.2], { pid: id });
+      scene.add(makePipe([[px, 0.85, 3.2], [px, 2.8, 3.2], [px, 2.8, -3]], { kind: 'pac', r: 0.1, actId: id }));
+    });
+    scene.add(makePipe([[-15, 0.9, -6.0], [-15, 0.9, -2.5], [-9, 0.9, -2.5], [-9, 0.9, -6.0]], { kind: 'pac', r: 0.13, flow: false }));
+    scene.add(makePipe([[-13.5, 2.8, -3], [-6, 2.8, -3], [-6, 2.8, -15]], { kind: 'pac', r: 0.12, actId: 'P-PAC1' }));
+    addLabel('flow', 'De25 除磷剂 → 高效沉淀池', [-6, 3.8, -14]);
+    addLabel('tag', '', [-6, 4.2, -3], { ic: 'PO4', key: 'po4', unit: 'mg/L' });
+
+    // --- 3) PAM 一体化制备与投加区 ---
+    const pamGroup = new THREE.Group();
+    const pamBody = makeBox(6.8, 2.6, 3.2, MAT.peBlue); pamBody.position.y = 1.3; pamGroup.add(pamBody);
+    [-2.1, 0, 2.1].forEach(mx => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.55, 16), MAT.pumpD);
+      m.position.set(mx, 2.88, 0); m.castShadow = true; pamGroup.add(m);
+    });
+    const hopper = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.2, 1.2, 16), MAT.steel);
+    hopper.position.set(-2.4, 3.3, -0.6); pamGroup.add(hopper);
+    pamGroup.position.set(6.5, 0, -7.5); scene.add(pamGroup);
+    regSel(pamGroup, 'PAM 一体化制备装置', 'PAM-SYS', ['PAM-SYS'], () => [['液位', S.demo ? S.L_pam.toFixed(2) + ' m' : '--'], ['制备能力', '2000 L/h']], DEV['PAM-SYS'].spec, DEV['PAM-SYS'].lock);
+    addLabel('name', 'PAM制备投加区', [6.5, 4.8, -7.5]);
+    addLabel('tag', '', [6.5, 3.8, -5.2], { ic: 'L', key: 'L_pam', unit: 'm' });
+
+    [2.5, 6.5, 10.5].forEach((px, idx) => {
+      const id = 'P-PAM' + (idx + 1);
+      const pm = makePump(0.82); pm.position.set(px, 0, 3.2); pm.rotation.y = -Math.PI / 2; scene.add(pm);
+      regSel(pm, `${idx + 1}# PAM加药螺杆泵`, DEV[id].tag, [id], () => [['状态', D[id].run ? '运行中' : '待机'], ['总流量', S.demo ? S.q_pam.toFixed(0) + ' L/h' : '--']], DEV[id].spec, DEV[id].lock);
+      addLabel('pump', `${idx + 1}#`, [px, 1.9, 3.2], { pid: id });
+      scene.add(makePipe([[px, 0.9, 3.2], [px, 3.0, 3.2], [px, 3.0, -3.4]], { kind: 'pam', r: 0.12, actId: id }));
+    });
+    scene.add(makePipe([[2.5, 3.0, -3.4], [11.5, 3.0, -3.4], [11.5, 3.0, -15]], { kind: 'pam', r: 0.14, actId: 'P-PAM1' }));
+    addLabel('flow', 'De40 PAM → 高效沉淀池', [11.5, 4.0, -14]);
+    addLabel('tag', '', [11.5, 4.3, -3.4], { ic: 'F', key: 'q_pam', unit: 'L/h', sec: true });
+
+    // --- 4) 加氯间（次氯酸钠） ---
+    const clTk1 = makeVTank(1.65, 3.4, { liquidColor: '#38bdf8' });
+    clTk1.position.set(20, 0, -8); scene.add(clTk1);
+    tankVisuals.push({ g: clTk1, lvKey: 'L_cl', max: 2.9 });
+    regSel(clTk1, '1#次氯酸钠储罐 (6m³)', 'CL-TK01', ['CL-TK1'], () => [['液位', S.demo ? S.L_cl.toFixed(2) + ' m' : '--'], ['介质', 'NaClO 溶液']], DEV['CL-TK1'].spec, DEV['CL-TK1'].lock);
+
+    const clTk2 = makeVTank(1.65, 3.4, { liquidColor: '#38bdf8' });
+    clTk2.position.set(25, 0, -8); scene.add(clTk2);
+    tankVisuals.push({ g: clTk2, lvKey: 'L_cl', max: 2.9 });
+    regSel(clTk2, '2#次氯酸钠储罐 (6m³)', 'CL-TK02', ['CL-TK2'], () => [['液位', S.demo ? S.L_cl.toFixed(2) + ' m' : '--'], ['介质', 'NaClO 溶液']], DEV['CL-TK2'].spec, DEV['CL-TK2'].lock);
+
+    addLabel('name', '加氯间 (次氯酸钠)', [22.5, 5.4, -8]);
+    addLabel('tag', '', [20, 4.3, -5.8], { ic: 'L', key: 'L_cl', unit: 'm' });
+
+    const pCl0 = makePump(0.85); pCl0.position.set(22.5, 0, 10.5); scene.add(pCl0);
+    regSel(pCl0, '次氯酸钠卸料泵', 'P-CL00', ['P-CL0'], () => [['流量', '12.5 m³/h'], ['功率', '1.5 kW']], DEV['P-CL0'].spec, DEV['P-CL0'].lock);
+    addLabel('pump', '卸料', [22.5, 1.9, 10.5], { pid: 'P-CL0' });
+
+    [20.5, 24.5].forEach((px, idx) => {
+      const id = 'P-CL' + (idx + 1);
+      const pm = makePump(0.72); pm.position.set(px, 0, 3.2); pm.rotation.y = -Math.PI / 2; scene.add(pm);
+      regSel(pm, `${idx + 1}# 次氯酸钠计量泵`, DEV[id].tag, [id], () => [['状态', D[id].run ? '运行中' : '待机'], ['流量', S.demo ? S.q_cl.toFixed(1) + ' L/h' : '--']], DEV[id].spec, DEV[id].lock);
+      addLabel('pump', `${idx + 1}#`, [px, 1.7, 3.2], { pid: id });
+      scene.add(makePipe([[px, 0.85, 3.2], [px, 2.5, 3.2], [px, 2.5, -3]], { kind: 'cl', r: 0.1, actId: id }));
+    });
+    scene.add(makePipe([[20.5, 2.5, -3], [27, 2.5, -3], [27, 2.5, -15]], { kind: 'cl', r: 0.11, actId: 'P-CL1' }));
+    addLabel('flow', 'De25 加氯 → 紫外消毒渠', [27, 3.5, -14]);
+
+    // --- 5) 高浓度复合颗粒载体间 & 配电室 ---
+    const hpbSilo = makeVTank(2.1, 5.2, { mat: MAT.steel, liquidColor: '#e07a5f', hasMixer: true, legs: 1.4 });
+    hpbSilo.position.set(37, 0, -7); scene.add(hpbSilo);
+    tankVisuals.push({ g: hpbSilo, lvKey: 'L_hpb', max: 3.2 });
+    regSel(hpbSilo, '复合颗粒载体智能料仓 (10m³)', 'HPB-01', ['HPB-SILO'], () => [['料位', S.demo ? S.L_hpb.toFixed(2) + ' m' : '--'], ['投加量', S.demo ? S.q_hpb.toFixed(0) + ' L/h' : '--']], DEV['HPB-SILO'].spec, DEV['HPB-SILO'].lock);
+    addLabel('name', '复合载体投加间', [37, 8.2, -7]);
+
+    [35.5, 39].forEach((px, idx) => {
+      const id = 'P-HPB' + (idx + 1);
+      const pm = makePump(0.8); pm.position.set(px, 0, 2.5); pm.rotation.y = -Math.PI / 2; scene.add(pm);
+      regSel(pm, `${idx + 1}# 载体加药泵`, DEV[id].tag, [id], () => [['状态', D[id].run ? '运行中' : '待机'], ['流量', S.demo ? S.q_hpb.toFixed(0) + ' L/h' : '--']], DEV[id].spec, DEV[id].lock);
+      addLabel('pump', `${idx + 1}#`, [px, 1.8, 2.5], { pid: id });
+      scene.add(makePipe([[px, 0.85, 2.5], [px, 2.7, 2.5], [px, 2.7, -3]], { kind: 'hpb', r: 0.12, actId: id }));
+    });
+    scene.add(makePipe([[35.5, 2.7, -3], [42, 2.7, -3], [42, 2.7, -15]], { kind: 'hpb', r: 0.15, actId: 'P-HPB1' }));
+    addLabel('flow', 'de63 载体 → 生化池', [42, 3.7, -14]);
+
+    const pwrRoom = new THREE.Group();
+    [-1.6, 0, 1.6].forEach(cx => {
+      const cab = makeBox(1.2, 2.2, 0.9, MAT.cabinet); cab.position.set(cx, 1.1, 0); pwrRoom.add(cab);
+    });
+    pwrRoom.position.set(42, 0, 10); scene.add(pwrRoom);
+    regSel(pwrRoom, '加药间配电及自控室', 'IOT2-JY', [], () => [['电源', '380V / 220V'], ['控制柜', 'JYAC01~04 / HPBAC02']], [pr('边缘基站', 'IOT2'), pr('暖通', '轴流风机送排风')], '详电气及自控专业图纸');
+    addLabel('name', '配电室', [42, 3.2, 10], { sm: true });
+  }
+
+  // ==================== 3. Vue 3 UI 状态与交互 ====================
+  const { createApp, ref, computed, onMounted } = Vue;
+  let trendChart = null;
+
+  createApp({
+    setup() {
+      const sim = S;
+      const devState = D;
+      const devMeta = DEV;
+      const activeView = ref(QS.get('view') || 'all');
+      const paramCollapsed = ref(false);
+      const isFar = ref(false);
+      const isOnlyScene = ref(false);
+      const selectedDevGroup = ref(null);
+      const clockText = ref('');
+      const lastSeen = ref('--:--:--');
+      const cpuPct = ref(26);
+      const toastMsg = ref('');
+      const tooltipEl = ref(null);
+
+      const viewsList = [
+        { k: 'all', label: '全车间总览' },
+        { k: 'cs', label: '碳源投加间' },
+        { k: 'pac', label: '除磷剂投加' },
+        { k: 'pam', label: 'PAM 制备区' },
+        { k: 'cl', label: '加氯间' },
+        { k: 'hpb', label: '载体与配电' }
+      ];
+
+      function toast(msg) {
+        toastMsg.value = msg;
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toastMsg.value = ''; }, 2400);
+      }
+
+      function flyView(k) {
+        activeView.value = k;
+        const v = VIEWS[k] || VIEWS.all;
+        const p0 = camera.position.clone(), t0 = controls.target.clone();
+        const start = performance.now(), dur = 750;
+        function anim(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          camera.position.lerpVectors(p0, v.pos, e);
+          controls.target.lerpVectors(t0, v.target, e);
+          controls.update();
+          if (p < 1) requestAnimationFrame(anim);
+        }
+        requestAnimationFrame(anim);
+      }
+
+      const paramRows = computed(() => [
+        { k: 'cs', name: '乙酸钠投加流量 (碳源)', val: sim.demo ? sim.q_cs.toFixed(1) : '--', unit: 'L/h', cls: '' },
+        { k: 'pac', name: '除磷剂投加流量 (PAC)', val: sim.demo ? sim.q_pac.toFixed(1) : '--', unit: 'L/h', cls: '' },
+        { k: 'pam', name: 'PAM 螺杆泵投加流量', val: sim.demo ? sim.q_pam.toFixed(0) : '--', unit: 'L/h', cls: '' },
+        { k: 'cl', name: '次氯酸钠投加流量', val: sim.demo ? sim.q_cl.toFixed(1) : '--', unit: 'L/h', cls: '' },
+        { k: 'hpb', name: '复合颗粒载体投加流量', val: sim.demo ? sim.q_hpb.toFixed(0) : '--', unit: 'L/h', cls: '' },
+        { k: 'po4', name: '高沉池正磷酸盐 (反馈)', val: sim.demo ? sim.po4.toFixed(2) : '--', unit: 'mg/L', cls: sim.demo ? lvl('po4', sim.po4) : '' }
+      ]);
+
+      const displayAlarms = computed(() => sim.demo ? sim.alarms.slice(0, 6) : []);
+      const activeAlarmCount = computed(() => sim.demo ? sim.alarms.filter(a => !a.clr && a.l !== 'i').length : 0);
+
+      const detailOnRight = computed(() => {
+        if (!selectedDevGroup.value) return false;
+        const p = selectedDevGroup.value.group.position;
+        return p.x < 0;
+      });
+      const groupStateClass = computed(() => {
+        if (!sim.demo) return 'off';
+        if (selectedDevGroup.value?.ids.some(i => devState[i]?.fault)) return 'fault';
+        return 'ok';
+      });
+      const groupStateText = computed(() => ({ ok: '运行正常', fault: '故障报警', off: '离线' }[groupStateClass.value]));
+      const selectedLiveRows = computed(() => selectedDevGroup.value ? selectedDevGroup.value.rowsFn() : []);
+      const selectedSpecs = computed(() => selectedDevGroup.value?.specs || []);
+      const selectedLock = computed(() => selectedDevGroup.value?.lock || '');
+
+      function devPillText(id) {
+        if (!sim.demo) return '离线';
+        return (devState[id].fault ? '故障' : devState[id].run ? '运行中' : '停止') + ' · ' + (devState[id].auto ? '自动' : '手动');
+      }
+      function toggleAuto(id) {
+        devState[id].auto = !devState[id].auto;
+        toast(`${DEV[id].tag} 已切为${devState[id].auto ? '自动' : '手动'}模式`);
+      }
+      function toggleRun(id) {
+        if (devState[id].auto || devState[id].fault) return;
+        devState[id].run = !devState[id].run;
+        toast(`${DEV[id].tag} 手动${devState[id].run ? '启动' : '停止'}`);
+      }
+      function resetOneFault(id) {
+        devState[id].fault = false;
+        control(); evalAlarms();
+        toast(`${DEV[id].tag} 故障已复位`);
+      }
+
+      function onDemoToggle() {
+        if (sim.demo) {
+          for (let i = 0; i < 40; i++) stepSim(0.5);
+          toast('已恢复演示数据仿真');
+        } else {
+          toast('已切换为通信离线状态');
+        }
+      }
+
+      function triggerFault() {
+        if (!sim.demo) sim.demo = true;
+        const id = PUMPS.find(i => run(i) && ['P-CS1', 'P-CS2', 'P-PAC1', 'P-PAM1', 'P-CL1'].includes(i)) || 'P-PAC1';
+        devState[id].fault = true;
+        devState[id].run = false;
+        control(); evalAlarms();
+        toast(`${DEV[id].tag} 模拟故障，备用泵自动切换`);
+      }
+
+      function simulateLowLevel() {
+        if (!sim.demo) sim.demo = true;
+        sim.L_pac = 0.65;
+        evalAlarms();
+        toast('已模拟除磷剂储罐低液位预警');
+      }
+
+      function resetFault() {
+        PUMPS.forEach(i => { devState[i].fault = false; });
+        sim.L_pac = 2.4; sim.L_cs = 2.85; sim.L_pam = 1.65; sim.L_cl = 1.85;
+        sim.alarms.forEach(a => { a.clr = true; a.ack = true; });
+        sim.active = {};
+        control(); evalAlarms();
+        toast('全部故障与报警已复位');
+      }
+
+      function ackAlarm(a) { a.ack = true; }
+      function toggleFold() { paramCollapsed.value = !paramCollapsed.value; }
+
+      function toggleFullscreen() {
+        const el = document.getElementById('screen');
+        if (!document.fullscreenElement) {
+          el?.requestFullscreen?.().catch(() => {});
+          isOnlyScene.value = !isOnlyScene.value;
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+          isOnlyScene.value = false;
+        }
+      }
+
+      function exportPNG() {
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url; a.download = '污水厂_加药加氯间_2.5D组态.png';
+        a.click();
+        toast('已导出 1920×1080 场景截图');
+      }
+
+      onMounted(() => {
+        safeInit(() => {
+          init3DScene();
+          const chartEl = document.getElementById('trendChart');
+          if (chartEl && window.echarts) {
+            trendChart = echarts.init(chartEl);
+            trendChart.setOption({
+              grid: { left: 32, right: 34, top: 18, bottom: 22 },
+              tooltip: { trigger: 'axis' },
+              xAxis: { type: 'category', data: [], axisLabel: { fontSize: 10, color: '#4a5d7a' } },
+              yAxis: [
+                { type: 'value', name: 'L/h', nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } },
+                { type: 'value', name: 'PO4', min: 0, max: 0.8, nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } }
+              ],
+              series: [
+                { name: '除磷剂', type: 'line', smooth: true, showSymbol: false, data: [], itemStyle: { color: '#22b573' } },
+                { name: '正磷酸盐', type: 'line', yAxisIndex: 1, smooth: true, showSymbol: false, data: [], itemStyle: { color: '#1d6ee6' } }
+              ]
+            });
+          }
+        });
+
+        // 射线拾取（悬停 + 点击）
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let downPos = null;
+
+        function pickAt(ev) {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          const hits = raycaster.intersectObjects(scene.children, true);
+          for (const h of hits) {
+            if (h.object.userData.selRoot) return h.object.userData.selRoot.userData.selRec;
+          }
+          return null;
+        }
+
+        canvas.addEventListener('pointerdown', ev => { downPos = { x: ev.clientX, y: ev.clientY }; });
+        canvas.addEventListener('pointerup', ev => {
+          if (!downPos || Math.hypot(ev.clientX - downPos.x, ev.clientY - downPos.y) > 6) return;
+          const rec = pickAt(ev);
+          selectedDevGroup.value = rec || null;
+        });
+        canvas.addEventListener('pointermove', ev => {
+          const rec = pickAt(ev);
+          const tip = tooltipEl.value;
+          if (!tip) return;
+          if (!rec) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return; }
+          canvas.style.cursor = 'pointer';
+          const rect = document.getElementById('screen').getBoundingClientRect();
+          const sx = (ev.clientX - rect.left) / (rect.width / 1920);
+          const sy = (ev.clientY - rect.top) / (rect.height / 1080);
+          tip.style.left = Math.min(1680, sx + 16) + 'px';
+          tip.style.top = Math.min(940, sy + 12) + 'px';
+          tip.innerHTML = `<h4>${rec.title}</h4>` + rec.rowsFn().map(([k, v]) => `<div class="r"><span>${k}</span><b>${v}</b></div>`).join('');
+          tip.style.display = 'block';
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+          isOnlyScene.value = !!document.fullscreenElement;
+        });
+        window.addEventListener('keydown', e => {
+          if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+          if (e.key === 'Escape' && isOnlyScene.value) isOnlyScene.value = false;
+        });
+
+        // 仿真 & UI 定时刷新
+        let lastT = performance.now();
+        function syncUI() {
+          const now = new Date();
+          clockText.value = `${now.getFullYear()}/${two(now.getMonth() + 1)}/${two(now.getDate())}  ${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
+          if (sim.demo) {
+            lastSeen.value = `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
+            cpuPct.value = 22 + Math.round(6 * Math.sin(sim.t / 5));
+          }
+          // 更新储罐液位柱
+          tankVisuals.forEach(tv => {
+            const frac = clamp(sim[tv.lvKey] / tv.max, 0.08, 1);
+            const bar = tv.g.userData.liqBar;
+            bar.scale.y = tv.g.userData.liqH * frac;
+            bar.position.y = tv.g.userData.liqBaseY + (tv.g.userData.liqH * frac) / 2;
+          });
+          // 更新管线流动可见性
+          flowTextures.forEach(ft => {
+            ft.mesh.visible = sim.demo && (!ft.actId || run(ft.actId));
+          });
+          // 更新趋势图
+          if (trendChart && sim.demo) {
+            sim.hist.t.push(lastSeen.value);
+            sim.hist.pac.push(+sim.q_pac.toFixed(1));
+            sim.hist.po4.push(+sim.po4.toFixed(3));
+            if (sim.hist.t.length > 24) { sim.hist.t.shift(); sim.hist.pac.shift(); sim.hist.po4.shift(); }
+            trendChart.setOption({ xAxis: { data: sim.hist.t }, series: [{ data: sim.hist.pac }, { data: sim.hist.po4 }] });
+          }
+        }
+        syncUI();
+        setInterval(() => {
+          const now = performance.now(), dt = Math.min((now - lastT) / 1000, 1);
+          lastT = now;
+          if (sim.demo && QS.get('freeze') !== '1') stepSim(dt);
+          syncUI();
+        }, 600);
+
+        // 渲染循环 + 标签三维投影
+        const proj = new THREE.Vector3();
+        let prevAnim = performance.now();
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const dt = Math.min((now - prevAnim) / 1000, 0.1);
+          prevAnim = now;
+          controls.update();
+          const dist = camera.position.distanceTo(controls.target);
+          isFar.value = dist > 115;
+
+          if (sim.demo) {
+            animated.forEach(a => a.update(now / 1000, dt));
+            flowTextures.forEach(ft => { if (ft.mesh.visible) ft.tex.offset.x -= dt * 0.85; });
+          }
+
+          // 投影标签
+          labelList.forEach(l => {
+            proj.copy(l.pos).project(camera);
+            if (proj.z > 1) { l.el.style.display = 'none'; return; }
+            l.el.style.display = '';
+            l.el.style.left = ((proj.x * 0.5 + 0.5) * 1920) + 'px';
+            l.el.style.top = ((-proj.y * 0.5 + 0.5) * 1080) + 'px';
+            if (l.kind === 'tag') {
+              const v = sim.demo ? sim[l.key] : null;
+              l.el.querySelector('.v').textContent = v != null ? v.toFixed(l.key === 'q_pam' ? 0 : 2) : '--';
+              l.el.classList.remove('warn', 'alarm');
+              const cls = sim.demo && LIM[l.key] ? lvl(l.key, v) : '';
+              if (cls) l.el.classList.add(cls);
+            } else if (l.kind === 'pump') {
+              const d = devState[l.pid];
+              l.el.classList.toggle('run', !!(sim.demo && d?.run && !d?.fault));
+              l.el.classList.toggle('fault', !!(sim.demo && d?.fault));
+            } else if (l.kind === 'name') {
+              l.el.classList.remove('st-ok', 'st-fault', 'st-off');
+              if (!sim.demo) l.el.classList.add('st-off');
+              else if (PUMPS.some(id => devState[id].fault)) l.el.classList.add('st-fault');
+              else l.el.classList.add('st-ok');
+            }
+          });
+
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      });
+
+      return {
+        sim, devState, devMeta, viewsList, activeView, paramCollapsed, isFar, isOnlyScene,
+        selectedDevGroup, detailOnRight, groupStateClass, groupStateText, selectedLiveRows,
+        selectedSpecs, selectedLock, paramRows, displayAlarms, activeAlarmCount,
+        clockText, lastSeen, cpuPct, toastMsg, tooltipEl,
+        flyView, onDemoToggle, triggerFault, simulateLowLevel, resetFault, ackAlarm,
+        toggleFold, toggleFullscreen, exportPNG, devPillText, toggleAuto, toggleRun, resetOneFault
+      };
+    }
+  }).mount('#screen');
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> 工业大屏产品化工作区 · 31 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 6 个可交付 Skill
+> 工业大屏产品化工作区 · 32 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 6 个可交付 Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | 入口 | 预览 |
 |------|------|
-| **Showcase 横屏互动入口 (31 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase 横屏互动入口 (32 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA 场景设计器** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>展开查看 31 套场景全量分类与截图</b></summary>
+<summary><b>展开查看 32 套场景全量分类与截图</b></summary>
+
+### 加药加氯间 · DWG 竣工图转 2.5D 组态 HMI（最新上线）
+
+| 场景 | 文件 | 预览 |
+|------|------|------|
+| 32 污水厂加药加氯间 2.5D 组态 HMI | `scenarios/water-treatment/32-污水厂加药加氯间2.5D组态HMI.html` | ![32](docs/screenshots/32-dosing-chlorination-25d.png) |
 
 ### 污水处理厂全厂总览 · 3D 数字孪生工艺控制（最新上线）
 
@@ -162,7 +168,21 @@ open apps/scada-designer/index.html
 
 ## 场景详解
 
-### 31 污水处理厂全厂工艺总览 3D 数字孪生（最新上线）
+### 32 污水厂加药加氯间 2.5D 组态 HMI
+- **工程来源与架构**：依据加药间工艺平面图、设备一览表及自控设备清册构建，采用 `scada-25d-builder` 2.5D 组态视觉规范与台账仿真架构。
+- **核心能力**：按展开式布局完整还原**碳源投加间（2×25m³乙酸钠）、除磷剂投加区（2×15m³带搅拌）、PAM一体化制备投加区（2000L/h）、加氯间（2×6m³次氯酸钠）、高浓度复合颗粒载体间（10m³料仓）与配电室**；内置 15 台计量泵/螺杆泵/卸料泵台账、2用1备/1用1备故障自动切换、点击 3D 设备弹出手/自动控制与铭牌详情卡、分级标签显隐、分区视角飞镜、仅场景全屏与离线模式演示。
+- **文件**：`scenarios/water-treatment/32-污水厂加药加氯间2.5D组态HMI.html`
+
+<details>
+<summary>查看 32 多工况与特写截图</summary>
+
+| 全车间总览 | 除磷剂投加区特写 | 模拟泵故障与备用切换 | 通信离线模式 |
+|---|---|---|---|
+| ![32 main](docs/screenshots/32-dosing-chlorination-25d.png) | ![32 pac](docs/screenshots/states/32-pac-closeup.png) | ![32 fault](docs/screenshots/states/32-fault-switch.png) | ![32 offline](docs/screenshots/states/32-offline.png) |
+
+</details>
+
+### 31 污水处理厂全厂工艺总览 3D 数字孪生
 - **布局与定位**：全厂工艺控制总览 — 64px 深蓝主导航栏 + 顶部通栏与二级 9 工段标签 + 中央全幅 3D 厂区数字孪生画布 + 左右可收起毛玻璃数据面板 + 底部 8 工段快捷飞镜卡片。
 - **核心能力**：程序化构建 16 处水工构筑物与建筑群（预处理、1#/2# 生化系列、二沉池、1#/2# 高沉、紫外消毒与生态排口、鼓风机房、加药间与污泥脱水区）及 6 色动态流光工艺管网；支持 45° 轴测/顶视/侧视/复位/构筑物透视/隐藏标注、1#/2# 工况切换、进出水对照、日夜双主题及 4 类可复现模拟工况（稳态/雨季高峰/水质预警/通信离线）。
 - **文件**：`scenarios/water-treatment/31-污水处理厂全厂工艺总览3D数字孪生.html`

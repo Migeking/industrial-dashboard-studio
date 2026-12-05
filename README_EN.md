@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> Offline-first productization workspace for industrial dashboards · 31 ready-to-run templates + reusable runtime + SCADA designer + 6 deliverable Skills
+> Offline-first productization workspace for industrial dashboards · 32 ready-to-run templates + reusable runtime + SCADA designer + 6 deliverable Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | Entry | Preview |
 |------|------|
-| **Showcase landscape entry (All 31 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase landscape entry (All 32 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA scenario designer** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>Expand: All 31 scenario categories & screenshots</b></summary>
+<summary><b>Expand: All 32 scenario categories & screenshots</b></summary>
+
+### Chemical Dosing & Chlorination · DWG-to-2.5D SCADA HMI (Latest New)
+
+| Scenario | File | Preview |
+|------|------|------|
+| 32 WWTP Chemical Dosing & Chlorination 2.5D HMI | `scenarios/water-treatment/32-污水厂加药加氯间2.5D组态HMI.html` | ![32](docs/screenshots/32-dosing-chlorination-25d.png) |
 
 ### Full-Plant WWTP Process Overview · 3D Digital Twin (Latest New)
 
@@ -161,7 +167,21 @@ open apps/scada-designer/index.html
 
 ## Scenario details
 
-### 31 WWTP Full-Plant Process Overview 3D Digital Twin (Latest New)
+### 32 WWTP Chemical Dosing & Chlorination 2.5D HMI
+- **Engineering Basis**: Built directly from the dosing house process CAD layout, equipment schedule, and I&C instrument list, following `scada-25d-builder` 2.5D SCADA visual & simulation conventions.
+- **Capabilities**: Expanded 2.5D layout covering **Sodium Acetate Carbon Source (2×25m³), Phosphorus Removal PAC (2×15m³ with mixers), PAM 3-Tank Preparation (2000L/h), Sodium Hypochlorite Chlorination (2×6m³), High-Concentration Composite Carrier Silo (10m³), and Power Distribution Room**; includes 15-pump duty/standby auto-switchover, clickable 3D equipment inspection with Auto/Manual controls, LOD labels, zoned fly-to views, scene-only fullscreen, and offline mode.
+- **File**: `scenarios/water-treatment/32-污水厂加药加氯间2.5D组态HMI.html`
+
+<details>
+<summary>Multi-condition & closeup screenshots (32)</summary>
+
+| Full Plant Overview | PAC Zone Closeup | Pump Fault & Standby Switchover | Offline Mode |
+|---|---|---|---|
+| ![32 main](docs/screenshots/32-dosing-chlorination-25d.png) | ![32 pac](docs/screenshots/states/32-pac-closeup.png) | ![32 fault](docs/screenshots/states/32-fault-switch.png) | ![32 offline](docs/screenshots/states/32-offline.png) |
+
+</details>
+
+### 31 WWTP Full-Plant Process Overview 3D Digital Twin
 - **Layout**: Full-plant process control overview — 64px deep-blue navigation rail, top bar + 9-stage secondary tabs, full-bleed Three.js 3D plant canvas, collapsible left/right glass HUD panels, and 8 bottom stage quick-focus cards.
 - **Capabilities**: 16 procedural hydraulic structures & buildings with 6-color animated process pipework; supports 45° isometric / top / side / reset / structure X-ray / label toggle, 1#/2# series switch, inlet-vs-outlet water quality comparison, dark/light dual theme, and 4 repeatable simulated conditions (steady / storm peak / quality warning / offline).
 - **File**: `scenarios/water-treatment/31-污水处理厂全厂工艺总览3D数字孪生.html`
