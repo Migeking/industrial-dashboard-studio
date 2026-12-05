@@ -656,7 +656,12 @@ with sync_playwright() as playwright:
     showcase.route("http://**/*", lambda route: route.abort())
     showcase.route("https://**/*", lambda route: route.abort())
     showcase.goto((ROOT / "apps" / "showcase" / "index.html").as_uri(), wait_until="networkidle")
-    assert showcase.locator(".card").count() == 31
+    expected_scene_numbers = {
+        int(scene.name.split("-", 1)[0])
+        for scene in (ROOT / "scenarios").rglob("*.html")
+        if scene.name.split("-", 1)[0].isdigit()
+    }
+    assert showcase.locator(".card").count() == len(expected_scene_numbers)
     latest_card = showcase.locator('.card[data-src*="31-"]')
     latest_card.scroll_into_view_if_needed()
     assert latest_card.is_visible()
