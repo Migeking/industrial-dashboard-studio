@@ -16,6 +16,12 @@ const types = {
   ".jpeg":"image/jpeg", ".svg":"image/svg+xml", ".avif":"image/avif",
 };
 const encodePath = value => value.split("/").map(encodeURIComponent).join("/");
+const editableCases = [
+  { id:"studio-basin-containers", title:"污水工艺 · 可组态池体", description:"三段生化池、双格调节池、双渠曝气沉砂池。分格、所属设备和仪表分别组态，可作为组合复用。" },
+  { id:"studio-27-aeration", number:"27", title:"曝气风机 · 送风与设定", description:"区分离心风机与罗茨曝气风机。组态启停、风量设定、回读、许可和联锁。" },
+  { id:"studio-05-return", number:"05", title:"污泥回流泵站 · 设备操作", description:"沿用回流泵站工艺画面，在设备弹窗和常驻面板中复用同一套启停配置。" },
+  { id:"studio-25-dewatering", number:"25", title:"污泥浓缩脱水 · 工况与趋势", description:"沿用浓缩脱水工程，集中管理工况、加药演示值和趋势窗口。" },
+];
 const existsDir = file => fs.readdir(file, { withFileTypes:true }).catch(error => {
   if (error.code === "ENOENT") return [];
   throw error;
@@ -24,6 +30,15 @@ const existsDir = file => fs.readdir(file, { withFileTypes:true }).catch(error =
 export async function createCaseLibrary(root) {
   const cases = [];
   const files = new Map();
+  const templates = new Map();
+  const exampleDir = path.join(root, "apps/scada-designer/examples/cases");
+  for (const item of editableCases) {
+    templates.set(item.id, path.join(exampleDir, item.id + ".json"));
+    const thumbnail = "/case-thumbnails/" + item.id + ".webp";
+    files.set(thumbnail, path.join(exampleDir, item.id + ".webp"));
+    cases.push({ ...item, editable:true, category:"water-treatment", categoryLabel:"水处理",
+      url:"/view?case=" + encodeURIComponent(item.id), thumbnail });
+  }
   const screenshots = (await fs.readdir(path.join(root, "docs/screenshots"))).sort();
   for (const [category, categoryLabel] of Object.entries(categories)) {
     for (const file of await existsDir(path.join(root, "scenarios", category))) {
@@ -43,7 +58,8 @@ export async function createCaseLibrary(root) {
       cases.push({ id, number, title, category, categoryLabel, url:encodePath(scenario), thumbnail:encodePath(thumb) });
     }
   }
-  cases.sort((a, b) => a.id.localeCompare(b.id, "en"));
+  cases.sort((a, b) => Number(!!b.editable) - Number(!!a.editable) ||
+    (a.editable ? 0 : a.id.localeCompare(b.id, "en")));
 
   async function asset(url) {
     const pathname = decodeURIComponent(url);
@@ -71,5 +87,10 @@ export async function createCaseLibrary(root) {
     }
   }
 
-  return { cases, asset };
+  async function caseDocument(id) {
+    const file = templates.get(id);
+    return file ? JSON.parse(await fs.readFile(file, "utf8")) : null;
+  }
+
+  return { cases, asset, caseDocument };
 }

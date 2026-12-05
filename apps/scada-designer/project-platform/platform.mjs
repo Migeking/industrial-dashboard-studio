@@ -21,6 +21,7 @@ createApp({
   setup() {
     const projects = ref([]), cases = ref([]), tab = ref(tabFromUrl());
     const query = ref(""), category = ref(""), linkedCase = ref(caseFromUrl());
+    const caseKind = ref("editable");
     const loading = ref(true), notice = ref(""), error = ref(""), busy = ref(false);
     const importInput = ref(), formDialog = ref(), nameInput = ref();
     const form = ref({ mode:"create", item:null, name:"" });
@@ -28,16 +29,18 @@ createApp({
     const caseIndex = computed(() => new Map(cases.value.map(item => [item.id, item])));
     const caseFor = project => caseIndex.value.get(project.caseId);
     const caseProjects = item => projects.value.filter(project => project.caseId === item.id);
-    const categories = computed(() => [...new Map(cases.value.map(item => [item.category,item.categoryLabel]))]
+    const currentCases = computed(() => cases.value.filter(item => !!item.editable === (caseKind.value === "editable")));
+    const categories = computed(() => [...new Map(currentCases.value.map(item => [item.category,item.categoryLabel]))]
       .map(([id,name]) => ({ id,name })));
     const matches = text => text.toLocaleLowerCase().includes(query.value.trim().toLocaleLowerCase());
-    const visibleCases = computed(() => cases.value.filter(item =>
+    const visibleCases = computed(() => currentCases.value.filter(item =>
       (!category.value || item.category === category.value) &&
       matches([item.id,item.number,item.title,item.categoryLabel].join(" "))));
     const visibleProjects = computed(() => projects.value.filter(project =>
       (!linkedCase.value || project.caseId === linkedCase.value) &&
       matches([project.name,project.caseId,caseFor(project)?.title].join(" "))));
-    const formTitle = computed(() => ({ create:"新建工程", rename:"重命名工程", copy:"复制工程草稿", case:"新建关联工程" })[form.value.mode]);
+    const formTitle = computed(() => form.value.mode === "case" && form.value.item?.editable ? "从案例新建工程" :
+      ({ create:"新建工程", rename:"重命名工程", copy:"复制工程草稿", case:"新建关联工程" })[form.value.mode]);
 
     function navigate(nextTab) {
       const nextUrl = nextTab === "cases" ? "/projects?tab=cases" : "/projects";
@@ -70,7 +73,7 @@ createApp({
     function openForm(mode, item = null, event) {
       if (event) event.target.closest("details")?.removeAttribute("open");
       const name = mode === "rename" ? item.name : mode === "copy" ? item.name.slice(0,77) + " 副本" :
-        mode === "case" ? item.number + " " + item.title : "";
+        mode === "case" ? (item.editable ? item.title : item.number + " " + item.title) : "";
       form.value = { mode, item, name };
       error.value = "";
       formDialog.value.showModal();
@@ -130,7 +133,7 @@ createApp({
       void load();
     });
     return {
-      tab, projects, cases, query, category, categories, linkedCase, loading, notice, form, busy, error,
+      tab, projects, cases, query, category, categories, caseKind, linkedCase, loading, notice, form, busy, error,
       importInput, formDialog, nameInput, sourceNames, visibleCases, visibleProjects, formTitle,
       caseFor, caseProjects, navigate, showLinked, openForm, importProject, submit,
       editorUrl: project => projectUrl("/editor", project),

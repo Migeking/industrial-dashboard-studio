@@ -1,0 +1,1104 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "a2oBasin",
+      "file": "a2oBasin.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            2.3067,
+            31.4011
+          ],
+          "right": [
+            97.304,
+            31.4011
+          ],
+          "airIn": [
+            75.3067,
+            8.7473
+          ],
+          "recycleIn": [
+            30.6307,
+            48.5559
+          ],
+          "bottom": [
+            67.3253,
+            60.3909
+          ]
+        }
+      },
+      "sha256": "e600dc27da448f51c26c06fccaa2caac744b7c7d2d93e0f43d83d8ad5089dc21",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide frontal cross-section of a three-cell A2O basin. Two crosswalls, left anaerobic slow mixer, middle anoxic slow mixer, right largest aerated zone with diffuser rail and a few simple bubble dots. Left inlet and right outlet both horizontal, short air inlet high above right zone, recycle and drain ports at bottom.",
+      "reference": "packages/components/studio/assets/water/a2oBasin.webp",
+      "edits": []
+    },
+    {
+      "id": "equalizationBasin",
+      "file": "equalizationBasin.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            1.82,
+            37.7648
+          ],
+          "right": [
+            98.0827,
+            38.6682
+          ],
+          "top": [
+            76.6693,
+            6.2659
+          ],
+          "bottom": [
+            87.668,
+            60.5909
+          ]
+        }
+      },
+      "sha256": "194dc5c446f52435eb77e8e46be54dac2e281ddfafe1518c7a8db4b918ae84d4",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide two-cell equalization basin section with ONE tall central concrete wall, two distinct level lines and one little submersible mixer in each cell. Short inlet at left, outlet at right, top auxiliary return, low right drain.",
+      "reference": "packages/components/studio/assets/water/equalizationBasin.webp",
+      "edits": []
+    },
+    {
+      "id": "gritChamber",
+      "file": "gritChamber.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            2.0147,
+            35.1182
+          ],
+          "right": [
+            97.9853,
+            35.1182
+          ],
+          "bottom": [
+            17.004,
+            57.9925
+          ]
+        }
+      },
+      "sha256": "65ab2e8eb414bacc44634cb888b29f38801fadd0412d3d30b36dd22cda90eb7b",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide two-lane horizontal-flow grit chamber, the two lanes shown in a strict direct overhead plan to read clearly. A center longitudinal wall, bridge across center, gates at inlet, small beige grit pockets. Left water inlet, right water outlet and bottom-left grit stub.",
+      "reference": "packages/components/studio/assets/water/gritChamber.webp",
+      "edits": []
+    },
+    {
+      "id": "baffledFlocculator",
+      "file": "baffledFlocculator.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            2.0147,
+            29.5509
+          ],
+          "right": [
+            97.9853,
+            29.5509
+          ],
+          "bottom": [
+            67.7147,
+            55.3464
+          ]
+        }
+      },
+      "sha256": "d240168aa84bae8404429403612d575c6f631f96e712aeda48df21d0639fadb4",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide frontal engineering section of a three-stage folded-plate flocculation basin: three visibly separate zones with chevron baffles whose spacing increases, teal water, no motors. Left horizontal inlet, right horizontal outlet, drain under right cell.",
+      "reference": "packages/components/studio/assets/water/baffledFlocculator.webp",
+      "edits": []
+    },
+    {
+      "id": "vFilterBasin",
+      "file": "vFilterBasin.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            2.0147,
+            20.8091
+          ],
+          "right": [
+            97.9853,
+            33.1324
+          ],
+          "washA": [
+            31.02,
+            58.6807
+          ],
+          "washB": [
+            69.3693,
+            58.6807
+          ]
+        }
+      },
+      "sha256": "986be964b2d808b98b9dd68f5e181aa3c3d1e12ebc68839a34deb025faea1230",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide two-cell V-shaped rapid-gravity filter elevation cutaway. Shared concrete wall with left and right cells, each with a V-shaped water trough, blue water, thin dark charcoal/tan horizontal filtration layers, underdrain line. Horizontal inlet left, outlet right; two separate downward low backwash connections.",
+      "reference": "packages/components/studio/assets/water/vFilterBasin.webp",
+      "edits": []
+    },
+    {
+      "id": "clearwellBasin",
+      "file": "clearwellBasin.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            1.82,
+            33.4398
+          ],
+          "right": [
+            97.9853,
+            51.507
+          ],
+          "bottom": [
+            50.0,
+            60.1841
+          ]
+        }
+      },
+      "sha256": "73172bec918217bb7e04bcaa45a0f252303d2d0ac6691516a70f191bb5314af3",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide two-compartment clearwell elevation section, two shallow pale blue water chambers, central partition, staggered submerged baffles, partially roofed with two square inspection hatches and small vents. Inlet left, water outlet right, low center drain.",
+      "reference": "packages/components/studio/assets/water/clearwellBasin.webp",
+      "edits": []
+    },
+    {
+      "id": "polymerPreparation",
+      "file": "polymerPreparation.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            11.8021,
+            39.1309
+          ],
+          "right": [
+            87.9604,
+            44.8909
+          ],
+          "top": [
+            28.8375,
+            2.8036
+          ],
+          "bottom": [
+            68.15,
+            64.2655
+          ]
+        }
+      },
+      "sha256": "9472e9acc0a82ac8928b377830363130f436643ebb50be1e8eda542b3027f1a8",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. PAM three-chamber polymer make-down skid. Three chambers, compact dry powder hopper, one mixer shaft over first cell, thin low pump and discharge line, left dilution water, right dosing outlet.",
+      "reference": "packages/components/studio/assets/surfaces/polymerPreparation.webp",
+      "edits": []
+    },
+    {
+      "id": "dissolvedAirFlotation",
+      "file": "dissolvedAirFlotation.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            2.0147,
+            33.6582
+          ],
+          "right": [
+            98.18,
+            33.6582
+          ],
+          "top": [
+            14.376,
+            4.1091
+          ],
+          "bottom": [
+            75.988,
+            51.4
+          ]
+        }
+      },
+      "sha256": "5c602ca08957df077aa7e1c07a6411707d987ccfff21adac0877059245714a91",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Dissolved air flotation rectangular basin elevation, inlet and compact floc section at left, broad flotation cell with slightly dotted surface skimming chain, shallow clarified outlet at right, surface scum collection and chemical port.",
+      "reference": "packages/components/studio/assets/surfaces/dissolvedAirFlotation.webp",
+      "edits": []
+    },
+    {
+      "id": "liftStation",
+      "file": "liftStation.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            26.7933,
+            36.84
+          ],
+          "right": [
+            73.1233,
+            10.2
+          ],
+          "top": [
+            49.4875,
+            11.2473
+          ],
+          "bottom": [
+            50.6175,
+            65.2473
+          ]
+        }
+      },
+      "sha256": "638448161f800d0fee28f8f4d1ff1cb1f8ce2fa38ab6fda9d9c1378b59211a32",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Packaged wet-well sewage lift station elevation cutaway; simple vertical ribbed cylindrical shell cut open to show two low blue submersible pumps on rails, wet well inlet side left and combined pressure discharge side right.",
+      "reference": "packages/components/studio/assets/surfaces/liftStation.webp",
+      "edits": []
+    },
+    {
+      "id": "lamellaClarifier",
+      "file": "lamellaClarifier.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            6.6875,
+            29.5745
+          ],
+          "right": [
+            93.3125,
+            29.5745
+          ],
+          "top": [
+            67.0625,
+            5.0291
+          ],
+          "bottom": [
+            56.5625,
+            61.9091
+          ]
+        }
+      },
+      "sha256": "e9d7378cd7d9589d3cf8d07bd8796cb9b28f12a3a4c00e03c58889589560f2af",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. High-rate lamella clarifier section, compact three-step rectangular cutaway including left rapid mixer, center slow mixer and wide right settling section with distinct parallel slanted plates above a sludge hopper. Clear inlet left, outlet right, dosing stub at top and sludge flange at bottom.",
+      "reference": "packages/components/studio/assets/surfaces/lamellaClarifier.webp",
+      "edits": []
+    },
+    {
+      "id": "highRateClarifier",
+      "file": "highRateClarifier.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            1.82,
+            36.0665
+          ],
+          "right": [
+            98.18,
+            36.0665
+          ],
+          "pacIn": [
+            26.64,
+            6.3356
+          ],
+          "pamIn": [
+            49.0267,
+            6.3356
+          ],
+          "bottom": [
+            61.972,
+            58.1324
+          ]
+        }
+      },
+      "sha256": "e2e3e76cb761ab5c2599be2115d4c4fee4fb211f11c58b7dd3f54c2d2082dff8",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. High-density Densadeg-style flocculation/settling section, short deep left rapid mix tank, center large baffle cylinder slow mix, broad right lamella zone and V-shaped sludge hopper. Side inlet and outlet, two clearly SEPARATE small upward dosing stubs above first two compartments, bottom outlet.",
+      "reference": "packages/components/studio/assets/surfaces/highRateClarifier.webp",
+      "edits": []
+    },
+    {
+      "id": "dualChemicalDosing",
+      "file": "dualChemicalDosing.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "pacOut": [
+            13.9471,
+            53.5964
+          ],
+          "pamOut": [
+            85.9696,
+            53.5964
+          ]
+        }
+      },
+      "sha256": "a66b3dc296c858a4a21ea2d6b373e2e7201e2b1f1b4d3341a34a63760f90ae7f",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Dual PAC/PAM dosing skid in elevation: one vertical day tank at left, rectangular three-slot PAM preparation at right, two small separate metering pumps. One outlet facing left near base, one facing right near base.",
+      "reference": "packages/components/studio/assets/surfaces/dualChemicalDosing.webp",
+      "edits": []
+    },
+    {
+      "id": "circularClarifier",
+      "file": "circularClarifier.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            1.82,
+            35.9227
+          ],
+          "right": [
+            98.18,
+            35.9227
+          ],
+          "top": [
+            3.6693,
+            13.6455
+          ],
+          "bottom": [
+            50.0,
+            62.75
+          ]
+        }
+      },
+      "sha256": "235aa75d286b8f151fa99928e3267314c7d45b79a168af5bf7abef36d9a70f2c",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide section through radial secondary clarifier circular basin seen edge-on. Symmetric inclined floor to center sump, center feed well and scraper bridge with handrail, overflow collection at edge. Distinct center structure, short inlet left, outlet right and drain below.",
+      "reference": "packages/components/studio/assets/surfaces/circularClarifier.webp",
+      "edits": []
+    },
+    {
+      "id": "aerationTank",
+      "file": "aerationTank.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            1.82,
+            34.9977
+          ],
+          "right": [
+            98.18,
+            34.9977
+          ],
+          "top": [
+            73.36,
+            7.5341
+          ],
+          "bottom": [
+            85.624,
+            63.2386
+          ]
+        }
+      },
+      "sha256": "aa3dc73e4b4a7ea689d90ef43abc5767527cac900fabc98a4834c5a6d3568e38",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide section of a single long biological aeration tank with low rows of diffuser tubing and sparse even blue bubble dots, common air header rising above right side. Inlet left, outlet right, air above, drain below.",
+      "reference": "packages/components/studio/assets/surfaces/aerationTank.webp",
+      "edits": []
+    },
+    {
+      "id": "mbrModule",
+      "file": "mbrModule.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            12.7921,
+            35.8582
+          ],
+          "right": [
+            83.3704,
+            53.9236
+          ],
+          "top": [
+            12.9422,
+            10.3964
+          ],
+          "bottom": [
+            64.5996,
+            64.7236
+          ]
+        }
+      },
+      "sha256": "0105b49f6722c2bd44e4bc506c3ee33738c2508b37b9cf8565b58ee1e86a0903",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Wide elevation cutaway of submerged MBR membrane process tank: two clearly profiled rectangular membrane cassettes hung from permeate manifold with compact dark blue header, low aeration line. Inlet left, product outlet right, individual air and drain stubs.",
+      "reference": "packages/components/studio/assets/surfaces/mbrModule.webp",
+      "edits": []
+    },
+    {
+      "id": "dosingSkid",
+      "file": "dosingSkid.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            18.5675,
+            53.2036
+          ],
+          "right": [
+            81.4325,
+            53.2036
+          ],
+          "top": [
+            49.8095,
+            2.5418
+          ],
+          "bottom": [
+            49.365,
+            65.3127
+          ]
+        }
+      },
+      "sha256": "e2aad5d277af8a816727cadca820b6f1aca217e5ef847e9f8c4ef3dfa553ca0f",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Dual vertical chemical day tanks on a shallow skid, two little blue dosing pumps at the base and a plain electrical enclosure, simple lines and valves, fill and outlet stubs. No markings.",
+      "reference": "packages/components/studio/assets/surfaces/dosingSkid.webp",
+      "edits": []
+    },
+    {
+      "id": "filterTrain",
+      "file": "filterTrain.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            13.5346,
+            27.2836
+          ],
+          "right": [
+            86.3821,
+            36.12
+          ],
+          "top": [
+            19.2005,
+            9.2182
+          ],
+          "bottom": [
+            49.7376,
+            65.7709
+          ]
+        }
+      },
+      "sha256": "efb027d828942420e329cbf3cea680ee7d425d10a5936a5995133812f8aa4340",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Single rectangular gravity sand filter front section: one clear water chamber above dark media, thin tan support and pale grey gravel layers, underdrain, short inlet left and outlet right and one downward backwash port.",
+      "reference": "packages/components/studio/assets/surfaces/filterTrain.webp",
+      "edits": []
+    },
+    {
+      "id": "roSkid",
+      "file": "roSkid.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            1.82,
+            47.5
+          ],
+          "right": [
+            98.18,
+            27.5
+          ],
+          "top": [
+            60.9987,
+            6.1364
+          ],
+          "bottom": [
+            98.18,
+            48.4091
+          ]
+        }
+      },
+      "sha256": "bf19e7782d0deb8a779e8759876360ef26408ae3b9d6d78eaa66e8514173c47f",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Reverse-osmosis skid straight front elevation, two long horizontal pressure vessels stacked, sizeable blue high-pressure pump, small control panel, short stub connectors for feed left, product right, concentrate low, cleaning above. Retain distinct membrane vessel silhouette.",
+      "reference": "packages/components/studio/assets/surfaces/roSkid.webp",
+      "edits": []
+    },
+    {
+      "id": "uvChannel",
+      "file": "uvChannel.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            1.82,
+            44.6009
+          ],
+          "right": [
+            98.18,
+            44.6009
+          ],
+          "top": [
+            16.712,
+            13.9958
+          ],
+          "bottom": [
+            79.6867,
+            64.4459
+          ]
+        }
+      },
+      "sha256": "f1df9458e66fb4e8a29c858bfb0f5e6fe1bc1ebfd93b9003dbf63bacb7b95ffa",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Single long rectangular UV disinfection channel elevation cutaway, recognizable row of underwater horizontal lamps hanging on rack, teal water and rails, open-channel inlet left and outlet right, small upper service and low drain stubs.",
+      "reference": "packages/components/studio/assets/surfaces/uvChannel.webp",
+      "edits": []
+    },
+    {
+      "id": "gravityThickener",
+      "file": "gravityThickener.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            3.8,
+            33.4826
+          ],
+          "right": [
+            50.28,
+            54.8126
+          ],
+          "top": [
+            96.2,
+            33.4826
+          ]
+        }
+      },
+      "sha256": "9112c093a02ab3e33c7129b5331110c869333d9680d57048728ecc1c8d78f16c",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Compact circular gravity sludge thickener straight frontal section at center, bridge and slow scraper, small central cone of settled sludge with dark teal supernatant, side sludge feed and overflow, low sludge draw stub.",
+      "reference": "packages/components/studio/assets/water/gravityThickener.webp",
+      "edits": []
+    },
+    {
+      "id": "screwPump",
+      "file": "screwPump.webp",
+      "size": [
+        600,
+        280
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            3.14,
+            32.9729
+          ],
+          "right": [
+            47.444,
+            21.2233
+          ]
+        }
+      },
+      "sha256": "ee840e0dc20724e6e81d74ecaa930b7caa1a48b672d2b75bb26af523f9f5b9ef",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Horizontal progressive-cavity sludge feed pump. Long slender horizontal grey rotor tube, compact navy gearmotor, isolation flanges, suction at left, discharge near right, alignment from straight side elevation.",
+      "reference": "packages/components/studio/assets/water/screwPump.webp",
+      "edits": [
+        "Use case: precise-object-edit. Preserve this exact side elevation with the grey horizontal progressive cavity barrel, teal internals, navy motor at far right, low frame, muted flat palette and transparency. Add ONE short grey vertical pipe nozzle with a flange pointing up over the right part of the pumping barrel itself, just LEFT of the motor coupling, so a process pipe can visually connect. Keep left inlet; do not attach pipe to motor. No other changes; no text or label. Entire asset visible."
+      ]
+    },
+    {
+      "id": "decanterCentrifuge",
+      "file": "decanterCentrifuge.webp",
+      "size": [
+        640,
+        230
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            2.975,
+            20.8788
+          ],
+          "right": [
+            66.15,
+            40.5406
+          ],
+          "bottom": [
+            34.04,
+            40.5406
+          ]
+        }
+      },
+      "sha256": "b75819840847449b84f1315fbbe319419245acac4de07be1549a624dee0c815d",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Horizontal decanter centrifuge side elevation, long barrel with tapered conical solids end cutaway and dark navy drive, inlet at left, solids at right, thin low centrate stub, small aid injection port. Compact frame.",
+      "reference": "packages/components/studio/assets/water/decanterCentrifuge.webp",
+      "edits": []
+    },
+    {
+      "id": "cakeSilo",
+      "file": "cakeSilo.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            19.9467,
+            24.8121
+          ],
+          "right": [
+            61.48,
+            53.9188
+          ],
+          "top": [
+            47.1067,
+            11.6267
+          ]
+        }
+      },
+      "sha256": "e6dd9d0595418c62a79ad3c6e490a8c32e5abac26708380c08236885b18b5e08",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Cylindrical sludge-cake storage silo, vertical side elevation with a steep lower cone, simple compact inclined screw feed from left and clearly separable low right discharge, gray steel legs, blue gearmotor.",
+      "reference": "packages/components/studio/assets/water/cakeSilo.webp",
+      "edits": []
+    },
+    {
+      "id": "staticMixer",
+      "file": "staticMixer.webp",
+      "size": [
+        400,
+        140
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            19.3087,
+            21.9256
+          ],
+          "right": [
+            80.4412,
+            21.9256
+          ],
+          "top": [
+            49.875,
+            3.5589
+          ]
+        }
+      },
+      "sha256": "075c60b7f3cbb93cf602311773a3ba977138f8f318f9ea2253067fe27f7a843f",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. A horizontal cylindrical pipe static mixer straight side section, short straight flanged grey spool with two simple static helical inserts visible, one dosing branch pointing straight up; flange at either end.",
+      "reference": "packages/components/studio/assets/water/staticMixer.webp",
+      "edits": []
+    },
+    {
+      "id": "motor",
+      "file": "motor.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {}
+      },
+      "sha256": "52346c78147ae2e799c18540a0daeb18f650276fcad26c9fc7c0812eec1570e8",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Independent unbranded horizontal electric motor side elevation, medium blue finned rectangular-cylindrical body, small terminal box, shaft at left with base feet. No plumbing.",
+      "reference": "packages/components/studio/assets/water/motor.webp",
+      "edits": []
+    },
+    {
+      "id": "submersibleMixer",
+      "file": "submersibleMixer.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {}
+      },
+      "sha256": "eb0d957a350805b182b6bf3aa2a0d4f444656795cfa8c9778b46513534062a82",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Standalone submersible propeller mixer front-side orthographic elevation, short slim navy motor, broad silver 3-bladed stainless propeller and attachment bracket. No base skid and no plumbing.",
+      "reference": "packages/components/studio/assets/water/submersibleMixer.webp",
+      "edits": []
+    },
+    {
+      "id": "gritSeparator",
+      "file": "gritSeparator.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            4.2667,
+            30.0477
+          ],
+          "right": [
+            85.4667,
+            31.433
+          ],
+          "bottom": [
+            27.9733,
+            47.8539
+          ]
+        }
+      },
+      "sha256": "f967ba200df1eddc5cfe54e53905212e6441c37c1f684a54fec2dd22df357209",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Grit classifier straight side elevation, small clearly open settling hopper at lower left with a diagonally ascending silver inclined screw/conveyor towards upper right, blue gearbox. Side inlet near lower vessel and discharge at upper end.",
+      "reference": "packages/components/studio/assets/water/gritSeparator.webp",
+      "edits": []
+    },
+    {
+      "id": "rootsBlower",
+      "file": "rootsBlower.webp",
+      "size": [
+        680,
+        330
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            10.1671,
+            36.4447
+          ],
+          "right": [
+            97.1706,
+            36.0936
+          ]
+        }
+      },
+      "sha256": "63f479826b76b67de40bed9663427c1ea33a936d5ede40435cc5c9c9c4cb2209",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Distinct Roots positive-displacement blower in strict straight side elevation, broad rectangular blue casing with the two side-by-side metal rotor lobes visible in simple partial section, compact drive above/adjacent, lateral air stubs. Never a centrifugal spiral shell.",
+      "reference": "packages/components/studio/assets/water/rootsBlower.webp",
+      "edits": []
+    },
+    {
+      "id": "submersiblePump",
+      "file": "submersiblePump.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "right": [
+            69.2921,
+            49.4691
+          ],
+          "bottom": [
+            40.1977,
+            64.3442
+          ]
+        }
+      },
+      "sha256": "2c4f5f78b7ccc1a4b479d730fe11b95eacda065a550cece9f82560bd2981eced",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Vertical compact navy submersible sewage pump side elevation, cable and lifting eye at top, ductile iron bottom volute with round intake facing down and discharge elbow to right.",
+      "reference": "packages/components/studio/assets/water/submersiblePump.webp",
+      "edits": []
+    },
+    {
+      "id": "verticalMixer",
+      "file": "verticalMixer.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {}
+      },
+      "sha256": "0ae6a65c29b28304f4f71b70114b83567f2e30d9b719e6c220bbf76924bdcff2",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Vertical geared tank agitator side elevation, small navy motor on a mounting flange, long slim steel shaft and visible lower paddle blades. No plumbing.",
+      "reference": "packages/components/studio/assets/water/verticalMixer.webp",
+      "edits": []
+    },
+    {
+      "id": "chemicalTank",
+      "file": "chemicalTank.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "top": [
+            40.4375,
+            3.7091
+          ],
+          "right": [
+            72.8937,
+            54.2594
+          ]
+        }
+      },
+      "sha256": "148df32eff5b1c8abd0e3fcbd7ae6d70bdb001f048385a8230ad33d2d72bef10",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Small vertical chemical day tank in straight side elevation with pale gray cylindrical body and subdued blue liquid in a sight strip, narrow neck top inlet and short supply nozzle at lower right.",
+      "reference": "packages/components/studio/assets/water/chemicalTank.webp",
+      "edits": []
+    },
+    {
+      "id": "pressureFilter",
+      "file": "pressureFilter.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            13.2875,
+            37.1152
+          ],
+          "right": [
+            86.7125,
+            37.1152
+          ],
+          "bottom": [
+            53.7083,
+            58.2933
+          ]
+        }
+      },
+      "sha256": "2504192afab4f1866ee7776031409803f98c7cbfa30bed6e922d0c1786047802",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Vertical pressure sand filter vessel, straight side elevation with domed grey pressure vessel cap and pale blue-grey frame, simple section revealing tan filter bed and underdrain, front side valves. Two main side flanges and short top and lower backwash stubs.",
+      "reference": "packages/components/studio/assets/water/pressureFilter.webp",
+      "edits": []
+    },
+    {
+      "id": "screenRake",
+      "file": "screenRake.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            3.8,
+            44.4994
+          ],
+          "right": [
+            96.2,
+            44.4994
+          ],
+          "top": [
+            90.6,
+            30.0752
+          ]
+        }
+      },
+      "sha256": "6a978adabde8d453a0bcbff482574a59bb262dbca5ea5a0f6af62b445f312827",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Mechanical wastewater bar screen in strict side elevation, inclined upright bar rack with simple rake mechanism over an open shallow channel, blade comb evident, blue gearmotor on top. Water channel enters left and exits right, waste chute upper right.",
+      "reference": "packages/components/studio/assets/water/screenRake.webp",
+      "edits": []
+    },
+    {
+      "id": "screwPress",
+      "file": "screwPress.webp",
+      "size": [
+        480,
+        440
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            3.8,
+            31.9391
+          ],
+          "right": [
+            94.8,
+            36.1218
+          ],
+          "bottom": [
+            52.24,
+            48.1512
+          ]
+        }
+      },
+      "sha256": "b0f9b4ddf49e17e1757c01977a33ba365c585f42fe1ede75432f39f0805a897b",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Multi-disc screw sludge dewatering press side elevation, enclosed stack of repeated silver-grey discs shown in partial cutaway with one horizontal helical shaft, compact blue drive, feed flange left, cake outlet right and filtrate below.",
+      "reference": "packages/components/studio/assets/water/screwPress.webp",
+      "edits": []
+    },
+    {
+      "id": "pump",
+      "file": "pump.webp",
+      "size": [
+        340,
+        320
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            4.5765,
+            50.76
+          ],
+          "right": [
+            95.4235,
+            30.6038
+          ]
+        }
+      },
+      "sha256": "dd616a2412dbab5072e7f900b678261fffb2167bcfef4d7f5b0a8f50e93bdc4c",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Base-mounted end-suction centrifugal water pump side elevation, blue electric motor, volute and distinguishable suction/discharge. Show existing left and right pipeline flange couplings with discharge elbow bent right.",
+      "reference": "works/hmi-orthographic/references/pump.webp",
+      "edits": []
+    },
+    {
+      "id": "fan",
+      "file": "fan.webp",
+      "size": [
+        340,
+        320
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            4.5765,
+            43.5469
+          ],
+          "right": [
+            94.9647,
+            54.5841
+          ]
+        }
+      },
+      "sha256": "78cfb9482f1ebf94831079de97918c81c61cc59fceb8c6504e17aca4b8922e1c",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Centrifugal fan strict side elevation, large recognizable snail-scroll casing and blue motor, intake on left and tangential discharge elbow to right, stainless flanges. Do not depict a Roots blower.",
+      "reference": "packages/components/studio/assets/surfaces/fan.webp",
+      "edits": []
+    },
+    {
+      "id": "valve",
+      "file": "valve.webp",
+      "size": [
+        300,
+        280
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            17.33,
+            53.88
+          ],
+          "right": [
+            82.67,
+            53.88
+          ]
+        }
+      },
+      "sha256": "e6682c253842b17936eed71796ef76339851355f6dfca0f94e743357d1ba4ce6",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Electrically actuated industrial shutoff valve side elevation, straight horizontal flanged water line at center with grey wafer/globe valve body and compact blue electric actuator on stem above; simple clear geometry.",
+      "reference": "works/hmi-orthographic/references/valve.webp",
+      "edits": []
+    },
+    {
+      "id": "checkValve",
+      "file": "checkValve.webp",
+      "size": [
+        200,
+        120
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            4.46,
+            62.6
+          ],
+          "right": [
+            95.54,
+            62.6
+          ]
+        }
+      },
+      "sha256": "dd9e02b118a5ce7d3ee275ff95e219b7d7dde3cf9ce695526590a5fc8cc89166",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Horizontal swing check valve front-side elevation, flanged ends and grey body with raised bolted access cap, simple partial section with hinged swing disc. Compact rectangle and no electrical actuator.",
+      "reference": "works/hmi-orthographic/references/checkValve.webp",
+      "edits": []
+    },
+    {
+      "id": "tank",
+      "file": "tank.webp",
+      "size": [
+        440,
+        600
+      ],
+      "frame": {
+        "ports": {
+          "left": [
+            5.9,
+            46.506
+          ],
+          "right": [
+            94.1,
+            46.506
+          ],
+          "top": [
+            49.8218,
+            6.245
+          ],
+          "bottom": [
+            49.8218,
+            84.2147
+          ]
+        },
+        "levelWindow": [
+          74.72,
+          69.37,
+          69.19,
+          136.59
+        ]
+      },
+      "sha256": "aa16bdbf1bf473acba6044cd7e3ba5aef82ec6449eea406e6390302907a313cf",
+      "prompt": "Use case: stylized-concept. Asset: one isolated flat 2D equipment illustration for a production SCADA catalog. Use the input artwork only as a reference for the equipment identity and structural components. Redraw as TRUE orthographic 2D engineering elevation/section, zero perspective and zero receding side depth, no angled camera. Use a consistent compact industrial illustration visual language: thin dark desaturated slate outlines, light gray concrete/steel, muted teal water, desaturated navy motors and a little muted sand when required, opaque flat solid color fills, crisp clear shapes and restrained internal detail, 1.5–2px-equivalent uniform line weight when displayed 300px across. Absolutely NO photoreal texture, gradients, gloss, ground, ambient shadow, 3D thickness effects, labels, arrows, legends, numbers, background grid or text. Transparent actual alpha background. Single centered asset, all edges and ports present with breathing room (5–8% margin), purpose is legibility in both dark and light industrial HMI at small sizes. Vertical industrial cylindrical water storage vessel front elevation cutaway, pale stainless-grey shell and turquoise water, simple flat liquid level, short nozzle left and right, top feed and bottom drain. Transparent cutout around the outside.",
+      "reference": "packages/components/studio/assets/surfaces/tank.webp",
+      "edits": [
+        "Use case: precise-object-edit. Keep the exact existing tank 2D silhouette, symmetric grey steel body, four short nozzles, dark navy outlines and transparent external background. Change ONLY the interior of the front recessed rectangular liquid sight window: remove the turquoise liquid and its horizontal meniscus entirely; fill that whole inset interior with one uniformly pale neutral cool grey so that a real-time HMI can draw its liquid at any height. Keep the dark rim surrounding the sight window. No labels or shadow; same straight orthographic front view."
+      ]
+    }
+  ]
+}

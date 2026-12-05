@@ -57,6 +57,8 @@ h1{margin:0;font-size:30px;line-height:1.25;letter-spacing:-.04em}
 .page-heading p{margin:9px 0 0;color:var(--muted);font-size:14px}
 .heading-actions,.row-actions,.form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .browse{display:flex;align-items:center;gap:14px;padding:13px 16px;margin-bottom:17px;background:#eaf0f3;border:1px solid var(--line);border-radius:6px;flex-wrap:wrap}
+.case-mode{display:flex;gap:5px}
+.case-mode button[aria-pressed="true"]{background:#22556a;color:#fff;border-color:#22556a}
 .filter{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;white-space:nowrap}
 .filter:first-child{flex:1;max-width:500px}
 input,select{min-height:38px;min-width:0;border:1px solid #b8c9d3;border-radius:4px;background:white;color:var(--ink);padding:6px 10px}
@@ -89,6 +91,7 @@ input,select{min-height:38px;min-width:0;border:1px solid #b8c9d3;border-radius:
 .case-image:focus-visible{outline-offset:-4px;z-index:1}
 .case-image b{position:absolute;left:10px;top:10px;background:#173441;color:#fff;padding:4px 7px;border-radius:3px;font:600 13px Consolas,monospace}
 .case-copy{padding:13px 15px;display:flex;flex-direction:column;flex:1}
+.case-description{margin:7px 0 11px;font-size:13px;line-height:1.55;color:#455e6c}
 .case-category{margin:0 0 5px;color:var(--muted);font-size:12px}
 .case-actions{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:7px 12px;flex-wrap:wrap;font-size:13px}
 .case-actions a,.case-actions button{min-height:36px;display:inline-flex;align-items:center}

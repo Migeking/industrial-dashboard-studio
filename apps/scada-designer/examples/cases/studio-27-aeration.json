@@ -1,0 +1,1226 @@
+{
+  "format": "screen-document",
+  "version": 1,
+  "template": "blank",
+  "title": "曝气供风与操作",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "background": "#edf2f4"
+  },
+  "source": {
+    "kind": "json",
+    "data": "{\"points\":[{\"id\":\"run\",\"value\":true,\"quality\":\"good\",\"kind\":\"boolean\",\"unit\":\"\"},{\"id\":\"value\",\"value\":420,\"quality\":\"good\",\"kind\":\"number\",\"unit\":\"m³/h\"},{\"id\":\"permit\",\"value\":true,\"quality\":\"good\",\"kind\":\"boolean\",\"unit\":\"\"},{\"id\":\"lock\",\"value\":false,\"quality\":\"good\",\"kind\":\"boolean\",\"unit\":\"\"},{\"id\":\"set\",\"value\":450,\"quality\":\"good\",\"kind\":\"number\",\"unit\":\"m³/h\"},{\"id\":\"DEMO.RB.PRESSURE\",\"label\":\"RB-101 出风压力\",\"kind\":\"number\",\"value\":53.8,\"unit\":\"kPa\",\"quality\":\"good\"},{\"id\":\"DEMO.RB.HZ\",\"label\":\"RB-101 运行频率\",\"kind\":\"number\",\"value\":36,\"unit\":\"Hz\",\"quality\":\"good\"},{\"id\":\"DEMO.M.RUN\",\"label\":\"M-102 运行反馈\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"DEMO.AT.DO\",\"label\":\"曝气池溶解氧\",\"kind\":\"number\",\"value\":2.7,\"unit\":\"mg/L\",\"quality\":\"good\"},{\"id\":\"DEMO.AT.LEVEL\",\"label\":\"曝气池液位\",\"kind\":\"number\",\"value\":3.5,\"unit\":\"m\",\"quality\":\"good\"},{\"id\":\"DEMO.AT.AIRFLOW\",\"label\":\"曝气支路流量\",\"kind\":\"number\",\"value\":420,\"unit\":\"m³/h\",\"quality\":\"good\"},{\"id\":\"DEMO.M.AIR\",\"label\":\"M-102 实际送风量\",\"kind\":\"number\",\"value\":0,\"unit\":\"m³/h\",\"quality\":\"good\"},{\"id\":\"DEMO.M.PRESSURE\",\"label\":\"M-102 出风压力\",\"kind\":\"number\",\"value\":0,\"unit\":\"kPa\",\"quality\":\"good\"},{\"id\":\"DEMO.M.LOCK\",\"label\":\"M-102 操作联锁\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"DEMO.M.PERMIT\",\"label\":\"M-102 操作许可\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"DEMO.M.SET\",\"label\":\"M-102 风量设定回读\",\"kind\":\"number\",\"value\":350,\"unit\":\"m³/h\",\"quality\":\"good\"}]}",
+    "url": "",
+    "pollMs": 1000,
+    "maxAgeMs": 10000,
+    "demo": true
+  },
+  "mappings": [
+    {
+      "id": "run",
+      "label": "run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "run",
+      "timePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 1
+    },
+    {
+      "id": "value",
+      "label": "value",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "value",
+      "timePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 1
+    },
+    {
+      "id": "permit",
+      "label": "permit",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "permit",
+      "timePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 1
+    },
+    {
+      "id": "lock",
+      "label": "lock",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "lock",
+      "timePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 1
+    },
+    {
+      "id": "set",
+      "label": "set",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "set",
+      "timePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 1
+    },
+    {
+      "id": "DEMO.RB.PRESSURE",
+      "label": "RB-101 出风压力",
+      "kind": "number",
+      "unit": "kPa",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.RB.PRESSURE",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.RB.HZ",
+      "label": "RB-101 运行频率",
+      "kind": "number",
+      "unit": "Hz",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.RB.HZ",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.M.RUN",
+      "label": "M-102 运行反馈",
+      "kind": "boolean",
+      "unit": "",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.M.RUN",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.AT.DO",
+      "label": "曝气池溶解氧",
+      "kind": "number",
+      "unit": "mg/L",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.AT.DO",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.AT.LEVEL",
+      "label": "曝气池液位",
+      "kind": "number",
+      "unit": "m",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.AT.LEVEL",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.AT.AIRFLOW",
+      "label": "曝气支路流量",
+      "kind": "number",
+      "unit": "m³/h",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.AT.AIRFLOW",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.M.AIR",
+      "label": "M-102 实际送风量",
+      "kind": "number",
+      "unit": "m³/h",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.M.AIR",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.M.PRESSURE",
+      "label": "M-102 出风压力",
+      "kind": "number",
+      "unit": "kPa",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.M.PRESSURE",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.M.LOCK",
+      "label": "M-102 操作联锁",
+      "kind": "boolean",
+      "unit": "",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.M.LOCK",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.M.PERMIT",
+      "label": "M-102 操作许可",
+      "kind": "boolean",
+      "unit": "",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.M.PERMIT",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DEMO.M.SET",
+      "label": "M-102 风量设定回读",
+      "kind": "number",
+      "unit": "m³/h",
+      "root": "points",
+      "path": "value",
+      "keyField": "id",
+      "keyValue": "DEMO.M.SET",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "air-title",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "曝气供风与操作",
+      "x": 70,
+      "y": 30,
+      "w": 1080,
+      "h": 58,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#224253",
+        "fontSize": 46,
+        "fontWeight": 600,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120
+      },
+      "bindings": {},
+      "text": "曝气供风与操作"
+    },
+    {
+      "id": "fan",
+      "type": "screen-node",
+      "symbol": "rootsBlower",
+      "title": "RB-101 罗茨曝气风机",
+      "x": 110,
+      "y": 160,
+      "w": 505,
+      "h": 438,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth"
+      },
+      "bindings": {
+        "run": "run",
+        "value": "value",
+        "permit": "permit",
+        "lock": "lock",
+        "set": "set",
+        "pressure": "DEMO.RB.PRESSURE",
+        "frequency": "DEMO.RB.HZ"
+      },
+      "dataSlots": [
+        {
+          "key": "value",
+          "label": "送风量",
+          "kinds": [
+            "number"
+          ],
+          "role": "value",
+          "required": true
+        },
+        {
+          "key": "run",
+          "label": "运行反馈",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "run",
+          "required": false
+        },
+        {
+          "key": "fault",
+          "label": "故障反馈",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "fault",
+          "required": false
+        },
+        {
+          "key": "pressure",
+          "label": "出口压力",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "frequency",
+          "label": "运行频率",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "permit",
+          "label": "操作许可",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "lock",
+          "label": "联锁状态",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "set",
+          "label": "风量设定反馈",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": false
+        }
+      ],
+      "action": {
+        "type": "details"
+      },
+      "panel": {
+        "custom": {
+          "title": "RB-101 曝气供风",
+          "layout": "canvas",
+          "items": [
+            {
+              "id": "readings",
+              "type": "section",
+              "label": "设备反馈",
+              "rect": {
+                "x": 20,
+                "y": 12,
+                "width": 600,
+                "height": 36
+              }
+            },
+            {
+              "id": "e568c45c-8787-4c57-b0f0-309c52c76f1e",
+              "type": "read",
+              "label": "实际送风量",
+              "slot": "value",
+              "span": "half",
+              "rect": {
+                "x": 20,
+                "y": 60,
+                "width": 292,
+                "height": 73
+              }
+            },
+            {
+              "id": "discharge",
+              "type": "read",
+              "label": "出风压力",
+              "slot": "pressure",
+              "span": "half",
+              "rect": {
+                "x": 328,
+                "y": 60,
+                "width": 292,
+                "height": 73
+              }
+            },
+            {
+              "id": "condition",
+              "type": "status",
+              "label": "运行反馈",
+              "slot": "run",
+              "span": "half",
+              "tone": "running",
+              "onText": "运行",
+              "offText": "停止",
+              "rect": {
+                "x": 20,
+                "y": 147,
+                "width": 292,
+                "height": 66
+              }
+            },
+            {
+              "id": "lock-read",
+              "type": "status",
+              "label": "联锁信号",
+              "slot": "lock",
+              "span": "half",
+              "tone": "warning",
+              "onText": "联锁动作",
+              "offText": "未触发",
+              "rect": {
+                "x": 328,
+                "y": 147,
+                "width": 292,
+                "height": 66
+              }
+            },
+            {
+              "id": "operating",
+              "type": "section",
+              "label": "操作与设定",
+              "rect": {
+                "x": 20,
+                "y": 227,
+                "width": 600,
+                "height": 36
+              }
+            },
+            {
+              "id": "3701b806-ed19-476c-9df5-dd649fd35768",
+              "type": "signal",
+              "label": "启动曝气",
+              "slot": "run",
+              "value": true,
+              "permit": "permit",
+              "interlock": "lock",
+              "command": "DEMO.RB.START",
+              "span": "half",
+              "rect": {
+                "x": 20,
+                "y": 277,
+                "width": 292,
+                "height": 65
+              }
+            },
+            {
+              "id": "stop",
+              "type": "signal",
+              "label": "停止曝气",
+              "slot": "run",
+              "value": false,
+              "permit": "permit",
+              "interlock": "lock",
+              "command": "DEMO.RB.STOP",
+              "span": "half",
+              "rect": {
+                "x": 328,
+                "y": 277,
+                "width": 292,
+                "height": 65
+              }
+            },
+            {
+              "id": "100a422b-3c19-459f-a0aa-5c595a449105",
+              "type": "setpoint",
+              "label": "送风量设定",
+              "slot": "set",
+              "min": 300,
+              "max": 650,
+              "step": 25,
+              "permit": "permit",
+              "interlock": "lock",
+              "command": "DEMO.RB.FLOW",
+              "rect": {
+                "x": 20,
+                "y": 357,
+                "width": 600,
+                "height": 157
+              }
+            }
+          ],
+          "canvas": {
+            "width": 640,
+            "height": 536
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-centrifugal",
+      "type": "screen-node",
+      "symbol": "fan",
+      "title": "M-102 离心风机",
+      "x": 640,
+      "y": 200,
+      "w": 325,
+      "h": 306,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth"
+      },
+      "bindings": {
+        "run": "DEMO.M.RUN",
+        "value": "DEMO.M.AIR",
+        "panel-template-m102-1": "DEMO.M.AIR",
+        "panel-template-m102-2": "DEMO.M.PRESSURE",
+        "panel-template-m102-3": "DEMO.M.RUN",
+        "panel-template-m102-4": "DEMO.M.LOCK",
+        "panel-template-m102-5": "DEMO.M.PERMIT",
+        "panel-template-m102-6": "DEMO.M.SET"
+      },
+      "dataSlots": [
+        {
+          "key": "run",
+          "label": "运行反馈",
+          "kinds": [
+            "boolean"
+          ],
+          "required": true,
+          "role": "run"
+        },
+        {
+          "key": "fault",
+          "label": "故障反馈",
+          "kinds": [
+            "boolean"
+          ],
+          "required": false,
+          "role": "fault"
+        },
+        {
+          "key": "value",
+          "label": "运行数值",
+          "kinds": [
+            "number"
+          ],
+          "required": false,
+          "role": "value"
+        },
+        {
+          "key": "panel-template-m102-1",
+          "label": "送风量",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "panel-template-m102-2",
+          "label": "出口压力",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "panel-template-m102-3",
+          "label": "运行反馈",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "panel-template-m102-4",
+          "label": "联锁状态",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "panel-template-m102-5",
+          "label": "操作许可",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": false
+        },
+        {
+          "key": "panel-template-m102-6",
+          "label": "风量设定反馈",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": false
+        }
+      ],
+      "panel": {
+        "custom": {
+          "title": "M-102 离心风机",
+          "layout": "canvas",
+          "items": [
+            {
+              "id": "m102-7",
+              "type": "section",
+              "label": "设备反馈",
+              "rect": {
+                "x": 20,
+                "y": 12,
+                "width": 600,
+                "height": 36
+              }
+            },
+            {
+              "id": "m102-8",
+              "type": "read",
+              "label": "实际送风量",
+              "slot": "panel-template-m102-1",
+              "span": "half",
+              "rect": {
+                "x": 20,
+                "y": 60,
+                "width": 292,
+                "height": 73
+              }
+            },
+            {
+              "id": "m102-9",
+              "type": "read",
+              "label": "出风压力",
+              "slot": "panel-template-m102-2",
+              "span": "half",
+              "rect": {
+                "x": 328,
+                "y": 60,
+                "width": 292,
+                "height": 73
+              }
+            },
+            {
+              "id": "m102-10",
+              "type": "status",
+              "label": "运行反馈",
+              "slot": "panel-template-m102-3",
+              "span": "half",
+              "tone": "running",
+              "onText": "运行",
+              "offText": "停止",
+              "rect": {
+                "x": 20,
+                "y": 147,
+                "width": 292,
+                "height": 66
+              }
+            },
+            {
+              "id": "m102-11",
+              "type": "status",
+              "label": "联锁信号",
+              "slot": "panel-template-m102-4",
+              "span": "half",
+              "tone": "warning",
+              "onText": "联锁动作",
+              "offText": "未触发",
+              "rect": {
+                "x": 328,
+                "y": 147,
+                "width": 292,
+                "height": 66
+              }
+            },
+            {
+              "id": "m102-12",
+              "type": "section",
+              "label": "操作与设定",
+              "rect": {
+                "x": 20,
+                "y": 227,
+                "width": 600,
+                "height": 36
+              }
+            },
+            {
+              "id": "m102-13",
+              "type": "signal",
+              "label": "启动曝气",
+              "slot": "panel-template-m102-3",
+              "value": true,
+              "permit": "panel-template-m102-5",
+              "interlock": "panel-template-m102-4",
+              "span": "half",
+              "rect": {
+                "x": 20,
+                "y": 277,
+                "width": 292,
+                "height": 65
+              },
+              "command": "DEMO.M102.START"
+            },
+            {
+              "id": "m102-14",
+              "type": "signal",
+              "label": "停止曝气",
+              "slot": "panel-template-m102-3",
+              "value": false,
+              "permit": "panel-template-m102-5",
+              "interlock": "panel-template-m102-4",
+              "span": "half",
+              "rect": {
+                "x": 328,
+                "y": 277,
+                "width": 292,
+                "height": 65
+              },
+              "command": "DEMO.M102.STOP"
+            },
+            {
+              "id": "m102-15",
+              "type": "setpoint",
+              "label": "送风量设定",
+              "slot": "panel-template-m102-6",
+              "min": 300,
+              "max": 650,
+              "step": 25,
+              "permit": "panel-template-m102-5",
+              "interlock": "panel-template-m102-4",
+              "rect": {
+                "x": 20,
+                "y": 357,
+                "width": 600,
+                "height": 157
+              },
+              "command": "DEMO.M102.FLOW"
+            }
+          ],
+          "canvas": {
+            "width": 640,
+            "height": 536
+          }
+        }
+      },
+      "action": {
+        "type": "details"
+      }
+    },
+    {
+      "id": "operator-button",
+      "type": "screen-node",
+      "symbol": "button",
+      "title": "风机运行与风量",
+      "x": 672,
+      "y": 572,
+      "w": 315,
+      "h": 68,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120
+      },
+      "bindings": {},
+      "action": {
+        "type": "details",
+        "targetId": "fan"
+      }
+    },
+    {
+      "id": "demo-basin",
+      "type": "screen-node",
+      "symbol": "aerationTank",
+      "title": "生物曝气池",
+      "x": 120,
+      "y": 610,
+      "w": 570,
+      "h": 420,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "rendered"
+      },
+      "bindings": {
+        "value": "DEMO.AT.DO",
+        "level": "DEMO.AT.LEVEL",
+        "airFlow": "DEMO.AT.AIRFLOW"
+      }
+    },
+    {
+      "id": "air-operator",
+      "type": "screen-node",
+      "symbol": "controlPanel",
+      "title": "RB-101 罗茨曝气风机 · 操作面板",
+      "x": 1060,
+      "y": 130,
+      "w": 725,
+      "h": 840,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "targetKind": "equipment",
+        "targetIds": [
+          "fan"
+        ]
+      },
+      "bindings": {}
+    }
+  ],
+  "pipes": [
+    {
+      "id": "demo-air-header",
+      "type": "pipe",
+      "title": "曝气空气支路",
+      "source": {
+        "nodeId": "fan",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "demo-basin",
+        "portId": "top"
+      },
+      "vertices": [],
+      "style": {
+        "appearance": "galvanized",
+        "width": 8,
+        "color": "#8b762c"
+      },
+      "bindings": {}
+    }
+  ],
+  "panelTemplates": [
+    {
+      "id": "aeration-operation-panel",
+      "name": "曝气风机操作面板",
+      "custom": {
+        "title": "",
+        "layout": "canvas",
+        "items": [
+          {
+            "id": "readings",
+            "type": "section",
+            "label": "设备反馈",
+            "rect": {
+              "x": 20,
+              "y": 12,
+              "width": 600,
+              "height": 36
+            }
+          },
+          {
+            "id": "e568c45c-8787-4c57-b0f0-309c52c76f1e",
+            "type": "read",
+            "label": "实际送风量",
+            "slot": "slot-1",
+            "span": "half",
+            "rect": {
+              "x": 20,
+              "y": 60,
+              "width": 292,
+              "height": 73
+            }
+          },
+          {
+            "id": "discharge",
+            "type": "read",
+            "label": "出风压力",
+            "slot": "slot-2",
+            "span": "half",
+            "rect": {
+              "x": 328,
+              "y": 60,
+              "width": 292,
+              "height": 73
+            }
+          },
+          {
+            "id": "condition",
+            "type": "status",
+            "label": "运行反馈",
+            "slot": "slot-3",
+            "span": "half",
+            "tone": "running",
+            "onText": "运行",
+            "offText": "停止",
+            "rect": {
+              "x": 20,
+              "y": 147,
+              "width": 292,
+              "height": 66
+            }
+          },
+          {
+            "id": "lock-read",
+            "type": "status",
+            "label": "联锁信号",
+            "slot": "slot-4",
+            "span": "half",
+            "tone": "warning",
+            "onText": "联锁动作",
+            "offText": "未触发",
+            "rect": {
+              "x": 328,
+              "y": 147,
+              "width": 292,
+              "height": 66
+            }
+          },
+          {
+            "id": "operating",
+            "type": "section",
+            "label": "操作与设定",
+            "rect": {
+              "x": 20,
+              "y": 227,
+              "width": 600,
+              "height": 36
+            }
+          },
+          {
+            "id": "3701b806-ed19-476c-9df5-dd649fd35768",
+            "type": "signal",
+            "label": "启动曝气",
+            "slot": "slot-3",
+            "value": true,
+            "permit": "slot-5",
+            "interlock": "slot-4",
+            "span": "half",
+            "rect": {
+              "x": 20,
+              "y": 277,
+              "width": 292,
+              "height": 65
+            }
+          },
+          {
+            "id": "stop",
+            "type": "signal",
+            "label": "停止曝气",
+            "slot": "slot-3",
+            "value": false,
+            "permit": "slot-5",
+            "interlock": "slot-4",
+            "span": "half",
+            "rect": {
+              "x": 328,
+              "y": 277,
+              "width": 292,
+              "height": 65
+            }
+          },
+          {
+            "id": "100a422b-3c19-459f-a0aa-5c595a449105",
+            "type": "setpoint",
+            "label": "送风量设定",
+            "slot": "slot-6",
+            "min": 300,
+            "max": 650,
+            "step": 25,
+            "permit": "slot-5",
+            "interlock": "slot-4",
+            "rect": {
+              "x": 20,
+              "y": 357,
+              "width": 600,
+              "height": 157
+            }
+          }
+        ],
+        "canvas": {
+          "width": 640,
+          "height": 536
+        }
+      },
+      "slots": [
+        {
+          "key": "slot-1",
+          "label": "送风量",
+          "kinds": [
+            "number"
+          ]
+        },
+        {
+          "key": "slot-2",
+          "label": "出口压力",
+          "kinds": [
+            "number"
+          ]
+        },
+        {
+          "key": "slot-3",
+          "label": "运行反馈",
+          "kinds": [
+            "boolean"
+          ]
+        },
+        {
+          "key": "slot-4",
+          "label": "联锁状态",
+          "kinds": [
+            "boolean"
+          ]
+        },
+        {
+          "key": "slot-5",
+          "label": "操作许可",
+          "kinds": [
+            "boolean"
+          ]
+        },
+        {
+          "key": "slot-6",
+          "label": "风量设定反馈",
+          "kinds": [
+            "number"
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "panel-reuse",
+      "title": "模板复用",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "background": "#edf2f4"
+      },
+      "nodes": [
+        {
+          "id": "template-reuse-heading",
+          "type": "screen-node",
+          "symbol": "text",
+          "title": "曝气风机 · 模板复用",
+          "x": 80,
+          "y": 60,
+          "w": 1500,
+          "h": 70,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "transparent",
+            "stroke": "#547185",
+            "color": "#214354",
+            "fontSize": 46,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "text": "曝气风机 · 模板复用"
+        },
+        {
+          "id": "reuse-rb101",
+          "type": "screen-node",
+          "symbol": "controlPanel",
+          "title": "RB-101 罗茨曝气风机",
+          "x": 100,
+          "y": 170,
+          "w": 790,
+          "h": 800,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#ffffff",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "targetKind": "equipment",
+            "targetIds": [
+              "fan"
+            ]
+          },
+          "bindings": {}
+        },
+        {
+          "id": "reuse-m102",
+          "type": "screen-node",
+          "symbol": "controlPanel",
+          "title": "M-102 离心风机",
+          "x": 1030,
+          "y": 170,
+          "w": 790,
+          "h": 800,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#ffffff",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "targetKind": "equipment",
+            "targetIds": [
+              "demo-centrifugal"
+            ]
+          },
+          "bindings": {}
+        }
+      ],
+      "pipes": []
+    }
+  ]
+}

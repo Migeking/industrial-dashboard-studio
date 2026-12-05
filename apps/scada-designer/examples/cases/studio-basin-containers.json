@@ -1,0 +1,3866 @@
+{
+  "format": "screen-document",
+  "version": 1,
+  "template": "blank",
+  "title": "污水工艺 · 可组态池体",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "background": "#edf2f4",
+    "theme": "process-gray",
+    "purpose": "process"
+  },
+  "source": {
+    "kind": "json",
+    "data": "{\"points\":[{\"id\":\"bio-orp-a\",\"label\":\"厌氧 ORP\",\"value\":-168,\"unit\":\"mV\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"bio-orp-b\",\"label\":\"缺氧 ORP\",\"value\":-46,\"unit\":\"mV\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"bio-do\",\"label\":\"好氧溶解氧\",\"value\":2.48,\"unit\":\"mg/L\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"bio-mx-a-run\",\"label\":\"MX-01 厌氧搅拌机 运行\",\"value\":true,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"bio-mx-a-value\",\"label\":\"MX-01 厌氧搅拌机 过程值\",\"value\":29,\"unit\":\"Hz\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"bio-mx-b-run\",\"label\":\"MX-02 缺氧搅拌机 运行\",\"value\":true,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"bio-mx-b-value\",\"label\":\"MX-02 缺氧搅拌机 过程值\",\"value\":32,\"unit\":\"Hz\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"bio-blower-run\",\"label\":\"RB-01 好氧供风 运行\",\"value\":true,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"bio-blower-value\",\"label\":\"RB-01 好氧供风 过程值\",\"value\":415,\"unit\":\"m³/h\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"equalization-level-a\",\"label\":\"A 格液位\",\"value\":2.64,\"unit\":\"m\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"equalization-level-b\",\"label\":\"B 格液位\",\"value\":3.15,\"unit\":\"m\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"equalization-mix-a-run\",\"label\":\"MX-11 A 格搅拌机 运行\",\"value\":true,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"equalization-mix-a-value\",\"label\":\"MX-11 A 格搅拌机 过程值\",\"value\":32,\"unit\":\"Hz\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"equalization-mix-b-run\",\"label\":\"MX-12 B 格搅拌机 运行\",\"value\":false,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"equalization-mix-b-value\",\"label\":\"MX-12 B 格搅拌机 过程值\",\"value\":0,\"unit\":\"Hz\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"equalization-pump-a-run\",\"label\":\"SP-11 A 格输送泵 运行\",\"value\":true,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"equalization-pump-a-value\",\"label\":\"SP-11 A 格输送泵 过程值\",\"value\":36,\"unit\":\"Hz\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"equalization-pump-b-run\",\"label\":\"SP-12 B 格输送泵 运行\",\"value\":false,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"equalization-pump-b-value\",\"label\":\"SP-12 B 格输送泵 过程值\",\"value\":0,\"unit\":\"Hz\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"equalization-outflow\",\"label\":\"出水流量\",\"value\":535,\"unit\":\"m³/h\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"aerated-grit-level-a\",\"label\":\"A 渠液位\",\"value\":1.71,\"unit\":\"m\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"aerated-grit-level-b\",\"label\":\"B 渠液位\",\"value\":1.65,\"unit\":\"m\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"aerated-grit-air-a\",\"label\":\"A 渠供风\",\"value\":110,\"unit\":\"m³/h\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"aerated-grit-air-b\",\"label\":\"B 渠供风\",\"value\":108,\"unit\":\"m³/h\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"aerated-grit-blower-run\",\"label\":\"RB-21 沉砂供风 运行\",\"value\":true,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"aerated-grit-blower-value\",\"label\":\"RB-21 沉砂供风 过程值\",\"value\":218,\"unit\":\"m³/h\",\"quality\":\"good\",\"kind\":\"number\"},{\"id\":\"aerated-grit-separator-run\",\"label\":\"GS-21 砂水分离器 运行\",\"value\":true,\"unit\":\"\",\"quality\":\"good\",\"kind\":\"boolean\"},{\"id\":\"aerated-grit-separator-value\",\"label\":\"GS-21 砂水分离器 过程值\",\"value\":17,\"unit\":\"Hz\",\"quality\":\"good\",\"kind\":\"number\"}]}",
+    "url": "",
+    "pollMs": 1000,
+    "maxAgeMs": 10000,
+    "demo": true
+  },
+  "mappings": [
+    {
+      "id": "bio-orp-a",
+      "label": "厌氧 ORP",
+      "kind": "number",
+      "unit": "mV",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-orp-a",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-orp-b",
+      "label": "缺氧 ORP",
+      "kind": "number",
+      "unit": "mV",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-orp-b",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-do",
+      "label": "好氧溶解氧",
+      "kind": "number",
+      "unit": "mg/L",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-do",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-mx-a-run",
+      "label": "MX-01 厌氧搅拌机 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-mx-a-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-mx-a-value",
+      "label": "MX-01 厌氧搅拌机 过程值",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-mx-a-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-mx-b-run",
+      "label": "MX-02 缺氧搅拌机 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-mx-b-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-mx-b-value",
+      "label": "MX-02 缺氧搅拌机 过程值",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-mx-b-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-blower-run",
+      "label": "RB-01 好氧供风 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-blower-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "bio-blower-value",
+      "label": "RB-01 好氧供风 过程值",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "bio-blower-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-level-a",
+      "label": "A 格液位",
+      "kind": "number",
+      "unit": "m",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-level-a",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-level-b",
+      "label": "B 格液位",
+      "kind": "number",
+      "unit": "m",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-level-b",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-mix-a-run",
+      "label": "MX-11 A 格搅拌机 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-mix-a-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-mix-a-value",
+      "label": "MX-11 A 格搅拌机 过程值",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-mix-a-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-mix-b-run",
+      "label": "MX-12 B 格搅拌机 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-mix-b-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-mix-b-value",
+      "label": "MX-12 B 格搅拌机 过程值",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-mix-b-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-pump-a-run",
+      "label": "SP-11 A 格输送泵 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-pump-a-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-pump-a-value",
+      "label": "SP-11 A 格输送泵 过程值",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-pump-a-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-pump-b-run",
+      "label": "SP-12 B 格输送泵 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-pump-b-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-pump-b-value",
+      "label": "SP-12 B 格输送泵 过程值",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-pump-b-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "equalization-outflow",
+      "label": "出水流量",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "equalization-outflow",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-level-a",
+      "label": "A 渠液位",
+      "kind": "number",
+      "unit": "m",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-level-a",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-level-b",
+      "label": "B 渠液位",
+      "kind": "number",
+      "unit": "m",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-level-b",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-air-a",
+      "label": "A 渠供风",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-air-a",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-air-b",
+      "label": "B 渠供风",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-air-b",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-blower-run",
+      "label": "RB-21 沉砂供风 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-blower-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-blower-value",
+      "label": "RB-21 沉砂供风 过程值",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-blower-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-separator-run",
+      "label": "GS-21 砂水分离器 运行",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-separator-run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "aerated-grit-separator-value",
+      "label": "GS-21 砂水分离器 过程值",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "aerated-grit-separator-value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bio-basin",
+      "type": "screen-node",
+      "symbol": "processBasin",
+      "title": "A²/O 生化池",
+      "x": 80,
+      "y": 97,
+      "w": 1760,
+      "h": 640,
+      "angle": 0,
+      "z": -2,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#dfe7e9",
+        "stroke": "#617884",
+        "color": "#294959",
+        "fontSize": 22
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "basinAxis": "horizontal",
+        "basinSections": [
+          {
+            "label": "厌氧区",
+            "weight": 25
+          },
+          {
+            "label": "缺氧区",
+            "weight": 30
+          },
+          {
+            "label": "好氧区",
+            "weight": 45
+          }
+        ]
+      },
+      "bindings": {},
+      "group": "bio-group",
+      "ports": [
+        {
+          "id": "left",
+          "label": "进水口",
+          "x": 0,
+          "y": 50,
+          "direction": "in",
+          "medium": "water"
+        },
+        {
+          "id": "right",
+          "label": "出水口",
+          "x": 100,
+          "y": 50,
+          "direction": "out",
+          "medium": "water"
+        },
+        {
+          "id": "airIn",
+          "label": "曝气总管接口",
+          "x": 70,
+          "y": 100,
+          "direction": "both",
+          "medium": "air"
+        }
+      ]
+    },
+    {
+      "id": "bio-orp-a",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "厌氧 ORP",
+      "x": 171,
+      "y": 240,
+      "w": 225,
+      "h": 100,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#edf6f6",
+        "stroke": "#86a4aa",
+        "color": "#304c5d",
+        "fontSize": 29
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "classic",
+        "compact": true
+      },
+      "bindings": {
+        "value": "bio-orp-a"
+      },
+      "group": "bio-group"
+    },
+    {
+      "id": "bio-orp-b",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "缺氧 ORP",
+      "x": 650,
+      "y": 240,
+      "w": 225,
+      "h": 100,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#edf6f6",
+        "stroke": "#86a4aa",
+        "color": "#304c5d",
+        "fontSize": 29
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "classic",
+        "compact": true
+      },
+      "bindings": {
+        "value": "bio-orp-b"
+      },
+      "group": "bio-group"
+    },
+    {
+      "id": "bio-do",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "好氧溶解氧",
+      "x": 1120,
+      "y": 240,
+      "w": 225,
+      "h": 100,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#edf6f6",
+        "stroke": "#86a4aa",
+        "color": "#304c5d",
+        "fontSize": 29
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "classic",
+        "compact": true
+      },
+      "bindings": {
+        "value": "bio-do"
+      },
+      "group": "bio-group"
+    },
+    {
+      "id": "bio-mx-a",
+      "type": "screen-node",
+      "symbol": "submersibleMixer",
+      "title": "MX-01 厌氧搅拌机",
+      "x": 203,
+      "y": 392,
+      "w": 205,
+      "h": 270,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth"
+      },
+      "bindings": {
+        "run": "bio-mx-a-run",
+        "value": "bio-mx-a-value"
+      },
+      "group": "bio-group"
+    },
+    {
+      "id": "bio-mx-b",
+      "type": "screen-node",
+      "symbol": "submersibleMixer",
+      "title": "MX-02 缺氧搅拌机",
+      "x": 685,
+      "y": 392,
+      "w": 205,
+      "h": 270,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth"
+      },
+      "bindings": {
+        "run": "bio-mx-b-run",
+        "value": "bio-mx-b-value"
+      },
+      "group": "bio-group"
+    },
+    {
+      "id": "bio-blower",
+      "type": "screen-node",
+      "symbol": "rootsBlower",
+      "title": "RB-01 好氧供风",
+      "x": 280,
+      "y": 779,
+      "w": 260,
+      "h": 220,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth"
+      },
+      "bindings": {
+        "run": "bio-blower-run",
+        "value": "bio-blower-value"
+      },
+      "group": "bio-group"
+    },
+    {
+      "id": "bio-air-1",
+      "type": "screen-node",
+      "symbol": "junction",
+      "title": "配气分支",
+      "x": 1130,
+      "y": 582,
+      "w": 16,
+      "h": 16,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#9b7740",
+        "stroke": "#795f38",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120
+      },
+      "bindings": {},
+      "group": "bio-group"
+    },
+    {
+      "id": "bio-air-2",
+      "type": "screen-node",
+      "symbol": "junction",
+      "title": "配气分支",
+      "x": 1460,
+      "y": 582,
+      "w": 16,
+      "h": 16,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#9b7740",
+        "stroke": "#795f38",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120
+      },
+      "bindings": {},
+      "group": "bio-group"
+    }
+  ],
+  "pipes": [
+    {
+      "id": "bio-inlet",
+      "type": "pipe",
+      "title": "来水",
+      "source": {
+        "x": 19,
+        "y": 417
+      },
+      "target": {
+        "nodeId": "bio-basin",
+        "portId": "left"
+      },
+      "vertices": [],
+      "style": {
+        "color": "#547a8a",
+        "width": 5,
+        "appearance": "detailed"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "bio-outlet",
+      "type": "pipe",
+      "title": "出水",
+      "source": {
+        "nodeId": "bio-basin",
+        "portId": "right"
+      },
+      "target": {
+        "x": 1900,
+        "y": 417
+      },
+      "vertices": [],
+      "style": {
+        "color": "#547a8a",
+        "width": 5,
+        "appearance": "detailed"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "bio-air",
+      "type": "pipe",
+      "title": "供风总管",
+      "source": {
+        "nodeId": "bio-blower",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "bio-basin",
+        "portId": "airIn"
+      },
+      "vertices": [],
+      "style": {
+        "color": "#98793d",
+        "width": 5,
+        "appearance": "detailed"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "bio-distribution",
+      "type": "pipe",
+      "title": "好氧分区配气",
+      "source": {
+        "nodeId": "bio-air-1",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "bio-air-2",
+        "portId": "left"
+      },
+      "vertices": [],
+      "style": {
+        "color": "#98793d",
+        "width": 5,
+        "appearance": "detailed"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "bio-internal-air",
+      "type": "pipe",
+      "title": "曝气支路",
+      "source": {
+        "nodeId": "bio-basin",
+        "portId": "airIn"
+      },
+      "target": {
+        "nodeId": "bio-air-2",
+        "portId": "bottom"
+      },
+      "vertices": [],
+      "style": {
+        "color": "#98793d",
+        "width": 5,
+        "appearance": "detailed"
+      },
+      "bindings": {}
+    }
+  ],
+  "pages": [
+    {
+      "id": "equalization",
+      "title": "双格调节池",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "background": "#edf2f4",
+        "theme": "process-gray",
+        "purpose": "process"
+      },
+      "nodes": [
+        {
+          "id": "equalization-basin",
+          "type": "screen-node",
+          "symbol": "processBasin",
+          "title": "双格调节池",
+          "x": 80,
+          "y": 97,
+          "w": 1760,
+          "h": 640,
+          "angle": 0,
+          "z": -2,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#dfe7e9",
+            "stroke": "#617884",
+            "color": "#294959",
+            "fontSize": 22
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth",
+            "basinAxis": "horizontal",
+            "basinSections": [
+              {
+                "label": "A 格 · 进水均衡",
+                "weight": 1
+              },
+              {
+                "label": "B 格 · 出水调配",
+                "weight": 1
+              }
+            ]
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "进水口",
+              "x": 0,
+              "y": 50,
+              "direction": "in",
+              "medium": "water"
+            },
+            {
+              "id": "right",
+              "label": "出水口",
+              "x": 100,
+              "y": 50,
+              "direction": "out",
+              "medium": "water"
+            }
+          ]
+        },
+        {
+          "id": "equalization-level-a",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "A 格液位",
+          "x": 170,
+          "y": 248,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {
+            "value": "equalization-level-a"
+          },
+          "group": "equalization-group"
+        },
+        {
+          "id": "equalization-level-b",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "B 格液位",
+          "x": 1070,
+          "y": 248,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {
+            "value": "equalization-level-b"
+          },
+          "group": "equalization-group"
+        },
+        {
+          "id": "equalization-mix-a",
+          "type": "screen-node",
+          "symbol": "submersibleMixer",
+          "title": "MX-11 A 格搅拌机",
+          "x": 187,
+          "y": 398,
+          "w": 215,
+          "h": 280,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {
+            "run": "equalization-mix-a-run",
+            "value": "equalization-mix-a-value"
+          },
+          "group": "equalization-group"
+        },
+        {
+          "id": "equalization-mix-b",
+          "type": "screen-node",
+          "symbol": "submersibleMixer",
+          "title": "MX-12 B 格搅拌机",
+          "x": 1100,
+          "y": 398,
+          "w": 215,
+          "h": 280,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {
+            "run": "equalization-mix-b-run",
+            "value": "equalization-mix-b-value"
+          },
+          "group": "equalization-group"
+        },
+        {
+          "id": "equalization-pump-a",
+          "type": "screen-node",
+          "symbol": "submersiblePump",
+          "title": "SP-11 A 格输送泵",
+          "x": 540,
+          "y": 375,
+          "w": 220,
+          "h": 300,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {
+            "run": "equalization-pump-a-run",
+            "value": "equalization-pump-a-value"
+          },
+          "group": "equalization-group"
+        },
+        {
+          "id": "equalization-pump-b",
+          "type": "screen-node",
+          "symbol": "submersiblePump",
+          "title": "SP-12 B 格输送泵",
+          "x": 1450,
+          "y": 375,
+          "w": 220,
+          "h": 300,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {
+            "run": "equalization-pump-b-run",
+            "value": "equalization-pump-b-value"
+          },
+          "group": "equalization-group"
+        },
+        {
+          "id": "equalization-outflow",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "出水流量",
+          "x": 1460,
+          "y": 792,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {
+            "value": "equalization-outflow"
+          },
+          "group": "equalization-group"
+        }
+      ],
+      "pipes": [
+        {
+          "id": "equalization-inlet",
+          "type": "pipe",
+          "title": "来水",
+          "source": {
+            "x": 19,
+            "y": 417
+          },
+          "target": {
+            "nodeId": "equalization-basin",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "equalization-outlet",
+          "type": "pipe",
+          "title": "出水",
+          "source": {
+            "nodeId": "equalization-basin",
+            "portId": "right"
+          },
+          "target": {
+            "x": 1900,
+            "y": 417
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        }
+      ]
+    },
+    {
+      "id": "aerated-grit",
+      "title": "双渠曝气沉砂池",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "background": "#edf2f4",
+        "theme": "process-gray",
+        "purpose": "process"
+      },
+      "nodes": [
+        {
+          "id": "aerated-grit-basin",
+          "type": "screen-node",
+          "symbol": "processBasin",
+          "title": "双渠曝气沉砂池",
+          "x": 80,
+          "y": 97,
+          "w": 1760,
+          "h": 640,
+          "angle": 0,
+          "z": -2,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#dfe7e9",
+            "stroke": "#617884",
+            "color": "#294959",
+            "fontSize": 22
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth",
+            "basinAxis": "vertical",
+            "basinSections": [
+              {
+                "label": "A 渠 · 侧向曝气",
+                "weight": 1
+              },
+              {
+                "label": "B 渠 · 侧向曝气",
+                "weight": 1
+              }
+            ]
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "进水口",
+              "x": 0,
+              "y": 50,
+              "direction": "in",
+              "medium": "water"
+            },
+            {
+              "id": "right",
+              "label": "出水口",
+              "x": 100,
+              "y": 50,
+              "direction": "out",
+              "medium": "water"
+            },
+            {
+              "id": "airIn",
+              "label": "曝气总管接口",
+              "x": 68,
+              "y": 100,
+              "direction": "both",
+              "medium": "air"
+            },
+            {
+              "id": "gritOut",
+              "label": "含砂排放",
+              "x": 88,
+              "y": 100,
+              "direction": "out",
+              "medium": "sludge"
+            }
+          ]
+        },
+        {
+          "id": "aerated-grit-level-a",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "A 渠液位",
+          "x": 158,
+          "y": 263,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {
+            "value": "aerated-grit-level-a"
+          },
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-level-b",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "B 渠液位",
+          "x": 158,
+          "y": 540,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {
+            "value": "aerated-grit-level-b"
+          },
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-air-a",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "A 渠供风",
+          "x": 730,
+          "y": 262,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {
+            "value": "aerated-grit-air-a"
+          },
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-air-b",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "B 渠供风",
+          "x": 730,
+          "y": 540,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {
+            "value": "aerated-grit-air-b"
+          },
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-air-a-inlet",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1100,
+          "y": 363,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-air-a-end",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1640,
+          "y": 363,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-air-b-inlet",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1100,
+          "y": 645,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-air-b-end",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1640,
+          "y": 645,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-blower",
+          "type": "screen-node",
+          "symbol": "rootsBlower",
+          "title": "RB-21 沉砂供风",
+          "x": 300,
+          "y": 779,
+          "w": 260,
+          "h": 220,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {
+            "run": "aerated-grit-blower-run",
+            "value": "aerated-grit-blower-value"
+          },
+          "group": "aerated-grit-group"
+        },
+        {
+          "id": "aerated-grit-separator",
+          "type": "screen-node",
+          "symbol": "gritSeparator",
+          "title": "GS-21 砂水分离器",
+          "x": 1515,
+          "y": 768,
+          "w": 270,
+          "h": 234,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {
+            "run": "aerated-grit-separator-run",
+            "value": "aerated-grit-separator-value"
+          },
+          "group": "aerated-grit-group"
+        }
+      ],
+      "pipes": [
+        {
+          "id": "aerated-grit-inlet",
+          "type": "pipe",
+          "title": "来水",
+          "source": {
+            "x": 19,
+            "y": 417
+          },
+          "target": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-outlet",
+          "type": "pipe",
+          "title": "出水",
+          "source": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "right"
+          },
+          "target": {
+            "x": 1900,
+            "y": 417
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-lane-a",
+          "type": "pipe",
+          "title": "A 渠侧壁布气管",
+          "source": {
+            "nodeId": "aerated-grit-air-a-inlet",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-a-end",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-lane-b",
+          "type": "pipe",
+          "title": "B 渠侧壁布气管",
+          "source": {
+            "nodeId": "aerated-grit-air-b-inlet",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-b-end",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-common",
+          "type": "pipe",
+          "title": "分渠供风支管",
+          "source": {
+            "nodeId": "aerated-grit-air-b-inlet",
+            "portId": "top"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-a-inlet",
+            "portId": "bottom"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-supply",
+          "type": "pipe",
+          "title": "曝气接入支管",
+          "source": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "airIn"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-b-inlet",
+            "portId": "bottom"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-blower-pipe",
+          "type": "pipe",
+          "title": "曝气风总管",
+          "source": {
+            "nodeId": "aerated-grit-blower",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "airIn"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-grit",
+          "type": "pipe",
+          "title": "含砂水送分离器",
+          "source": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "gritOut"
+          },
+          "target": {
+            "nodeId": "aerated-grit-separator",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#8e725c",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        }
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "id": "template-bio",
+      "name": "A²/O 生化池组合",
+      "version": 1,
+      "revision": 1,
+      "w": 1881,
+      "h": 902,
+      "nodes": [
+        {
+          "id": "bio-basin",
+          "type": "screen-node",
+          "symbol": "processBasin",
+          "title": "A²/O 生化池",
+          "x": 61,
+          "y": 0,
+          "w": 1760,
+          "h": 640,
+          "angle": 0,
+          "z": -2,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#dfe7e9",
+            "stroke": "#617884",
+            "color": "#294959",
+            "fontSize": 22
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth",
+            "basinAxis": "horizontal",
+            "basinSections": [
+              {
+                "label": "厌氧区",
+                "weight": 25
+              },
+              {
+                "label": "缺氧区",
+                "weight": 30
+              },
+              {
+                "label": "好氧区",
+                "weight": 45
+              }
+            ]
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "进水口",
+              "x": 0,
+              "y": 50,
+              "direction": "in",
+              "medium": "water"
+            },
+            {
+              "id": "right",
+              "label": "出水口",
+              "x": 100,
+              "y": 50,
+              "direction": "out",
+              "medium": "water"
+            },
+            {
+              "id": "airIn",
+              "label": "曝气总管接口",
+              "x": 70,
+              "y": 100,
+              "direction": "both",
+              "medium": "air"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "bio-orp-a",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "厌氧 ORP",
+          "x": 152,
+          "y": 143,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "bio-orp-b",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "缺氧 ORP",
+          "x": 631,
+          "y": 143,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "bio-do",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "好氧溶解氧",
+          "x": 1101,
+          "y": 143,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "bio-mx-a",
+          "type": "screen-node",
+          "symbol": "submersibleMixer",
+          "title": "MX-01 厌氧搅拌机",
+          "x": 184,
+          "y": 295,
+          "w": 205,
+          "h": 270,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": true
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "value",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "bio-mx-b",
+          "type": "screen-node",
+          "symbol": "submersibleMixer",
+          "title": "MX-02 缺氧搅拌机",
+          "x": 666,
+          "y": 295,
+          "w": 205,
+          "h": 270,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": true
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "value",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "bio-blower",
+          "type": "screen-node",
+          "symbol": "rootsBlower",
+          "title": "RB-01 好氧供风",
+          "x": 261,
+          "y": 682,
+          "w": 260,
+          "h": 220,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "进气口",
+              "x": 10.990873533246415,
+              "y": 34.5,
+              "direction": "in",
+              "anchor": [
+                10,
+                34.5
+              ],
+              "medium": "air"
+            },
+            {
+              "id": "right",
+              "label": "曝气出风口",
+              "x": 95.34810951760105,
+              "y": 36,
+              "direction": "out",
+              "anchor": [
+                96.5,
+                36
+              ],
+              "medium": "air"
+            }
+          ],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "送风量",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": true
+            },
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": false
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "pressure",
+              "label": "出口压力",
+              "kinds": [
+                "number"
+              ],
+              "role": "extra",
+              "required": false
+            },
+            {
+              "key": "frequency",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "extra",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "bio-air-1",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1111,
+          "y": 485,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "左侧",
+              "x": 0,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "right",
+              "label": "右侧",
+              "x": 100,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "top",
+              "label": "顶部",
+              "x": 50,
+              "y": 0,
+              "direction": "both"
+            },
+            {
+              "id": "bottom",
+              "label": "底部",
+              "x": 50,
+              "y": 100,
+              "direction": "both"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "bio-air-2",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1441,
+          "y": 485,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "bio-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "左侧",
+              "x": 0,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "right",
+              "label": "右侧",
+              "x": 100,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "top",
+              "label": "顶部",
+              "x": 50,
+              "y": 0,
+              "direction": "both"
+            },
+            {
+              "id": "bottom",
+              "label": "底部",
+              "x": 50,
+              "y": 100,
+              "direction": "both"
+            }
+          ],
+          "dataSlots": []
+        }
+      ],
+      "pipes": [
+        {
+          "id": "bio-inlet",
+          "type": "pipe",
+          "title": "来水",
+          "source": {
+            "x": 0,
+            "y": 320
+          },
+          "target": {
+            "nodeId": "bio-basin",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "bio-outlet",
+          "type": "pipe",
+          "title": "出水",
+          "source": {
+            "nodeId": "bio-basin",
+            "portId": "right"
+          },
+          "target": {
+            "x": 1881,
+            "y": 320
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "bio-air",
+          "type": "pipe",
+          "title": "供风总管",
+          "source": {
+            "nodeId": "bio-blower",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "bio-basin",
+            "portId": "airIn"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "bio-distribution",
+          "type": "pipe",
+          "title": "好氧分区配气",
+          "source": {
+            "nodeId": "bio-air-1",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "bio-air-2",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "bio-internal-air",
+          "type": "pipe",
+          "title": "曝气支路",
+          "source": {
+            "nodeId": "bio-basin",
+            "portId": "airIn"
+          },
+          "target": {
+            "nodeId": "bio-air-2",
+            "portId": "bottom"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        }
+      ]
+    },
+    {
+      "id": "template-equalization",
+      "name": "双格调节池组合",
+      "version": 1,
+      "revision": 1,
+      "w": 1881,
+      "h": 795,
+      "nodes": [
+        {
+          "id": "equalization-basin",
+          "type": "screen-node",
+          "symbol": "processBasin",
+          "title": "双格调节池",
+          "x": 61,
+          "y": 0,
+          "w": 1760,
+          "h": 640,
+          "angle": 0,
+          "z": -2,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#dfe7e9",
+            "stroke": "#617884",
+            "color": "#294959",
+            "fontSize": 22
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth",
+            "basinAxis": "horizontal",
+            "basinSections": [
+              {
+                "label": "A 格 · 进水均衡",
+                "weight": 1
+              },
+              {
+                "label": "B 格 · 出水调配",
+                "weight": 1
+              }
+            ]
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "进水口",
+              "x": 0,
+              "y": 50,
+              "direction": "in",
+              "medium": "water"
+            },
+            {
+              "id": "right",
+              "label": "出水口",
+              "x": 100,
+              "y": 50,
+              "direction": "out",
+              "medium": "water"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "equalization-level-a",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "A 格液位",
+          "x": 151,
+          "y": 151,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "equalization-level-b",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "B 格液位",
+          "x": 1051,
+          "y": 151,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "equalization-mix-a",
+          "type": "screen-node",
+          "symbol": "submersibleMixer",
+          "title": "MX-11 A 格搅拌机",
+          "x": 168,
+          "y": 301,
+          "w": 215,
+          "h": 280,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": true
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "value",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "equalization-mix-b",
+          "type": "screen-node",
+          "symbol": "submersibleMixer",
+          "title": "MX-12 B 格搅拌机",
+          "x": 1081,
+          "y": 301,
+          "w": 215,
+          "h": 280,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": true
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "value",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "equalization-pump-a",
+          "type": "screen-node",
+          "symbol": "submersiblePump",
+          "title": "SP-11 A 格输送泵",
+          "x": 521,
+          "y": 278,
+          "w": 220,
+          "h": 300,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [
+            {
+              "id": "bottom",
+              "label": "吸入口",
+              "x": 44.049586776859506,
+              "y": 61,
+              "direction": "in",
+              "anchor": [
+                44,
+                61
+              ]
+            },
+            {
+              "id": "right",
+              "label": "排出口",
+              "x": 81.73553719008265,
+              "y": 48.5,
+              "direction": "out",
+              "anchor": [
+                82,
+                48.5
+              ]
+            }
+          ],
+          "dataSlots": [
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": true
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "value",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "equalization-pump-b",
+          "type": "screen-node",
+          "symbol": "submersiblePump",
+          "title": "SP-12 B 格输送泵",
+          "x": 1431,
+          "y": 278,
+          "w": 220,
+          "h": 300,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [
+            {
+              "id": "bottom",
+              "label": "吸入口",
+              "x": 44.049586776859506,
+              "y": 61,
+              "direction": "in",
+              "anchor": [
+                44,
+                61
+              ]
+            },
+            {
+              "id": "right",
+              "label": "排出口",
+              "x": 81.73553719008265,
+              "y": 48.5,
+              "direction": "out",
+              "anchor": [
+                82,
+                48.5
+              ]
+            }
+          ],
+          "dataSlots": [
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": true
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "value",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "equalization-outflow",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "出水流量",
+          "x": 1441,
+          "y": 695,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "equalization-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "id": "equalization-inlet",
+          "type": "pipe",
+          "title": "来水",
+          "source": {
+            "x": 0,
+            "y": 320
+          },
+          "target": {
+            "nodeId": "equalization-basin",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "equalization-outlet",
+          "type": "pipe",
+          "title": "出水",
+          "source": {
+            "nodeId": "equalization-basin",
+            "portId": "right"
+          },
+          "target": {
+            "x": 1881,
+            "y": 320
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        }
+      ]
+    },
+    {
+      "id": "template-aerated-grit",
+      "name": "双渠曝气沉砂池组合",
+      "version": 1,
+      "revision": 1,
+      "w": 1881,
+      "h": 905,
+      "nodes": [
+        {
+          "id": "aerated-grit-basin",
+          "type": "screen-node",
+          "symbol": "processBasin",
+          "title": "双渠曝气沉砂池",
+          "x": 61,
+          "y": 0,
+          "w": 1760,
+          "h": 640,
+          "angle": 0,
+          "z": -2,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#dfe7e9",
+            "stroke": "#617884",
+            "color": "#294959",
+            "fontSize": 22
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth",
+            "basinAxis": "vertical",
+            "basinSections": [
+              {
+                "label": "A 渠 · 侧向曝气",
+                "weight": 1
+              },
+              {
+                "label": "B 渠 · 侧向曝气",
+                "weight": 1
+              }
+            ]
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "进水口",
+              "x": 0,
+              "y": 50,
+              "direction": "in",
+              "medium": "water"
+            },
+            {
+              "id": "right",
+              "label": "出水口",
+              "x": 100,
+              "y": 50,
+              "direction": "out",
+              "medium": "water"
+            },
+            {
+              "id": "airIn",
+              "label": "曝气总管接口",
+              "x": 68,
+              "y": 100,
+              "direction": "both",
+              "medium": "air"
+            },
+            {
+              "id": "gritOut",
+              "label": "含砂排放",
+              "x": 88,
+              "y": 100,
+              "direction": "out",
+              "medium": "sludge"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "aerated-grit-level-a",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "A 渠液位",
+          "x": 139,
+          "y": 166,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "aerated-grit-level-b",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "B 渠液位",
+          "x": 139,
+          "y": 443,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "aerated-grit-air-a",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "A 渠供风",
+          "x": 711,
+          "y": 165,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "aerated-grit-air-b",
+          "type": "screen-node",
+          "symbol": "readout",
+          "title": "B 渠供风",
+          "x": 711,
+          "y": 443,
+          "w": 225,
+          "h": 100,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#edf6f6",
+            "stroke": "#86a4aa",
+            "color": "#304c5d",
+            "fontSize": 29
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "classic",
+            "compact": true
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "显示数值",
+              "kinds": [
+                "number"
+              ],
+              "required": true,
+              "role": "value"
+            }
+          ]
+        },
+        {
+          "id": "aerated-grit-air-a-inlet",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1081,
+          "y": 266,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "左侧",
+              "x": 0,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "right",
+              "label": "右侧",
+              "x": 100,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "top",
+              "label": "顶部",
+              "x": 50,
+              "y": 0,
+              "direction": "both"
+            },
+            {
+              "id": "bottom",
+              "label": "底部",
+              "x": 50,
+              "y": 100,
+              "direction": "both"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "aerated-grit-air-a-end",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1621,
+          "y": 266,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "左侧",
+              "x": 0,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "right",
+              "label": "右侧",
+              "x": 100,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "top",
+              "label": "顶部",
+              "x": 50,
+              "y": 0,
+              "direction": "both"
+            },
+            {
+              "id": "bottom",
+              "label": "底部",
+              "x": 50,
+              "y": 100,
+              "direction": "both"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "aerated-grit-air-b-inlet",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1081,
+          "y": 548,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "左侧",
+              "x": 0,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "right",
+              "label": "右侧",
+              "x": 100,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "top",
+              "label": "顶部",
+              "x": 50,
+              "y": 0,
+              "direction": "both"
+            },
+            {
+              "id": "bottom",
+              "label": "底部",
+              "x": 50,
+              "y": 100,
+              "direction": "both"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "aerated-grit-air-b-end",
+          "type": "screen-node",
+          "symbol": "junction",
+          "title": "配气分支",
+          "x": 1621,
+          "y": 548,
+          "w": 16,
+          "h": 16,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#9b7740",
+            "stroke": "#795f38",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "左侧",
+              "x": 0,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "right",
+              "label": "右侧",
+              "x": 100,
+              "y": 50,
+              "direction": "both"
+            },
+            {
+              "id": "top",
+              "label": "顶部",
+              "x": 50,
+              "y": 0,
+              "direction": "both"
+            },
+            {
+              "id": "bottom",
+              "label": "底部",
+              "x": 50,
+              "y": 100,
+              "direction": "both"
+            }
+          ],
+          "dataSlots": []
+        },
+        {
+          "id": "aerated-grit-blower",
+          "type": "screen-node",
+          "symbol": "rootsBlower",
+          "title": "RB-21 沉砂供风",
+          "x": 281,
+          "y": 682,
+          "w": 260,
+          "h": 220,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "进气口",
+              "x": 10.990873533246415,
+              "y": 34.5,
+              "direction": "in",
+              "anchor": [
+                10,
+                34.5
+              ],
+              "medium": "air"
+            },
+            {
+              "id": "right",
+              "label": "曝气出风口",
+              "x": 95.34810951760105,
+              "y": 36,
+              "direction": "out",
+              "anchor": [
+                96.5,
+                36
+              ],
+              "medium": "air"
+            }
+          ],
+          "dataSlots": [
+            {
+              "key": "value",
+              "label": "送风量",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": true
+            },
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": false
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "pressure",
+              "label": "出口压力",
+              "kinds": [
+                "number"
+              ],
+              "role": "extra",
+              "required": false
+            },
+            {
+              "key": "frequency",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "extra",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "aerated-grit-separator",
+          "type": "screen-node",
+          "symbol": "gritSeparator",
+          "title": "GS-21 砂水分离器",
+          "x": 1496,
+          "y": 671,
+          "w": 270,
+          "h": 234,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#e5edf2",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "appearance": "depth"
+          },
+          "bindings": {},
+          "group": "aerated-grit-group",
+          "ports": [
+            {
+              "id": "left",
+              "label": "砂水进口",
+              "x": 23.527272727272727,
+              "y": 28,
+              "direction": "in",
+              "anchor": [
+                8,
+                28
+              ]
+            },
+            {
+              "id": "right",
+              "label": "排砂出口",
+              "x": 76.47272727272727,
+              "y": 25,
+              "direction": "out",
+              "anchor": [
+                92,
+                25
+              ]
+            },
+            {
+              "id": "top",
+              "label": "冲洗进口",
+              "x": 40.54545454545455,
+              "y": 12,
+              "direction": "in",
+              "anchor": [
+                35,
+                12
+              ]
+            },
+            {
+              "id": "bottom",
+              "label": "分离水出口",
+              "x": 65.75757575757575,
+              "y": 58,
+              "direction": "out",
+              "anchor": [
+                75,
+                58
+              ]
+            }
+          ],
+          "dataSlots": [
+            {
+              "key": "run",
+              "label": "运行反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "run",
+              "required": true
+            },
+            {
+              "key": "fault",
+              "label": "故障反馈",
+              "kinds": [
+                "boolean"
+              ],
+              "role": "fault",
+              "required": false
+            },
+            {
+              "key": "value",
+              "label": "运行频率",
+              "kinds": [
+                "number"
+              ],
+              "role": "value",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "id": "aerated-grit-inlet",
+          "type": "pipe",
+          "title": "来水",
+          "source": {
+            "x": 0,
+            "y": 320
+          },
+          "target": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-outlet",
+          "type": "pipe",
+          "title": "出水",
+          "source": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "right"
+          },
+          "target": {
+            "x": 1881,
+            "y": 320
+          },
+          "vertices": [],
+          "style": {
+            "color": "#547a8a",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-lane-a",
+          "type": "pipe",
+          "title": "A 渠侧壁布气管",
+          "source": {
+            "nodeId": "aerated-grit-air-a-inlet",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-a-end",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-lane-b",
+          "type": "pipe",
+          "title": "B 渠侧壁布气管",
+          "source": {
+            "nodeId": "aerated-grit-air-b-inlet",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-b-end",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-common",
+          "type": "pipe",
+          "title": "分渠供风支管",
+          "source": {
+            "nodeId": "aerated-grit-air-b-inlet",
+            "portId": "top"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-a-inlet",
+            "portId": "bottom"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-air-supply",
+          "type": "pipe",
+          "title": "曝气接入支管",
+          "source": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "airIn"
+          },
+          "target": {
+            "nodeId": "aerated-grit-air-b-inlet",
+            "portId": "bottom"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-blower-pipe",
+          "type": "pipe",
+          "title": "曝气风总管",
+          "source": {
+            "nodeId": "aerated-grit-blower",
+            "portId": "right"
+          },
+          "target": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "airIn"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#98793d",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        },
+        {
+          "id": "aerated-grit-grit",
+          "type": "pipe",
+          "title": "含砂水送分离器",
+          "source": {
+            "nodeId": "aerated-grit-basin",
+            "portId": "gritOut"
+          },
+          "target": {
+            "nodeId": "aerated-grit-separator",
+            "portId": "left"
+          },
+          "vertices": [],
+          "style": {
+            "color": "#8e725c",
+            "width": 5,
+            "appearance": "detailed"
+          },
+          "bindings": {}
+        }
+      ]
+    }
+  ]
+}

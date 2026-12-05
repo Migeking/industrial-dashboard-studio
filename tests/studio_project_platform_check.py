@@ -28,12 +28,16 @@ def check(page, base):
     expected_case_ids = {f'{i:02}' for i in range(1, 31)}
     if (ROOT / 'scenarios/custom-cso/05-cso-ss02-odor-safety-ventilation.html').is_file():
         expected_case_ids.add('cso-05')
-    assert {row['id'] for row in cases} == expected_case_ids
+    editable_ids = {'studio-05-return', 'studio-25-dewatering', 'studio-27-aeration', 'studio-basin-containers'}
+    assert {row['id'] for row in cases if row.get('editable')} == editable_ids
+    assert {row['id'] for row in cases if not row.get('editable')} == expected_case_ids
     for row in cases:
         assert page.request.get(base + row['url']).ok, row['id']
         assert page.request.get(base + row['thumbnail']).ok, row['id']
 
     page.get_by_role('navigation',name='工作台导航').get_by_role('link', name='案例库').click()
+    expect(page.locator('.case-card')).to_have_count(len(editable_ids))
+    page.get_by_role('button',name='历史展示',exact=True).click()
     expect(page.locator('.case-card')).to_have_count(len(expected_case_ids))
     page.get_by_label('行业',exact=True).select_option('process-control')
     expect(page.locator('.case-card')).to_have_count(2)
@@ -98,6 +102,7 @@ def check(page, base):
     assert project_id(page) not in [first,second]
     page.get_by_role('link',name='项目管理',exact=True).click()
     page.get_by_role('navigation',name='工作台导航').get_by_role('link',name='案例库').click()
+    page.get_by_role('button',name='历史展示',exact=True).click()
     expect(page.locator('.case-card')).to_have_count(len(expected_case_ids))
     page.get_by_label('搜索',exact=True).fill('15')
     page.get_by_role('button',name='查看 2 个关联工程').click()
@@ -147,6 +152,127 @@ def check(page, base):
     assert not failure.ok and '追溯记录与文档不一致' in failure.json()['error']
     assert len(page.request.get(base + '/api/projects').json()['projects']) == project_count
 
+    page.set_viewport_size({'width': 1366, 'height': 768})
+    page.goto(base + '/projects?tab=cases')
+    card = page.locator('.case-card').filter(has_text='曝气风机 · 送风与设定')
+    card.get_by_role('button', name='从案例新建工程').click()
+    expect(page.get_by_role('dialog')).to_contain_text('复制画面、演示测点和面板组态')
+    page.get_by_role('button', name='创建并打开').click()
+    expect(page.get_by_role('button', name='保存草稿', exact=True)).to_be_visible()
+    example = project_id(page)
+    expect(page.locator('[data-cell-id="fan"] image')).to_be_visible()
+    page.get_by_role('tab', name='图层', exact=False).click()
+    page.locator('[data-layer="air-operator"]').click()
+    page.get_by_role('tab', name='设备面板', exact=True).click()
+    page.get_by_role('button', name='组态目标设备面板', exact=True).click()
+    expect(page.locator('.inspector-heading')).to_contain_text('RB-101 罗茨曝气风机')
+    expect(page.get_by_role('tab', name='设备面板', exact=True)).to_have_attribute('aria-selected', 'true')
+    page.set_viewport_size({'width': 1600, 'height': 1000})
+    page.get_by_role('button', name='编辑面板画布', exact=True).click()
+    panel = page.get_by_role('dialog', name='面板画布', exact=True)
+    reading = panel.locator('[data-panel-row]').filter(has_text='实际送风量')
+    bounds = reading.bounding_box()
+    x, y = bounds['x'] + 30, bounds['y'] + 20
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 24, y + 4, steps=7)
+    page.mouse.up()
+    moved_x = int(panel.get_by_label('控件X', exact=True).input_value())
+    assert moved_x > 20
+    handle = panel.get_by_role('button', name='调整控件尺寸', exact=True).bounding_box()
+    x, y = handle['x'] + handle['width'] / 2, handle['y'] + handle['height'] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x - 32, y + 8, steps=7)
+    page.mouse.up()
+    resized_width = int(panel.get_by_label('控件宽度', exact=True).input_value())
+    assert resized_width < 292
+    panel.locator('[data-panel-tool="read"]').drag_to(
+        panel.locator('.panel-designer-board'), target_position={'x': 65, 'y': 380})
+    expect(panel.locator('[data-panel-row]')).to_have_count(10)
+    panel.get_by_role('button', name='应用画布布局', exact=True).click()
+    row = page.get_by_role('group', name='10. 数据字段', exact=True)
+    name = row.get_by_label('控件名称', exact=True)
+    name.fill('曝气池溶解氧')
+    name.press('Tab')
+    row.get_by_label('显示测点', exact=True).select_option('DEMO.AT.DO')
+    page.get_by_text('保存为模板', exact=True).click()
+    page.get_by_label('模板名称', exact=True).fill('复制模板验收')
+    page.get_by_role('button', name='保存面板模板', exact=True).click()
+    page.locator('[data-layer="demo-centrifugal"]').click()
+    page.get_by_label('项目面板模板', exact=True).select_option(label='复制模板验收')
+    page.get_by_role('button', name='套用模板', exact=True).click()
+    status = page.get_by_role('group', name='4. 开关量状态', exact=True)
+    expect(status.get_by_label('显示测点', exact=True)).to_have_value('')
+    status.get_by_label('显示测点', exact=True).select_option('DEMO.M.RUN')
+    start = page.get_by_role('group', name='7. 开关量按钮', exact=True)
+    expect(start.get_by_label('回读测点', exact=True)).to_have_value('DEMO.M.RUN')
+    expect(start.get_by_label('命令编号', exact=True)).to_have_value('')
+    with page.expect_response(lambda response: response.request.method == 'POST' and '/api/draft?' in response.url) as saved:
+        page.get_by_role('button', name='保存草稿', exact=True).click()
+    assert saved.value.ok
+    customized = page.request.get(base + '/api/draft?project=' + example).json()
+    device = next(node for node in customized['nodes'] if node['id'] == 'fan')
+    added = device['panel']['custom']['items'][-1]
+    assert (added['label'], device['bindings'][added['slot']]) == ('曝气池溶解氧', 'DEMO.AT.DO'), added
+    geometry = device['panel']['custom']['items'][1]['rect']
+    assert (geometry['x'], geometry['width']) == (moved_x, resized_width)
+    copy = next(node for node in customized['nodes'] if node['id'] == 'demo-centrifugal')
+    copy_rows = copy['panel']['custom']['items']
+    assert copy_rows[1]['rect'] == geometry
+    assert copy['bindings'][copy_rows[3]['slot']] == 'DEMO.M.RUN'
+    assert copy_rows[3]['slot'] == copy_rows[6]['slot'] != device['panel']['custom']['items'][6]['slot']
+    assert copy_rows[9]['slot'] not in copy['bindings']
+    template = next(t for t in customized['panelTemplates'] if t['name'] == '复制模板验收')
+    assert all('command' not in row for row in template['custom']['items'])
+    case = page.request.get(base + '/api/published?case=studio-27-aeration').json()
+    assert len(next(node for node in case['nodes'] if node['id'] == 'fan')['panel']['custom']['items']) == 9
+    page.reload()
+    page.get_by_role('tab', name='图层', exact=False).click()
+    page.locator('[data-layer="demo-centrifugal"]').click()
+    page.get_by_role('tab', name='设备面板', exact=True).click()
+    expect(page.get_by_label('项目面板模板').locator('option').filter(has_text='复制模板验收')).to_have_count(1)
+    expect(page.get_by_role('group', name='4. 开关量状态', exact=True).get_by_label('显示测点')).to_have_value('DEMO.M.RUN')
+
+    page.goto(base + '/projects?tab=cases')
+    basins = page.locator('.case-card').filter(has_text='污水工艺 · 可组态池体')
+    basins.get_by_role('button', name='从案例新建工程').click()
+    page.get_by_role('button', name='创建并打开').click()
+    expect(page.locator('[data-cell-id="bio-basin"]')).to_contain_text('好氧区')
+    basin_id = project_id(page)
+    before = page.request.get(base + '/api/draft?project=' + basin_id).json()
+    pool = page.locator('[data-cell-id="bio-basin"] rect').first.bounding_box()
+    x, y = pool['x'] + 125, pool['y'] + 22
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 35, y + 8, steps=9)
+    page.mouse.up()
+    page.get_by_role('tab', name='图层', exact=False).click()
+    page.locator('[data-layer="bio-basin"]').click()
+    page.get_by_role('tab', name='外观', exact=True).click()
+    name = page.get_by_label('第 1 格名称', exact=True)
+    name.fill('进水厌氧区')
+    name.press('Tab')
+    expect(page.locator('[data-cell-id="bio-basin"]')).to_contain_text('进水厌氧区')
+    page.locator('.screen-inspector').get_by_role('button', name='MX-01 厌氧搅拌机', exact=True).click()
+    owner = page.get_by_label('所属池体', exact=True)
+    expect(owner).to_have_value('bio-basin')
+    owner.select_option('')
+    expect(owner).to_have_value('')
+    owner.select_option('bio-basin')
+    with page.expect_response(lambda r: r.request.method == 'POST' and '/api/draft?' in r.url) as saved:
+        page.get_by_role('button', name='保存草稿', exact=True).click()
+    assert saved.value.ok, saved.value.text()
+    after = page.request.get(base + '/api/draft?project=' + basin_id).json()
+    old_nodes = {n['id']: n for n in before['nodes']}
+    new_nodes = {n['id']: n for n in after['nodes']}
+    delta = new_nodes['bio-basin']['x'] - old_nodes['bio-basin']['x']
+    assert delta > 5
+    assert abs(new_nodes['bio-mx-a']['x'] - old_nodes['bio-mx-a']['x'] - delta) < .01
+    assert new_nodes['bio-mx-a']['bindings'] == old_nodes['bio-mx-a']['bindings']
+    assert new_nodes['bio-basin']['params']['basinSections'][0]['label'] == '进水厌氧区'
+    assert len(after['symbols']) == 3
+
 
 def main():
     OUT.mkdir(exist_ok=True,parents=True)
@@ -181,7 +307,7 @@ def main():
         finally:
             process.terminate()
             process.wait(timeout=15)
-    print('PASS: portal, case association, isolated projects, import, full backup, separate restore, checksum rejection and mobile layout')
+    print('PASS: portal, case isolation, backup and restore, mobile layout, faceplate editing and reusable basin groups')
 
 
 if __name__=='__main__':

@@ -29,15 +29,20 @@
         <div class="page-heading">
           <div>
             <h1>{{tab==='projects'?'项目管理':'案例库'}}</h1>
-            <p>{{tab==='projects'?'打开一个工程，继续设计、绑定测点或发布。':'浏览各行业原版画面，查找对应的可编辑工程。'}}</p>
+            <p>{{tab==='projects'?'打开一个工程，继续设计、绑定测点或发布。':'预览现有工艺，或复制案例后编辑图元、测点和设备面板。'}}</p>
           </div>
           <div class="heading-actions">
+            <a class="button" href="/process-editor">新建工艺工程</a>
             <button type="button" @click="importInput.click()">导入工程</button>
             <button type="button" class="primary" @click="openForm('create')">＋ 新建工程</button>
             <input ref="importInput" type="file" accept=".json,application/json" hidden @change="importProject">
           </div>
         </div>
         <div class="browse">
+          <div v-if="tab==='cases'" class="case-mode" role="group" aria-label="案例来源">
+            <button :aria-pressed="caseKind==='editable'" @click="caseKind='editable';category=''">组态案例</button>
+            <button :aria-pressed="caseKind==='archive'" @click="caseKind='archive';category=''">历史展示</button>
+          </div>
           <label class="filter">搜索<input v-model="query" type="search" :placeholder="tab==='projects'?'工程名称、案例编号':'案例名称、行业或编号'"></label>
           <label v-if="tab==='cases'" class="filter">行业
             <select v-model="category" aria-label="行业"><option value="">全部行业</option><option v-for="item in categories" :key="item.id" :value="item.id">{{item.name}}</option></select>
@@ -79,19 +84,20 @@
         </section>
         <section v-else-if="!loading" class="case-grid" aria-label="案例列表">
           <article v-for="item in visibleCases" :key="item.id" class="case-card">
-            <a class="case-image" :href="item.url" target="_blank" rel="noopener" :aria-label="'查看原版 '+item.title">
+            <a class="case-image" :href="item.url" target="_blank" rel="noopener" :aria-label="(item.editable?'预览案例 ':'查看原版 ')+item.title">
               <span aria-hidden="true">{{item.categoryLabel}}</span>
               <img :src="item.thumbnail" alt="" loading="lazy" @error="hideImage">
-              <b>{{item.id.startsWith('cso-')?'CSO':item.number}}</b>
+              <b v-if="!item.editable">{{item.id.startsWith('cso-')?'CSO':item.number}}</b>
             </a>
             <div class="case-copy">
               <p class="case-category">{{item.categoryLabel}}</p>
               <h2>{{item.title}}</h2>
+              <p v-if="item.description" class="case-description">{{item.description}}</p>
               <div class="case-actions">
-                <a :href="item.url" target="_blank" rel="noopener">查看原版 ↗</a>
+                <a :href="item.url" target="_blank" rel="noopener">{{item.editable?'运行预览 ↗':'查看原版 ↗'}}</a>
                 <a v-if="caseProjects(item).length===1" class="case-project" :href="editorUrl(caseProjects(item)[0])">打开关联工程 →</a>
                 <button v-else-if="caseProjects(item).length>1" class="text-button" @click="showLinked(item)">查看 {{caseProjects(item).length}} 个关联工程</button>
-                <button v-else class="text-button" @click="openForm('case',item)">新建关联工程</button>
+                <button v-if="item.editable||!caseProjects(item).length" class="text-button" @click="openForm('case',item)">{{item.editable?'从案例新建工程':'新建关联工程'}}</button>
               </div>
             </div>
           </article>
@@ -102,7 +108,7 @@
     <dialog ref="formDialog" aria-labelledby="form-title" @close="error=''">
       <form @submit.prevent="submit">
         <div class="form-heading"><h2 id="form-title">{{formTitle}}</h2><button type="button" @click="formDialog.close()" aria-label="关闭">×</button></div>
-        <p v-if="form.mode==='case'">关联 {{form.item?.number}} 号案例，创建一张空白画布。</p>
+        <p v-if="form.mode==='case'">{{form.item?.editable?'复制画面、演示测点和面板组态到独立工程。':'关联 '+form.item?.number+' 号案例，创建一张空白画布。'}}</p>
         <p v-if="form.mode==='copy'">复制当前草稿到一个独立工程。</p>
         <label>工程名称<input v-model="form.name" ref="nameInput" maxlength="80" required></label>
         <p class="form-error" v-if="error" role="alert">{{error}}</p>

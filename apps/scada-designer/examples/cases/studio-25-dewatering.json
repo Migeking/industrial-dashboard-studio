@@ -1,0 +1,3807 @@
+{
+  "format": "screen-document",
+  "version": 1,
+  "template": "blank",
+  "title": "污泥浓缩脱水",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "background": "#e9efec",
+    "theme": "process-gray",
+    "purpose": "process"
+  },
+  "source": {
+    "kind": "json",
+    "data": "{\"points\":[{\"id\":\"TK101.value\",\"label\":\"TK101.value\",\"kind\":\"number\",\"value\":2.6,\"unit\":\"m\",\"quality\":\"good\"},{\"id\":\"TK101.run\",\"label\":\"TK101.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"TK101.fault\",\"label\":\"TK101.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"TK102.value\",\"label\":\"TK102.value\",\"kind\":\"number\",\"value\":2.4,\"unit\":\"m\",\"quality\":\"good\"},{\"id\":\"TK102.run\",\"label\":\"TK102.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"TK102.fault\",\"label\":\"TK102.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"P101.run\",\"label\":\"P101.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"P101.fault\",\"label\":\"P101.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"P101.value\",\"label\":\"P101.value\",\"kind\":\"number\",\"value\":35,\"unit\":\"Hz\",\"quality\":\"good\"},{\"id\":\"P102.run\",\"label\":\"P102.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"P102.fault\",\"label\":\"P102.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"P102.value\",\"label\":\"P102.value\",\"kind\":\"number\",\"value\":35,\"unit\":\"Hz\",\"quality\":\"good\"},{\"id\":\"DC101.run\",\"label\":\"DC101.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"DC101.fault\",\"label\":\"DC101.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"DC101.value\",\"label\":\"DC101.value\",\"kind\":\"number\",\"value\":2800,\"unit\":\"rpm\",\"quality\":\"good\"},{\"id\":\"DC102.run\",\"label\":\"DC102.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"DC102.fault\",\"label\":\"DC102.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"DC102.value\",\"label\":\"DC102.value\",\"kind\":\"number\",\"value\":2800,\"unit\":\"rpm\",\"quality\":\"good\"},{\"id\":\"PAM101.run\",\"label\":\"PAM101.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"PAM101.fault\",\"label\":\"PAM101.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"PAM101.value\",\"label\":\"PAM101.value\",\"kind\":\"number\",\"value\":4.2,\"unit\":\"kg/tDS\",\"quality\":\"good\"},{\"id\":\"BN101.run\",\"label\":\"BN101.run\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"BN101.fault\",\"label\":\"BN101.fault\",\"kind\":\"boolean\",\"value\":false,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"BN101.value\",\"label\":\"BN101.value\",\"kind\":\"number\",\"value\":56,\"unit\":\"%\",\"quality\":\"good\"},{\"id\":\"DC101.torque\",\"label\":\"DC101.torque\",\"kind\":\"number\",\"value\":62,\"unit\":\"%\",\"quality\":\"good\"},{\"id\":\"DC102.torque\",\"label\":\"DC102.torque\",\"kind\":\"number\",\"value\":58,\"unit\":\"%\",\"quality\":\"good\"},{\"id\":\"MX101.value\",\"label\":\"MX101.value\",\"kind\":\"number\",\"value\":72,\"unit\":\"m³/h\",\"quality\":\"good\"},{\"id\":\"plant.flow\",\"label\":\"plant.flow\",\"kind\":\"number\",\"value\":72,\"unit\":\"m³/h\",\"quality\":\"good\"},{\"id\":\"plant.solids\",\"label\":\"plant.solids\",\"kind\":\"number\",\"value\":3.2,\"unit\":\"%\",\"quality\":\"good\"},{\"id\":\"plant.moisture\",\"label\":\"plant.moisture\",\"kind\":\"number\",\"value\":78.6,\"unit\":\"%\",\"quality\":\"good\"},{\"id\":\"plant.dry\",\"label\":\"plant.dry\",\"kind\":\"number\",\"value\":18.4,\"unit\":\"tDS\",\"quality\":\"good\"},{\"id\":\"plant.energy\",\"label\":\"plant.energy\",\"kind\":\"number\",\"value\":42,\"unit\":\"kWh/tDS\",\"quality\":\"good\"},{\"id\":\"plant.flowing\",\"label\":\"plant.flowing\",\"kind\":\"boolean\",\"value\":true,\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"plant.history\",\"label\":\"plant.history\",\"kind\":\"dataset\",\"value\":[{\"time\":\"2026-11-19T00:00:00+08:00\",\"flow\":72,\"moisture\":79.39999999999999},{\"time\":\"2026-11-19T01:00:00+08:00\",\"flow\":74.82321236697517,\"moisture\":79.3368487952023},{\"time\":\"2026-11-19T02:00:00+08:00\",\"flow\":76.66019542983614,\"moisture\":79.15736536747772},{\"time\":\"2026-11-19T03:00:00+08:00\",\"flow\":76.86923815439097,\"moisture\":78.88988620358133},{\"time\":\"2026-11-19T04:00:00+08:00\",\"flow\":75.37731590275575,\"moisture\":78.57664038215896},{\"time\":\"2026-11-19T05:00:00+08:00\",\"flow\":72.70560004029933,\"moisture\":78.26708253076228},{\"time\":\"2026-11-19T06:00:00+08:00\",\"flow\":69.78739778352573,\"moisture\":78.010085027567},{\"time\":\"2026-11-19T07:00:00+08:00\",\"flow\":67.64212113793207,\"moisture\":77.84622212746507},{\"time\":\"2026-11-19T08:00:00+08:00\",\"flow\":67.0191769558208,\"moisture\":77.80136417936419},{\"time\":\"2026-11-19T09:00:00+08:00\",\"flow\":68.13617756222006,\"moisture\":77.88259326693267},{\"time\":\"2026-11-19T10:00:00+08:00\",\"flow\":70.60292250900537,\"moisture\":78.0770851033091},{\"time\":\"2026-11-19T11:00:00+08:00\",\"flow\":73.5577068175669,\"moisture\":78.35413370401726},{\"time\":\"2026-11-19T12:00:00+08:00\",\"flow\":75.96833931924576,\"moisture\":78.66999918675155},{\"time\":\"2026-11-19T13:00:00+08:00\",\"flow\":76.99271672687303,\"moisture\":78.9748133370403},{\"time\":\"2026-11-19T14:00:00+08:00\",\"flow\":76.2729945404414,\"moisture\":79.22045270280819},{\"time\":\"2026-11-19T15:00:00+08:00\",\"flow\":74.06059242620879,\"moisture\":79.36813622932029},{\"time\":\"2026-11-19T16:00:00+08:00\",\"flow\":71.1283660938851,\"moisture\":79.39454793500654},{\"time\":\"2026-11-19T17:00:00+08:00\",\"flow\":68.5006265620323,\"moisture\":79.29551799227985},{\"time\":\"2026-11-19T18:00:00+08:00\",\"flow\":67.09531884966755,\"moisture\":79.0866810516258},{\"time\":\"2026-11-19T19:00:00+08:00\",\"flow\":67.40335737167662,\"moisture\":78.8010078740658},{\"time\":\"2026-11-19T20:00:00+08:00\",\"flow\":69.31713540999783,\"moisture\":78.4835999729531},{\"time\":\"2026-11-19T21:00:00+08:00\",\"flow\":72.16811523610568,\"moisture\":78.18456907670665},{\"time\":\"2026-11-19T22:00:00+08:00\",\"flow\":74.96036757353612,\"moisture\":77.95112558875067},{\"time\":\"2026-11-19T23:00:00+08:00\",\"flow\":76.71847834722053,\"moisture\":77.82012510287666},{\"time\":\"2026-11-20T00:00:00+08:00\",\"flow\":76.82828888274639,\"moisture\":77.81224971536469}],\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"plant.events\",\"label\":\"plant.events\",\"kind\":\"dataset\",\"value\":[{\"事件时间\":\"08:42:16\",\"级别 / 设备\":\"记录 · 系统\",\"事件内容\":\"双线运行，演示数据投入\",\"确认状态\":\"已确认\"},{\"事件时间\":\"08:38:20\",\"级别 / 设备\":\"记录 · 料仓\",\"事件内容\":\"泥饼外运完成，料位回落至 56%\",\"确认状态\":\"已确认\"},{\"事件时间\":\"08:30:05\",\"级别 / 设备\":\"记录 · PAM\",\"事件内容\":\"三槽制备进入稳定投加\",\"确认状态\":\"已确认\"}],\"unit\":\"\",\"quality\":\"good\"},{\"id\":\"plant.mode\",\"label\":\"演示工况\",\"kind\":\"number\",\"value\":0,\"unit\":\"\",\"quality\":\"good\"}]}",
+    "url": "",
+    "pollMs": 1000,
+    "maxAgeMs": 10000,
+    "demo": true
+  },
+  "mappings": [
+    {
+      "id": "TK101.value",
+      "label": "TK101.value",
+      "kind": "number",
+      "unit": "m",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "TK101.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "TK101.run",
+      "label": "TK101.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "TK101.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "TK101.fault",
+      "label": "TK101.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "TK101.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "TK102.value",
+      "label": "TK102.value",
+      "kind": "number",
+      "unit": "m",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "TK102.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "TK102.run",
+      "label": "TK102.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "TK102.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "TK102.fault",
+      "label": "TK102.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "TK102.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "P101.run",
+      "label": "P101.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "P101.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "P101.fault",
+      "label": "P101.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "P101.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "P101.value",
+      "label": "P101.value",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "P101.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "P102.run",
+      "label": "P102.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "P102.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "P102.fault",
+      "label": "P102.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "P102.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "P102.value",
+      "label": "P102.value",
+      "kind": "number",
+      "unit": "Hz",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "P102.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC101.run",
+      "label": "DC101.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC101.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC101.fault",
+      "label": "DC101.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC101.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC101.value",
+      "label": "DC101.value",
+      "kind": "number",
+      "unit": "rpm",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC101.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC102.run",
+      "label": "DC102.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC102.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC102.fault",
+      "label": "DC102.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC102.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC102.value",
+      "label": "DC102.value",
+      "kind": "number",
+      "unit": "rpm",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC102.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "PAM101.run",
+      "label": "PAM101.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "PAM101.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "PAM101.fault",
+      "label": "PAM101.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "PAM101.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "PAM101.value",
+      "label": "PAM101.value",
+      "kind": "number",
+      "unit": "kg/tDS",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "PAM101.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "BN101.run",
+      "label": "BN101.run",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "BN101.run",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "BN101.fault",
+      "label": "BN101.fault",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "BN101.fault",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "BN101.value",
+      "label": "BN101.value",
+      "kind": "number",
+      "unit": "%",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "BN101.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC101.torque",
+      "label": "DC101.torque",
+      "kind": "number",
+      "unit": "%",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC101.torque",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "DC102.torque",
+      "label": "DC102.torque",
+      "kind": "number",
+      "unit": "%",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "DC102.torque",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "MX101.value",
+      "label": "MX101.value",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "MX101.value",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.flow",
+      "label": "plant.flow",
+      "kind": "number",
+      "unit": "m³/h",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.flow",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.solids",
+      "label": "plant.solids",
+      "kind": "number",
+      "unit": "%",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.solids",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.moisture",
+      "label": "plant.moisture",
+      "kind": "number",
+      "unit": "%",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.moisture",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.dry",
+      "label": "plant.dry",
+      "kind": "number",
+      "unit": "tDS",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.dry",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.energy",
+      "label": "plant.energy",
+      "kind": "number",
+      "unit": "kWh/tDS",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.energy",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.flowing",
+      "label": "plant.flowing",
+      "kind": "boolean",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.flowing",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.history",
+      "label": "plant.history",
+      "kind": "dataset",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.history",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.events",
+      "label": "plant.events",
+      "kind": "dataset",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.events",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 2
+    },
+    {
+      "id": "plant.mode",
+      "label": "演示工况",
+      "kind": "number",
+      "unit": "",
+      "path": "value",
+      "root": "points",
+      "keyField": "id",
+      "keyValue": "plant.mode",
+      "timePath": "",
+      "fallbackTimePath": "",
+      "qualityPath": "quality",
+      "scale": 1,
+      "offset": 0,
+      "precision": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "28194e61-e5b6-44b4-bc31-317e7c329dbc",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "header",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 85,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "fadc2ff6-aa92-4e20-8708-55c98c31a419",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "logo",
+      "x": 32,
+      "y": 18,
+      "w": 48,
+      "h": 50,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 32,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "S"
+    },
+    {
+      "id": "662aee1b-eefa-4753-9f43-897562886590",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "title",
+      "x": 90,
+      "y": 15,
+      "w": 1050,
+      "h": 45,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 29,
+        "align": "left",
+        "fontWeight": 600
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "污泥浓缩脱水 · 运行监控"
+    },
+    {
+      "id": "eac08c1c-8c1f-44f8-a32c-93d06cf9da0c",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "subtitle",
+      "x": 90,
+      "y": 58,
+      "w": 850,
+      "h": 20,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 13,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "污泥处理工段 / 浓缩 · 调理 · 脱水 · 外运"
+    },
+    {
+      "id": "b807fa19-2f84-417b-9efd-1fbab0c7342d",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "demo",
+      "x": 1630,
+      "y": 24,
+      "w": 245,
+      "h": 35,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "工艺监视 · 只读"
+    },
+    {
+      "id": "528c8220-6de4-4f07-bcf9-6dfe7724b0be",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "mode",
+      "x": 32,
+      "y": 101,
+      "w": 170,
+      "h": 30,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "演示工况"
+    },
+    {
+      "id": "b77cb5d3-d33b-4a4f-80dd-9e56d3bbe7eb",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "kpi-strip",
+      "x": 28,
+      "y": 168,
+      "w": 1864,
+      "h": 100,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "8cf85dd5-4191-438d-86e5-ed7cd50c71ea",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "进泥总流量",
+      "x": 42,
+      "y": 175,
+      "w": 350,
+      "h": 90,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 52,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "plant.flow"
+      }
+    },
+    {
+      "id": "b5ab9d0f-135e-45b9-9bc0-ef3931ddbd3c",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "浓缩后含固率",
+      "x": 414,
+      "y": 175,
+      "w": 350,
+      "h": 90,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 52,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "plant.solids"
+      }
+    },
+    {
+      "id": "5c56378e-3b2a-4a7b-87da-8737ad32206b",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "泥饼含水率",
+      "x": 786,
+      "y": 175,
+      "w": 350,
+      "h": 90,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 52,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "plant.moisture"
+      }
+    },
+    {
+      "id": "83326d8b-185b-4ce1-8beb-1a9b5bdb1783",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "本日累计干固体",
+      "x": 1158,
+      "y": 175,
+      "w": 350,
+      "h": 90,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 52,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "plant.dry"
+      }
+    },
+    {
+      "id": "e776467d-0830-44e7-87b0-a467e2ab7085",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "脱水单位电耗",
+      "x": 1530,
+      "y": 175,
+      "w": 350,
+      "h": 90,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 52,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 0,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "plant.energy"
+      }
+    },
+    {
+      "id": "13ce0f13-159c-46b8-b4ab-789a269e2757",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "kpi-note0",
+      "x": 50,
+      "y": 242,
+      "w": 340,
+      "h": 20,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 12,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "两路浓缩池进泥汇总"
+    },
+    {
+      "id": "7d5f0465-fc94-41f8-8192-afc255c03807",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "kpi-note1",
+      "x": 422,
+      "y": 242,
+      "w": 340,
+      "h": 20,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 12,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "浓缩池出泥"
+    },
+    {
+      "id": "0c6b9656-bb48-445d-b1ae-510b5bc0f538",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "kpi-note2",
+      "x": 794,
+      "y": 242,
+      "w": 340,
+      "h": 20,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 12,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "脱水出料"
+    },
+    {
+      "id": "87f75afd-0abb-4bb7-9d8f-9c65d08e16ac",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "kpi-note3",
+      "x": 1166,
+      "y": 242,
+      "w": 340,
+      "h": 20,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 12,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "本日干固体累计"
+    },
+    {
+      "id": "fb6460a9-a505-4d6c-bef3-58557f71f8ed",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "kpi-note4",
+      "x": 1538,
+      "y": 242,
+      "w": 340,
+      "h": 20,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 12,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "脱水机组统计"
+    },
+    {
+      "id": "0e1aeb75-f185-4ff8-b56a-fb32fef97811",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "process-panel",
+      "x": 28,
+      "y": 286,
+      "w": 1326,
+      "h": 500,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "895bcdd8-9b85-4109-a4da-a52840fef6a9",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "process-bed",
+      "x": 40,
+      "y": 350,
+      "w": 1302,
+      "h": 383,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#f3f7f4",
+        "stroke": "#f3f7f4",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "0594d401-04df-4a77-8c3b-c1e44e62c9ff",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "overview",
+      "x": 52,
+      "y": 302,
+      "w": 350,
+      "h": 34,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 22,
+        "align": "left",
+        "fontWeight": 600
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "工艺总览"
+    },
+    {
+      "id": "153908c5-292e-441c-8e75-8264634b4259",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "hint",
+      "x": 180,
+      "y": 310,
+      "w": 650,
+      "h": 24,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 13,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "点击设备查看运行参数"
+    },
+    {
+      "id": "605d5039-2136-45e7-8872-d4de95a8c3c9",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "operations-panel",
+      "x": 1372,
+      "y": 286,
+      "w": 520,
+      "h": 310,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "03f32a88-f429-4a3f-bd11-2596243c4709",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "bin-panel",
+      "x": 1372,
+      "y": 614,
+      "w": 520,
+      "h": 172,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "31c3519e-8c5f-4622-a3bb-7641cd96286f",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "trends-panel",
+      "x": 28,
+      "y": 805,
+      "w": 1140,
+      "h": 220,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "b2e44c4f-0c84-4761-96e5-43acaeca5491",
+      "type": "screen-node",
+      "symbol": "rect",
+      "title": "events-panel",
+      "x": 1188,
+      "y": 805,
+      "w": 704,
+      "h": 220,
+      "angle": 0,
+      "z": -10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {}
+    },
+    {
+      "id": "46422d4e-5d15-43df-ba1a-e05162d80ee5",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "stage1",
+      "x": 82,
+      "y": 359,
+      "w": 190,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 14,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "浓缩与进泥"
+    },
+    {
+      "id": "4c8423fb-5d91-43cb-81dc-48b6f0c9c988",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "stage2",
+      "x": 520,
+      "y": 359,
+      "w": 190,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 14,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "药剂调理"
+    },
+    {
+      "id": "3c4a5cd4-0463-4645-9540-debafe9cac46",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "stage3",
+      "x": 780,
+      "y": 359,
+      "w": 190,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 14,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "离心脱水"
+    },
+    {
+      "id": "77c346f9-8286-4d2a-b30c-22e4daf1533c",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "stage4",
+      "x": 1145,
+      "y": 359,
+      "w": 190,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 14,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "泥饼外运"
+    },
+    {
+      "id": "a5238e10-3450-4a16-899c-a4bbdfc91748",
+      "type": "screen-node",
+      "symbol": "gravityThickener",
+      "title": "1# 浓缩池",
+      "x": 75,
+      "y": 405,
+      "w": 205,
+      "h": 195,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true
+      },
+      "bindings": {
+        "run": "TK101.run",
+        "fault": "TK101.fault",
+        "value": "TK101.value"
+      }
+    },
+    {
+      "id": "6d4b3998-0d2e-43da-bd49-4a1cbd97c50d",
+      "type": "screen-node",
+      "symbol": "gravityThickener",
+      "title": "2# 浓缩池",
+      "x": 75,
+      "y": 530,
+      "w": 205,
+      "h": 195,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true
+      },
+      "bindings": {
+        "run": "TK102.run",
+        "fault": "TK102.fault",
+        "value": "TK102.value"
+      }
+    },
+    {
+      "id": "2ef20e00-e813-412a-a615-a6ef5c1576cc",
+      "type": "screen-node",
+      "symbol": "screwPump",
+      "title": "1# 螺杆泵",
+      "x": 323,
+      "y": 437,
+      "w": 155,
+      "h": 109,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true
+      },
+      "bindings": {
+        "run": "P101.run",
+        "fault": "P101.fault",
+        "value": "P101.value"
+      }
+    },
+    {
+      "id": "497633da-b8a7-47b5-850e-9a45c00afdfa",
+      "type": "screen-node",
+      "symbol": "screwPump",
+      "title": "2# 螺杆泵",
+      "x": 323,
+      "y": 548,
+      "w": 155,
+      "h": 109,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true
+      },
+      "bindings": {
+        "run": "P102.run",
+        "fault": "P102.fault",
+        "value": "P102.value"
+      }
+    },
+    {
+      "id": "3cf41b80-8eeb-4b6c-91f0-cf301ead14e0",
+      "type": "screen-node",
+      "symbol": "staticMixer",
+      "title": "静态混合器",
+      "x": 567,
+      "y": 481,
+      "w": 78,
+      "h": 72,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true
+      },
+      "bindings": {
+        "value": "MX101.value"
+      }
+    },
+    {
+      "id": "163f7c76-d471-48b5-a803-38e110d78fbe",
+      "type": "screen-node",
+      "symbol": "polymerPreparation",
+      "title": "PAM 三槽制备",
+      "x": 512,
+      "y": 601,
+      "w": 204,
+      "h": 150,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true
+      },
+      "bindings": {
+        "run": "PAM101.run",
+        "fault": "PAM101.fault",
+        "value": "PAM101.value"
+      }
+    },
+    {
+      "id": "752704ff-c0ac-4615-a8f5-cb7eeaa016ad",
+      "type": "screen-node",
+      "symbol": "decanterCentrifuge",
+      "title": "1# 离心脱水机",
+      "x": 790,
+      "y": 416,
+      "w": 270,
+      "h": 203,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "equipmentCode": "DC-101"
+      },
+      "bindings": {
+        "run": "DC101.run",
+        "fault": "DC101.fault",
+        "value": "DC101.value",
+        "torque": "DC101.torque"
+      }
+    },
+    {
+      "id": "88f26ff4-692f-497e-8fcc-27d73c404070",
+      "type": "screen-node",
+      "symbol": "decanterCentrifuge",
+      "title": "2# 离心脱水机",
+      "x": 790,
+      "y": 542,
+      "w": 270,
+      "h": 203,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "equipmentCode": "DC-102"
+      },
+      "bindings": {
+        "run": "DC102.run",
+        "fault": "DC102.fault",
+        "value": "DC102.value",
+        "torque": "DC102.torque"
+      }
+    },
+    {
+      "id": "cef3cf21-fc44-4714-b51f-4399598337ee",
+      "type": "screen-node",
+      "symbol": "cakeSilo",
+      "title": "泥饼输送 / 料仓",
+      "x": 1135,
+      "y": 412,
+      "w": 180,
+      "h": 248,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e5edf2",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "appearance": "depth",
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true
+      },
+      "bindings": {
+        "run": "BN101.run",
+        "fault": "BN101.fault",
+        "value": "BN101.value"
+      }
+    },
+    {
+      "id": "b8012cdf-1ba6-46a0-9a8b-d8c716982f83",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelTK101",
+      "x": 112,
+      "y": 508,
+      "w": 250,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "1# 浓缩池"
+    },
+    {
+      "id": "7457744f-5409-48e4-8002-83d266f0e95a",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelTK102",
+      "x": 112,
+      "y": 637,
+      "w": 250,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "2# 浓缩池"
+    },
+    {
+      "id": "8eabe423-e41a-4632-90da-c5774ffd98f7",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelP101",
+      "x": 325,
+      "y": 515,
+      "w": 250,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "1# 螺杆泵"
+    },
+    {
+      "id": "ebbb8523-9809-4660-8eab-d00b195127f8",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelP102",
+      "x": 325,
+      "y": 624,
+      "w": 250,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "2# 螺杆泵"
+    },
+    {
+      "id": "a7aef647-70d6-4a4e-b60f-12d55e2bf25d",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelMX101",
+      "x": 555,
+      "y": 551,
+      "w": 250,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "静态混合器"
+    },
+    {
+      "id": "527e8da6-d77b-4acd-845f-8449d66c476b",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelPAM101",
+      "x": 510,
+      "y": 704,
+      "w": 240,
+      "h": 22,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "三槽制备 · PAM-101"
+    },
+    {
+      "id": "0d72ce9d-73bc-41d6-973c-4ca5cc0c2885",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelDC101",
+      "x": 805,
+      "y": 394,
+      "w": 260,
+      "h": 22,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "DC-101 · 1# 离心脱水机"
+    },
+    {
+      "id": "8da33fb5-24e1-416c-b594-c56ac8cefcb6",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelDC102",
+      "x": 805,
+      "y": 541,
+      "w": 260,
+      "h": 22,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "DC-102 · 2# 离心脱水机"
+    },
+    {
+      "id": "06273e4b-7e44-4356-aa2e-f14a8e0bd9bc",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "labelBN101",
+      "x": 1130,
+      "y": 663,
+      "w": 250,
+      "h": 25,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "螺旋输送 / 泥饼仓"
+    },
+    {
+      "id": "3b0527d6-d3de-4ebe-b7cb-42b6caac0777",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "TK-101",
+      "x": 132,
+      "y": 452,
+      "w": 100,
+      "h": 50,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#f3f7f4",
+        "stroke": "#f3f7f4",
+        "color": "#243e3c",
+        "fontSize": 44,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "TK101.value"
+      }
+    },
+    {
+      "id": "4d243a0d-1a9f-4fe6-bf3f-a67f11015ee2",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "TK-102",
+      "x": 132,
+      "y": 578,
+      "w": 100,
+      "h": 50,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#f3f7f4",
+        "stroke": "#f3f7f4",
+        "color": "#243e3c",
+        "fontSize": 44,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "TK102.value"
+      }
+    },
+    {
+      "id": "51ba397d-ad47-4c95-94a7-6be3229a2049",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "FT-101",
+      "x": 660,
+      "y": 464,
+      "w": 94,
+      "h": 62,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#f3f7f4",
+        "stroke": "#f3f7f4",
+        "color": "#243e3c",
+        "fontSize": 44,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "plant.flow"
+      }
+    },
+    {
+      "id": "96287c86-9db0-4605-b9d1-6d8c1a8e9533",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "料位",
+      "x": 1180,
+      "y": 491,
+      "w": 100,
+      "h": 62,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#f3f7f4",
+        "stroke": "#f3f7f4",
+        "color": "#243e3c",
+        "fontSize": 44,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 0,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "BN101.value"
+      }
+    },
+    {
+      "id": "ae41a194-0d18-4236-a7fb-779fd1a2d783",
+      "type": "screen-node",
+      "symbol": "junction",
+      "title": "进泥汇合",
+      "x": 512,
+      "y": 512,
+      "w": 16,
+      "h": 16,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#6b8f7a",
+        "stroke": "#6b8f7a",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "appearance": "process"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "c6781533-d5df-49a7-893a-728c34477a46",
+      "type": "screen-node",
+      "symbol": "junction",
+      "title": "双线分配",
+      "x": 761,
+      "y": 512,
+      "w": 16,
+      "h": 16,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#6b8f7a",
+        "stroke": "#6b8f7a",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "appearance": "process"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "8dcc708d-4fb4-431f-aed1-4dccd14eb46d",
+      "type": "screen-node",
+      "symbol": "junction",
+      "title": "分离液回流",
+      "x": 780,
+      "y": 731,
+      "w": 16,
+      "h": 16,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#6b8f7a",
+        "stroke": "#6b8f7a",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "appearance": "process"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "8acff7e7-31c5-4cef-a0b4-f80362e34b35",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "ops-title",
+      "x": 1395,
+      "y": 304,
+      "w": 400,
+      "h": 30,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 21,
+        "align": "left",
+        "fontWeight": 600
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "脱水机组"
+    },
+    {
+      "id": "25f361e1-0189-4502-82a1-c9f8c08e1ed5",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "1# 离心脱水机 · 扭矩",
+      "x": 1395,
+      "y": 345,
+      "w": 470,
+      "h": 75,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 43,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 0,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "DC101.torque"
+      }
+    },
+    {
+      "id": "ef861832-011d-4169-9eb8-93e2a2cc1e65",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "2# 离心脱水机 · 扭矩",
+      "x": 1395,
+      "y": 428,
+      "w": 470,
+      "h": 75,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 43,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 0,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "DC102.torque"
+      }
+    },
+    {
+      "id": "4f15dd32-752a-42ef-b076-0c22b3450d35",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "bin-title",
+      "x": 1395,
+      "y": 633,
+      "w": 400,
+      "h": 30,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 21,
+        "align": "left",
+        "fontWeight": 600
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "泥饼暂存与外运"
+    },
+    {
+      "id": "d7663bfd-70cd-4d66-83d3-5b07960c07ac",
+      "type": "screen-node",
+      "symbol": "readout",
+      "title": "BN-101 料仓料位",
+      "x": 1395,
+      "y": 673,
+      "w": 220,
+      "h": 86,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 48,
+        "fontFamily": "Microsoft YaHei"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 0,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "separateUnit": true
+      },
+      "bindings": {
+        "value": "BN101.value"
+      }
+    },
+    {
+      "id": "5adfd6a7-420d-4ffa-8be6-8195c2a0c21f",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "bin-note",
+      "x": 1615,
+      "y": 690,
+      "w": 250,
+      "h": 65,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#416e5a",
+        "fontSize": 15,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "料位来自测点反馈"
+    },
+    {
+      "id": "a6a63acd-3fa1-4ab4-af1b-c11e843927f3",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "trend-title",
+      "x": 52,
+      "y": 820,
+      "w": 400,
+      "h": 30,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 21,
+        "align": "left",
+        "fontWeight": 600
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "工艺历史趋势"
+    },
+    {
+      "id": "9ae97fb7-4800-4386-b4b4-54b395c28aff",
+      "type": "screen-node",
+      "symbol": "trend",
+      "title": "进泥量 / 含水率",
+      "x": 45,
+      "y": 855,
+      "w": 1100,
+      "h": 155,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "xType": "time",
+        "xField": "time",
+        "series": [
+          {
+            "id": "primary",
+            "slot": "value",
+            "name": "进泥量",
+            "type": "line",
+            "axis": 0,
+            "field": "flow",
+            "color": "#416e5a"
+          },
+          {
+            "id": "0aecb045-97b3-47c1-a7a4-bf754c593901",
+            "slot": "series_2",
+            "name": "含水率",
+            "type": "line",
+            "axis": 1,
+            "field": "moisture",
+            "color": "#7196a7"
+          }
+        ],
+        "leftUnit": "m³/h",
+        "leftMin": 0,
+        "leftMax": 120,
+        "rightUnit": "%",
+        "rightMin": 75,
+        "rightMax": 85,
+        "timeFormat": "hours",
+        "smooth": true,
+        "showSymbol": false
+      },
+      "bindings": {
+        "value": "plant.history",
+        "series_2": "plant.history"
+      },
+      "dataSlots": [
+        {
+          "key": "value",
+          "label": "趋势数据",
+          "kinds": [
+            "number",
+            "dataset"
+          ],
+          "required": true,
+          "role": "value"
+        },
+        {
+          "key": "series_2",
+          "label": "序列 2",
+          "kinds": [
+            "number",
+            "dataset"
+          ],
+          "role": "extra",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "89d47415-2746-4af2-b36a-92e68696e349",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "events-title",
+      "x": 1210,
+      "y": 820,
+      "w": 600,
+      "h": 30,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#243e3c",
+        "fontSize": 21,
+        "align": "left",
+        "fontWeight": 600
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "事件记录 · 当前工况"
+    },
+    {
+      "id": "32728f54-7a84-4652-8484-a5266184e2ac",
+      "type": "screen-node",
+      "symbol": "events",
+      "title": "事件记录 · 当前工况",
+      "x": 1200,
+      "y": 858,
+      "w": 680,
+      "h": 155,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "color": "#243e3c",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "compact": true,
+        "deviceRefField": "deviceRef"
+      },
+      "bindings": {
+        "value": "plant.events"
+      }
+    },
+    {
+      "id": "915bda65-d128-4665-b130-c604032d743c",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "return-label",
+      "x": 210,
+      "y": 699,
+      "w": 270,
+      "h": 22,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6c8780",
+        "fontSize": 13,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "上清液 / 分离液回流"
+    },
+    {
+      "id": "4e3c2575-ea48-4df9-b4b0-3c0a2c37045a",
+      "type": "screen-node",
+      "symbol": "junction",
+      "title": "上清液汇入",
+      "x": 76,
+      "y": 731,
+      "w": 16,
+      "h": 16,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#a8b8be",
+        "stroke": "#a8b8be",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "appearance": "process"
+      },
+      "bindings": {}
+    },
+    {
+      "id": "fd65c11f-f74b-407e-9623-e670730ab440",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "━━━━  污泥",
+      "x": 53,
+      "y": 753,
+      "w": 230,
+      "h": 23,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#6e907b",
+        "fontSize": 13,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "━━━━  污泥"
+    },
+    {
+      "id": "3482d208-a86e-4e28-8469-b54e28bf8bc5",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "━━━━  PAM 药液",
+      "x": 288,
+      "y": 753,
+      "w": 230,
+      "h": 23,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#b79d69",
+        "fontSize": 13,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "━━━━  PAM 药液"
+    },
+    {
+      "id": "5d941961-8c56-497b-b9f4-8acfd548aa71",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "━━━━  上清液 / 分离液",
+      "x": 523,
+      "y": 753,
+      "w": 230,
+      "h": 23,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#a3b6bd",
+        "fontSize": 13,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "━━━━  上清液 / 分离液"
+    },
+    {
+      "id": "296e95af-6492-4f7a-a362-fc6b272c8167",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "━━━━  泥饼",
+      "x": 758,
+      "y": 753,
+      "w": 230,
+      "h": 23,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#9cac9c",
+        "fontSize": 13,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "━━━━  泥饼"
+    },
+    {
+      "id": "dbb77c34-2ae4-4599-9302-8d14a3d47fca",
+      "type": "screen-node",
+      "symbol": "modeSwitch",
+      "title": "演示工况",
+      "x": 101,
+      "y": 96,
+      "w": 595,
+      "h": 45,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#e9efec",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "options": [
+          {
+            "label": "常规运行",
+            "value": 0,
+            "values": {
+              "target_1": 72,
+              "target_2": 3.2,
+              "target_3": 78.6,
+              "target_4": true,
+              "target_5": false,
+              "target_6": true,
+              "target_7": false,
+              "target_8": 62,
+              "target_9": 58,
+              "target_10": 4.2,
+              "target_11": 72,
+              "target_12": 2800
+            }
+          },
+          {
+            "label": "高含固冲击",
+            "value": 1,
+            "values": {
+              "target_1": 84,
+              "target_2": 4.6,
+              "target_3": 79.8,
+              "target_4": true,
+              "target_5": false,
+              "target_6": true,
+              "target_7": false,
+              "target_8": 75,
+              "target_9": 73,
+              "target_10": 5,
+              "target_11": 84,
+              "target_12": 2800
+            }
+          },
+          {
+            "label": "单机故障",
+            "value": 2,
+            "values": {
+              "target_1": 45,
+              "target_2": 3.2,
+              "target_3": 79.2,
+              "target_4": false,
+              "target_5": true,
+              "target_6": true,
+              "target_7": false,
+              "target_8": 0,
+              "target_9": 68,
+              "target_10": 4.4,
+              "target_11": 45,
+              "target_12": 0
+            }
+          },
+          {
+            "label": "雨季稀释",
+            "value": 3,
+            "values": {
+              "target_1": 98,
+              "target_2": 2.1,
+              "target_3": 80.4,
+              "target_4": true,
+              "target_5": false,
+              "target_6": true,
+              "target_7": false,
+              "target_8": 50,
+              "target_9": 48,
+              "target_10": 3.6,
+              "target_11": 98,
+              "target_12": 2800
+            }
+          }
+        ],
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "hideLabel": true
+      },
+      "bindings": {
+        "value": "plant.mode",
+        "target_1": "plant.flow",
+        "target_2": "plant.solids",
+        "target_3": "plant.moisture",
+        "target_4": "DC101.run",
+        "target_5": "DC101.fault",
+        "target_6": "DC102.run",
+        "target_7": "DC102.fault",
+        "target_8": "DC101.torque",
+        "target_9": "DC102.torque",
+        "target_10": "PAM101.value",
+        "target_11": "MX101.value",
+        "target_12": "DC101.value"
+      },
+      "dataSlots": [
+        {
+          "key": "value",
+          "label": "当前工况",
+          "kinds": [
+            "number"
+          ],
+          "required": true,
+          "role": "value"
+        },
+        {
+          "key": "target_1",
+          "label": "plant.flow",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_2",
+          "label": "plant.solids",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_3",
+          "label": "plant.moisture",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_4",
+          "label": "DC101.run",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_5",
+          "label": "DC101.fault",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_6",
+          "label": "DC102.run",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_7",
+          "label": "DC102.fault",
+          "kinds": [
+            "boolean"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_8",
+          "label": "DC101.torque",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_9",
+          "label": "DC102.torque",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_10",
+          "label": "PAM101.value",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_11",
+          "label": "MX101.value",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        },
+        {
+          "key": "target_12",
+          "label": "DC101.value",
+          "kinds": [
+            "number"
+          ],
+          "role": "extra",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "738a1845-e067-4ec0-a524-718b91734269",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "PAM 投加配比 · kg/tDS",
+      "x": 1400,
+      "y": 504,
+      "w": 300,
+      "h": 28,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#647f72",
+        "fontSize": 14,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "PAM 投加配比 · kg/tDS"
+    },
+    {
+      "id": "608b2003-6ef6-46e1-b941-f188643c24e3",
+      "type": "screen-node",
+      "symbol": "numberStepper",
+      "title": "PAM 投加配比",
+      "x": 1680,
+      "y": 504,
+      "w": 175,
+      "h": 48,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 3,
+        "max": 6,
+        "unit": "",
+        "precision": 1,
+        "windowSeconds": 120,
+        "step": 0.2,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "hideLabel": true
+      },
+      "bindings": {
+        "value": "PAM101.value"
+      }
+    },
+    {
+      "id": "c765c017-2246-4a1e-9a6d-209d117a0327",
+      "type": "screen-node",
+      "symbol": "text",
+      "title": "演示范围 3.0–6.0 · 步长 0.2 · 不写现场",
+      "x": 1400,
+      "y": 558,
+      "w": 460,
+      "h": 22,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "transparent",
+        "stroke": "#547185",
+        "color": "#647f72",
+        "fontSize": 12,
+        "align": "left"
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "theme": "process-gray",
+        "cardPadding": 16
+      },
+      "bindings": {},
+      "text": "演示范围 3.0–6.0 · 步长 0.2 · 不写现场"
+    },
+    {
+      "id": "5d594497-3cae-4646-964d-2b29b83cb88a",
+      "type": "screen-node",
+      "symbol": "trendRange",
+      "title": "趋势时间",
+      "x": 1007,
+      "y": 815,
+      "w": 141,
+      "h": 43,
+      "angle": 0,
+      "z": 10,
+      "locked": false,
+      "hidden": false,
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#547185",
+        "color": "#304c5d",
+        "fontSize": 20
+      },
+      "params": {
+        "min": 0,
+        "max": 6,
+        "unit": "",
+        "precision": 2,
+        "windowSeconds": 120,
+        "targetId": "9ae97fb7-4800-4386-b4b4-54b395c28aff",
+        "options": [
+          {
+            "label": "8 h",
+            "value": 28800
+          },
+          {
+            "label": "24 h",
+            "value": 86400
+          }
+        ],
+        "defaultSeconds": 86400,
+        "theme": "process-gray",
+        "cardPadding": 16,
+        "hideLabel": true
+      },
+      "bindings": {}
+    }
+  ],
+  "pipes": [
+    {
+      "id": "01e6a53a-0fe4-4028-9792-1ad39758cef4",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "a5238e10-3450-4a16-899c-a4bbdfc91748",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "2ef20e00-e813-412a-a615-a6ef5c1576cc",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "769d63c8-8b5f-46b7-b730-dfea8f7791a6",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "6d4b3998-0d2e-43da-bd49-4a1cbd97c50d",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "497633da-b8a7-47b5-850e-9a45c00afdfa",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "cd401214-db7e-4462-b5a9-2af3180e51d6",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "2ef20e00-e813-412a-a615-a6ef5c1576cc",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "ae41a194-0d18-4236-a7fb-779fd1a2d783",
+        "portId": "top"
+      },
+      "vertices": [
+        {
+          "x": 410,
+          "y": 445
+        },
+        {
+          "x": 500,
+          "y": 445
+        },
+        {
+          "x": 500,
+          "y": 512
+        }
+      ]
+    },
+    {
+      "id": "e00bee16-6c75-4e43-b2d3-873c8ad74d97",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "497633da-b8a7-47b5-850e-9a45c00afdfa",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "ae41a194-0d18-4236-a7fb-779fd1a2d783",
+        "portId": "bottom"
+      },
+      "vertices": [
+        {
+          "x": 410,
+          "y": 555
+        },
+        {
+          "x": 500,
+          "y": 555
+        },
+        {
+          "x": 500,
+          "y": 528
+        }
+      ]
+    },
+    {
+      "id": "763370f3-3caf-4367-89d3-49b000db7538",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "ae41a194-0d18-4236-a7fb-779fd1a2d783",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "3cf41b80-8eeb-4b6c-91f0-cf301ead14e0",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "53836841-7361-4cef-b368-e00ac2de0dc7",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "3cf41b80-8eeb-4b6c-91f0-cf301ead14e0",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "c6781533-d5df-49a7-893a-728c34477a46",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "6d3da667-9886-40f6-ba21-cf0bac72d6f2",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "DC101.run"
+      },
+      "source": {
+        "nodeId": "c6781533-d5df-49a7-893a-728c34477a46",
+        "portId": "top"
+      },
+      "target": {
+        "nodeId": "752704ff-c0ac-4615-a8f5-cb7eeaa016ad",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "7011347b-c998-4030-b6a5-7a012103f01d",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#6e907b",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "DC102.run"
+      },
+      "source": {
+        "nodeId": "c6781533-d5df-49a7-893a-728c34477a46",
+        "portId": "bottom"
+      },
+      "target": {
+        "nodeId": "88f26ff4-692f-497e-8fcc-27d73c404070",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "38f7af9a-b58f-4a4b-9653-0ecec3a2bfcc",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#9cac9c",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "DC101.run"
+      },
+      "source": {
+        "nodeId": "752704ff-c0ac-4615-a8f5-cb7eeaa016ad",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "cef3cf21-fc44-4714-b51f-4399598337ee",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "2678aaf3-919b-4b6c-927d-50929d316e3e",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#9cac9c",
+        "width": 5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "DC102.run"
+      },
+      "source": {
+        "nodeId": "88f26ff4-692f-497e-8fcc-27d73c404070",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "cef3cf21-fc44-4714-b51f-4399598337ee",
+        "portId": "left"
+      },
+      "vertices": []
+    },
+    {
+      "id": "049f2ea5-0251-4bc0-a0ea-b2b2f760a133",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#b79d69",
+        "width": 2.5,
+        "appearance": "process",
+        "flowColor": "#d2e0d5",
+        "animateFlow": false,
+        "arrow": "forward"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "163f7c76-d471-48b5-a803-38e110d78fbe",
+        "portId": "right"
+      },
+      "target": {
+        "nodeId": "3cf41b80-8eeb-4b6c-91f0-cf301ead14e0",
+        "portId": "top"
+      },
+      "vertices": []
+    },
+    {
+      "id": "2613a9e3-b06a-4ab4-b9ef-f542ce7e2dc8",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#a3b6bd",
+        "width": 2.5,
+        "appearance": "process",
+        "flowColor": "#a3b6bd",
+        "animateFlow": false,
+        "arrow": "none"
+      },
+      "bindings": {
+        "run": "DC101.run"
+      },
+      "source": {
+        "nodeId": "752704ff-c0ac-4615-a8f5-cb7eeaa016ad",
+        "portId": "bottom"
+      },
+      "target": {
+        "nodeId": "8dcc708d-4fb4-431f-aed1-4dccd14eb46d",
+        "portId": "top"
+      },
+      "vertices": []
+    },
+    {
+      "id": "d9f6c5d3-97bd-4899-8cb1-2127209cc9e7",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#a3b6bd",
+        "width": 2.5,
+        "appearance": "process",
+        "flowColor": "#a3b6bd",
+        "animateFlow": false,
+        "arrow": "none"
+      },
+      "bindings": {
+        "run": "DC102.run"
+      },
+      "source": {
+        "nodeId": "88f26ff4-692f-497e-8fcc-27d73c404070",
+        "portId": "bottom"
+      },
+      "target": {
+        "nodeId": "8dcc708d-4fb4-431f-aed1-4dccd14eb46d",
+        "portId": "right"
+      },
+      "vertices": []
+    },
+    {
+      "id": "82b32c20-8c41-4594-a938-db9414585d15",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#a3b6bd",
+        "width": 2.5,
+        "flowColor": "#a3b6bd",
+        "appearance": "process",
+        "animateFlow": false,
+        "arrow": "none"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "8dcc708d-4fb4-431f-aed1-4dccd14eb46d",
+        "portId": "left"
+      },
+      "target": {
+        "nodeId": "4e3c2575-ea48-4df9-b4b0-3c0a2c37045a",
+        "portId": "right"
+      },
+      "vertices": []
+    },
+    {
+      "id": "234a01bd-edeb-4bf2-9488-c4208fd23910",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#a3b6bd",
+        "width": 2.5,
+        "appearance": "process",
+        "flowColor": "#a3b6bd",
+        "animateFlow": false,
+        "arrow": "none"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "a5238e10-3450-4a16-899c-a4bbdfc91748",
+        "portId": "top"
+      },
+      "target": {
+        "nodeId": "4e3c2575-ea48-4df9-b4b0-3c0a2c37045a",
+        "portId": "top"
+      },
+      "vertices": []
+    },
+    {
+      "id": "3a378943-2197-4a4c-899a-1afd56d8d23e",
+      "type": "pipe",
+      "title": "工艺管道",
+      "style": {
+        "color": "#a3b6bd",
+        "width": 2.5,
+        "appearance": "process",
+        "flowColor": "#a3b6bd",
+        "animateFlow": false,
+        "arrow": "none"
+      },
+      "bindings": {
+        "run": "plant.flowing"
+      },
+      "source": {
+        "nodeId": "6d4b3998-0d2e-43da-bd49-4a1cbd97c50d",
+        "portId": "top"
+      },
+      "target": {
+        "nodeId": "4e3c2575-ea48-4df9-b4b0-3c0a2c37045a",
+        "portId": "top"
+      },
+      "vertices": []
+    }
+  ],
+  "pages": [
+    {
+      "id": "bbeb529c-2498-40f8-ba3d-bb3e70dc18c0",
+      "title": "加药与工况",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "background": "#e9efec",
+        "theme": "process-gray",
+        "purpose": "process"
+      },
+      "nodes": [
+        {
+          "id": "8924f8b9-7e1a-4a55-970b-7a9d6dd28b84",
+          "type": "screen-node",
+          "symbol": "controlPanel",
+          "title": "控制面板",
+          "x": 560,
+          "y": 230,
+          "w": 445,
+          "h": 390,
+          "angle": 0,
+          "z": 10,
+          "locked": false,
+          "hidden": false,
+          "style": {
+            "fill": "#ffffff",
+            "stroke": "#547185",
+            "color": "#304c5d",
+            "fontSize": 20
+          },
+          "params": {
+            "min": 0,
+            "max": 6,
+            "unit": "",
+            "precision": 2,
+            "windowSeconds": 120,
+            "targetKind": "local",
+            "targetIds": [
+              "608b2003-6ef6-46e1-b941-f188643c24e3",
+              "dbb77c34-2ae4-4599-9302-8d14a3d47fca",
+              "5d594497-3cae-4646-964d-2b29b83cb88a"
+            ],
+            "theme": "process-gray",
+            "cardPadding": 16
+          },
+          "bindings": {}
+        }
+      ],
+      "pipes": []
+    }
+  ]
+}

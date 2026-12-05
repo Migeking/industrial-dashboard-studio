@@ -41,7 +41,8 @@ export function compileScreenIntent(project,pageId,intent,allowedPoints=[]) {
       for(const k of ["w","h","params"])if(n[k]!==undefined)op[k]=n[k];
       if(n.symbol==="text")op.text=n.text||n.title;
       operations.push(op);
-      if(screenAppearanceOptions(n.symbol).depth)operations.push({op:"setAppearance",id,appearance:"depth"});
+      if(doc.canvas.appearance !== "orthographic" && screenAppearanceOptions(n.symbol).depth && waterEquipment[n.symbol]?.category !== "units")
+        operations.push({op:"setAppearance",id,appearance:"depth"});
     } else if(n.move===true)operations.push({op:"moveNode",id,x:n.x,y:n.y});
     const target=existing||{symbol:n.symbol,type:"screen-node",title:n.title,params:n.params||{},bindings:{}};
     refs.set(n.key,id);ports.set(id,screenPorts(target));targets.set(id,target);

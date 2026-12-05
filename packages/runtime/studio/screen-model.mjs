@@ -1,4 +1,4 @@
-import {screenControlDefaults,validateScreenControl,validateScreenEquipmentPanel,clearScreenEquipmentCommands,screenValvePosition} from './screen-controls.mjs';
+import {screenControlDefaults,validateScreenControl,validateScreenEquipmentPanel,validateScreenPanelTemplates,clearScreenEquipmentCommands,screenValvePosition} from './screen-controls.mjs';
 import {
   screenSymbols,
   screenSlots,
@@ -13,6 +13,8 @@ import { validateScreenRules } from "./screen-dynamics.mjs";
 import { validateScreenWidget } from "./screen-widgets.mjs";
 import { screenPurposes } from "./screen-themes.mjs";
 import { waterArtwork } from "../../components/studio/water-artwork.mjs";
+import { orthographicArtwork } from "../../components/studio/orthographic-artwork.mjs";
+import { validateProcessProject } from './process/project.mjs';
 
 export const isScreen = (doc) =>
   doc?.format === "screen-document" && doc?.version === 1;
@@ -53,7 +55,7 @@ export function screenNode(symbol, id, x, y, siblings = []) {
     w: def.w,
     h: def.h,
     angle: 0,
-    z: symbol === "rect" ? -10 : symbol === "pidBasin" ? 2 : symbol === "pidInstrument" ? 20 : 10,
+    z: symbol === "rect" ? -10 : symbol === "processBasin" ? -2 : symbol === "pidBasin" ? 2 : symbol === "pidInstrument" ? 20 : 10,
     locked: false,
     hidden: false,
     ...(def.contractVersion ? { equipmentVersion: def.contractVersion } : {}),
@@ -87,7 +89,9 @@ export function screenNode(symbol, id, x, y, siblings = []) {
       precision: 2,
       windowSeconds: 120,
       ...screenControlDefaults(symbol),
-      ...(def.pictureHeight ? {appearance:'depth'} : {}),
+      ...(symbol === "processBasin" ? { appearance: "depth", basinAxis: "horizontal",
+        basinSections: [{ label: "A 格", weight: 1 }, { label: "B 格", weight: 1 }] } : {}),
+      ...(def.pictureHeight ? { appearance: def.category === "units" ? "rendered" : "depth" } : {}),
     },
     bindings: {},
     ...(["line", "polyline", "polygon"].includes(symbol)
@@ -133,6 +137,8 @@ export function screenProblem(n, mappings) {
   return "";
 }
 export function screenAssetProblem(n) {
+  if (n.params?.appearance === "orthographic")
+    return orthographicArtwork[n.symbol] ? "" : "缺少 2D 正投影图稿";
   if (n.params?.appearance === "picture") return n.image ? "" : "尚未载入设备图片";
   if (screenSymbols[n.symbol]?.contractVersion && !Object.hasOwn(waterArtwork, n.symbol))
     return "成套设备图稿缺失";
@@ -156,6 +162,10 @@ export function validateScreen(doc, publishing, project = doc) {
     !Array.isArray(doc.pipes)
   )
     throw Error("画布格式或尺寸无效");
+  if(doc.process!==undefined){
+    if(doc.nodes.length||doc.pipes.length||doc.pages?.length)throw Error('工艺建模画面不能混入旧图元');
+    validateProcessProject(doc,publishing);
+  }
   if (
     doc.canvas.theme !== undefined &&
     !["process-gray", "monitor-light", "cockpit-dark"].includes(
@@ -163,10 +173,11 @@ export function validateScreen(doc, publishing, project = doc) {
     )
   )
     throw Error("画面主题无效");
-  if (doc.canvas.appearance !== undefined && !["classic", "detailed", "depth"].includes(doc.canvas.appearance))
+  if (doc.canvas.appearance !== undefined && !["classic", "detailed", "depth", "orthographic"].includes(doc.canvas.appearance))
     throw Error("绘图外观无效");
   if (doc.canvas.purpose !== undefined && !Object.hasOwn(screenPurposes, doc.canvas.purpose))
     throw Error("画面用途无效");
+  if (doc.panelTemplates !== undefined) validateScreenPanelTemplates(doc.panelTemplates);
   if (doc.pages !== undefined) {
     if (!Array.isArray(doc.pages)) throw Error("项目画面列表无效");
     const pageIds = new Set(["main"]),
@@ -189,7 +200,7 @@ export function validateScreen(doc, publishing, project = doc) {
         objectIds.add(n.id);
       }
       validateScreen(
-        { ...doc, ...page, pages: undefined, symbols: undefined },
+        { ...doc, ...page, pages: undefined, symbols: undefined, panelTemplates: undefined },
         publishing,
         project,
       );
@@ -313,10 +324,27 @@ export function validateScreen(doc, publishing, project = doc) {
       )
         throw Error("图元外观预设无效");
       const equipmentCode = n.params.equipmentCode;
+      if (n.symbol === "processBasin" &&
+          (!["horizontal", "vertical"].includes(n.params.basinAxis) ||
+           !Array.isArray(n.params.basinSections) || n.params.basinSections.length < 1 ||
+           n.params.basinSections.length > 6 || n.params.basinSections.some(section =>
+             !section || typeof section.label !== "string" || !section.label.trim() || section.label.length > 32 ||
+             !Number.isInteger(section.weight) || section.weight < 1 || section.weight > 100)))
+        throw Error(n.title + " 的工艺池体分格无效");
       if (equipmentCode !== undefined &&
           (typeof equipmentCode !== "string" || equipmentCode.length > 64 ||
             equipmentCode !== equipmentCode.trim() || /[\x00-\x1f\x7f]/.test(equipmentCode)))
         throw Error(n.title + " 的设备编号无效");
+      const sections = screenSymbols[n.symbol]?.sections || [];
+      const sectionLabels = n.params.sectionLabels;
+      if (sectionLabels !== undefined && (!sectionLabels || typeof sectionLabels !== "object" ||
+          Array.isArray(sectionLabels) || Object.entries(sectionLabels).some(([id, label]) =>
+            !sections.some(part => part.id === id) || typeof label !== "string" ||
+            !label.trim() || label.length > 40)))
+        throw Error(n.title + " 的工艺分区名称无效");
+      if (screenSlots(n).some(slot => slot?.section !== undefined && slot.section !== "" &&
+          !sections.some(part => part.id === slot.section)))
+        throw Error(n.title + " 的测点分区无效");
       if (
         n.params.icon !== undefined &&
         !["", "Σ", "%", "≈", "⚙", "●"].includes(n.params.icon)
@@ -430,6 +458,9 @@ export function validateScreen(doc, publishing, project = doc) {
         !/^#[\da-f]{6}$/i.test(n.style.color) ||
         (n.style.appearance !== undefined &&
           !Object.hasOwn(screenAppearanceOptions("pipe"), n.style.appearance)) ||
+        (n.style.waterTransparency !== undefined &&
+          (!Number.isFinite(n.style.waterTransparency) ||
+            n.style.waterTransparency < 0 || n.style.waterTransparency > 100)) ||
         (n.style.flowColor !== undefined &&
           !/^#[\da-f]{6}$/i.test(n.style.flowColor)) ||
         (n.style.pattern !== undefined && !["solid","dashed"].includes(n.style.pattern)) ||
@@ -755,6 +786,13 @@ export function editScreenDefinition(
       if (port.x !== updated.x || port.y !== updated.y) delete updated.anchor;
       next.ports[index] = updated;
     }
+  } else if (section === "sectionLabels") {
+    if (!screenSymbols[item.symbol]?.sections?.some(part => part.id === value.id))
+      throw Error("该工艺分区不存在");
+    next.params.sectionLabels ||= {};
+    const label = value.label.trim();
+    if (label) next.params.sectionLabels[value.id] = label;
+    else delete next.params.sectionLabels[value.id];
   } else if (section === "slots") {
     next.dataSlots = JSON.parse(JSON.stringify(screenSlots(item)));
     const index = next.dataSlots.findIndex((s) => s.key === value.key);

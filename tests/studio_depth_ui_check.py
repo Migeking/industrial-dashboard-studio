@@ -133,9 +133,10 @@ def exercise(page,base,url,browser):
     local.on("request",lambda r:requests.append(r.url) if r.url.startswith("http") else None)
     local.on("pageerror",lambda e:errors.append(str(e)))
     local.goto(offline.as_uri())
-    expect(local.locator('image[visibility="visible"]')).to_have_count(4)
+    expect(local.locator('.x6-node image[visibility="visible"]')).to_have_count(5)
+    expect(local.locator(f'[data-cell-id="{tank["id"]}"] image[visibility="visible"]')).to_be_visible()
     assert local.evaluate("""async()=>{
-      const pictures=[...document.querySelectorAll('image[visibility=visible]')];
+      const pictures=[...document.querySelectorAll('.x6-node image[visibility=visible]')];
       return (await Promise.all(pictures.map(async el=>{const img=new Image();img.src=el.getAttribute('href')||el.getAttributeNS('http://www.w3.org/1999/xlink','href');await img.decode();return img.naturalWidth>0}))).every(Boolean);
     }""")
     assert not requests and not errors,(requests,errors)

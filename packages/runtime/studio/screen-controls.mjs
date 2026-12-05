@@ -124,6 +124,150 @@ export function screenEquipmentSummaryLimit(item) {
   return screenSymbols[item.symbol]?.category === "devices" ? 1 : 3;
 }
 
+export const screenPanelControlLabels = {
+  read: "数据字段", status: "开关量状态", signal: "开关量按钮", setpoint: "数值设定", section: "分组标题",
+};
+const screenPanelDefaultHeights = { read: 64, status: 64, signal: 66, setpoint: 152, section: 34 };
+const screenPanelMinimums = { read: [108, 42], status: [108, 42], signal: [110, 46], setpoint: [220, 116], section: [92, 26] };
+const screenPanelSlotFields = ["slot", "permit", "interlock"];
+export const screenPanelTemplateSlotPrefix = "panel-template-";
+
+export function newScreenPanelControl(type, id) {
+  const row = { id, type, label: screenPanelControlLabels[type], slot: "" };
+  if (type === "signal") Object.assign(row, { value: true, permit: "", interlock: "" });
+  if (type === "setpoint") Object.assign(row, { min: 0, max: 100, step: 1, permit: "", interlock: "" });
+  return row;
+}
+
+export function screenPanelCanvasSizeValid(canvas) {
+  return !!canvas && Number.isInteger(canvas.width) && canvas.width >= 320 && canvas.width <= 960 &&
+    Number.isInteger(canvas.height) && canvas.height >= 180 && canvas.height <= 3000;
+}
+
+export function fitScreenPanelRect(rect, canvas, type) {
+  const [minWidth, minHeight] = screenPanelMinimums[type];
+  const limit = (value, min, max) => Math.max(min, Math.min(max, Math.round(value)));
+  const width = limit(rect.width, minWidth, canvas.width);
+  const height = limit(rect.height, minHeight, canvas.height);
+  return { x: limit(rect.x, 0, canvas.width - width), y: limit(rect.y, 0, canvas.height - height), width, height };
+}
+
+export function screenPanelRectStyle(rect, canvas) {
+  return {
+    left: (rect.x / canvas.width * 100) + "%", top: (rect.y / canvas.height * 100) + "%",
+    width: (rect.width / canvas.width * 100) + "%", height: (rect.height / canvas.height * 100) + "%",
+  };
+}
+
+function screenPanelRectValid(row, canvas) {
+  const { rect } = row;
+  return !!rect && ["x", "y", "width", "height"].every(key => Number.isInteger(rect[key])) &&
+    Object.entries(fitScreenPanelRect(rect, canvas, row.type)).every(([key, value]) => rect[key] === value);
+}
+
+export function screenPanelCanvasDraft(custom) {
+  const draft = JSON.parse(JSON.stringify(custom));
+  if (screenPanelCanvasSizeValid(draft.canvas) && draft.items.every(row => screenPanelRectValid(row, draft.canvas)))
+    return { ...draft, layout: "canvas" };
+  const width = 640, padding = 16, gap = 12, usable = width - 2 * padding;
+  let y = padding, pendingHalf = null;
+  for (const row of draft.items) {
+    const height = screenPanelDefaultHeights[row.type];
+    const half = draft.layout === "grid" && row.span === "half" && row.type !== "section";
+    if (pendingHalf && !half) {
+      y += pendingHalf.rect.height + gap;
+      pendingHalf = null;
+    }
+    row.rect = { x: padding, y, width: half ? (usable - gap) / 2 : usable, height };
+    if (half && !pendingHalf) pendingHalf = row;
+    else {
+      if (pendingHalf) row.rect.x += row.rect.width + gap;
+      y += Math.max(height, pendingHalf?.rect.height || 0) + gap;
+      pendingHalf = null;
+    }
+  }
+  if (pendingHalf) y += pendingHalf.rect.height + gap;
+  return { ...draft, layout: "canvas", canvas: { width, height: Math.max(360, y + padding - gap) } };
+}
+
+export function placeScreenPanelControl(custom, row, point) {
+  const { canvas } = custom;
+  const bottom = custom.items.reduce((height, item) => Math.max(height, item.rect.y + item.rect.height), 0);
+  const height = screenPanelDefaultHeights[row.type];
+  const nextCanvas = point ? canvas : { ...canvas, height: Math.min(3000, Math.max(canvas.height, bottom + height + 32)) };
+  const rect = fitScreenPanelRect({
+    x: point?.x ?? 16, y: point?.y ?? (bottom ? bottom + 12 : 16),
+    width: ["section", "setpoint"].includes(row.type) ? nextCanvas.width - 32 : 230, height,
+  }, nextCanvas, row.type);
+  return { ...custom, canvas: nextCanvas, items: [...custom.items, { ...row, rect }] };
+}
+
+export function createScreenPanelTemplate(item, id, name) {
+  const custom = JSON.parse(JSON.stringify(item.panel.custom));
+  const sourceSlots = screenSlots(item);
+  const slots = new Map();
+  for (const row of custom.items) {
+    delete row.command;
+    for (const key of screenPanelSlotFields) {
+      const from = row[key];
+      if (!from) continue;
+      if (!slots.has(from)) {
+        const slot = sourceSlots.find(candidate => candidate.key === from);
+        if (!slot) throw Error("面板引用了已不存在的设备槽位");
+        slots.set(from, { key: "slot-" + (slots.size + 1), label: slot.label, kinds: [...slot.kinds] });
+      }
+      row[key] = slots.get(from).key;
+    }
+  }
+  custom.title = "";
+  return { id, name, custom, slots: [...slots.values()] };
+}
+
+export function applyScreenPanelTemplate(item, template, newId) {
+  const custom = JSON.parse(JSON.stringify(template.custom));
+  const dataSlots = [...screenSlots(item)];
+  const slotKeys = new Map(template.slots.map(slot => {
+    const key = screenPanelTemplateSlotPrefix + newId();
+    dataSlots.push({ ...slot, key, role: "extra", required: false });
+    return [slot.key, key];
+  }));
+  for (const row of custom.items) {
+    row.id = newId();
+    delete row.command;
+    for (const field of screenPanelSlotFields)
+      if (row[field]) row[field] = slotKeys.get(row[field]) || "";
+  }
+  return { dataSlots, panel: { ...item.panel, custom } };
+}
+
+export function validateScreenPanelTemplates(templates) {
+  if (!Array.isArray(templates) || templates.length > 32) throw Error("面板模板列表无效");
+  const ids = new Set(), names = new Set();
+  for (const template of templates) {
+    if (!template || typeof template.id !== "string" || !template.id.trim() || template.id.length > 80 || ids.has(template.id) ||
+        typeof template.name !== "string" || !template.name.trim() || template.name.length > 64 || names.has(template.name) ||
+        !Array.isArray(template.slots) || template.slots.length > 48 || !template.custom)
+      throw Error("面板模板定义无效");
+    if (Object.keys(template).some(key => !["id", "name", "custom", "slots"].includes(key)))
+      throw Error("面板模板只保存布局和槽位定义");
+    const keys = new Set();
+    for (const slot of template.slots) {
+      if (!slot || typeof slot.key !== "string" || !slot.key || keys.has(slot.key) ||
+          typeof slot.label !== "string" || !slot.label.trim() || !Array.isArray(slot.kinds) || !slot.kinds.length ||
+          slot.kinds.some(kind => !["boolean", "number", "text", "dataset"].includes(kind)) ||
+          Object.keys(slot).some(key => !["key", "label", "kinds"].includes(key)))
+        throw Error("面板模板槽位无效");
+      keys.add(slot.key);
+    }
+    validateScreenEquipmentPanel({ type: "screen-node", title: template.name,
+      dataSlots: template.slots, panel: { custom: template.custom } });
+    if (template.custom.items.some(row => row.command !== undefined))
+      throw Error("面板模板中的命令编号须在设备实例配置");
+    ids.add(template.id);
+    names.add(template.name);
+  }
+}
+
 export function validateScreenEquipmentPanel(item) {
   const panel = item.panel;
   if (panel === undefined) return;
@@ -140,16 +284,26 @@ export function validateScreenEquipmentPanel(item) {
   const custom = panel.custom;
   if (custom !== undefined) {
     if (!custom || typeof custom.title !== "string" || custom.title.length > 80 ||
-        !Array.isArray(custom.items) || custom.items.length > 16)
+        !Array.isArray(custom.items) || custom.items.length > 16 ||
+        (custom.layout !== undefined && !["list", "grid", "canvas"].includes(custom.layout)) ||
+        (custom.layout === "canvas" && !screenPanelCanvasSizeValid(custom.canvas)))
       throw Error("自定义面板定义无效");
     const ids = new Set(), commands = new Set();
     for (const row of custom.items) {
       if (!row || typeof row.id !== "string" || !row.id || ids.has(row.id) ||
-          !["read", "signal", "setpoint"].includes(row.type) || typeof row.label !== "string" ||
-          !row.label.trim() || row.label.length > 64)
+          !["read", "status", "signal", "setpoint", "section"].includes(row.type) || typeof row.label !== "string" ||
+          !row.label.trim() || row.label.length > 64 ||
+          (row.span !== undefined && !["full", "half"].includes(row.span)))
         throw Error("面板控件定义无效");
       ids.add(row.id);
-      const kind = ({ signal: "boolean", setpoint: "number" })[row.type];
+      if (custom.layout === "canvas" && !screenPanelRectValid(row, custom.canvas))
+        throw Error("面板控件位置或尺寸超出画布");
+      if (row.type === "status" && [row.onText, row.offText].some(text =>
+        text !== undefined && (typeof text !== "string" || text.length > 24)))
+        throw Error("开关量状态文字无效");
+      if (row.tone !== undefined && !["neutral", "running", "warning"].includes(row.tone))
+        throw Error("开关量状态配色无效");
+      const kind = ({ status: "boolean", signal: "boolean", setpoint: "number" })[row.type];
       for (const [role, expected] of [["slot", kind], ["permit", "boolean"], ["interlock", "boolean"]]) {
         if (row[role] && !slots.some(slot => slot.key === row[role] && (!expected || slot.kinds.includes(expected))))
           throw Error("面板控件引用的测点槽位无效");
@@ -199,7 +353,8 @@ export function clearScreenEquipmentCommands(item) {
 
 function screenCustomOperationContext(item, doc, points, target, sequence, actionId) {
   const action = item?.panel?.custom?.items.find(row => row.id === actionId);
-  if (!action || action.type === "read" || !action.command) return { problem: "请配置该动作的命令编号" };
+  if (!action || !["signal", "setpoint"].includes(action.type) || !action.command)
+    return { problem: "请配置该动作的命令编号" };
   const kind = action.type === "signal" ? "boolean" : "number";
   const [pointId, permit, interlock] = ["slot", "permit", "interlock"].map(role => item.bindings[action[role]]);
   const ids = [pointId, permit, interlock];

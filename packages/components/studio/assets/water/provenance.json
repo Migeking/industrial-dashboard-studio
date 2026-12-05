@@ -338,6 +338,96 @@
         "Use case: precise-object-edit. Edit the pictured industrial PAC/PAM modular dosing skid. Keep the entire object, composition, 2:1 aspect, true alpha transparency, geometry, all right-hand PAM details, colors, lighting, and recognizable mechanical realism. Precisely correct only the piping around the left-front metering pump. The PAC process line must go from the lower outlet of the round PAC storage tank to the pump suction port, through the pump, then from a visibly separate pump discharge port to the existing horizontal front-left flange. Remove the tee at the round PAC tank drop line: the short pipe between the tank and pump ends at the pump suction and does not reach the discharge or flange. Attach the front-left discharge pipe visibly to the opposite side of the pump, beginning at a distinct fitting on the pump body, then passing through the existing valve to the same flange. Keep the PAC flange centered at roughly x=15% of image width and y=82% of image height, and the existing right PAM flange at x=88%, y=78%. Do not add text or label marks, external pipework, or a background. Preserve true alpha. This engineering illustration is for a SCADA component library, and two no-bypass paths through pumps must be physically clear."
       ],
       "version": 1
+    },
+    {
+      "id": "rootsBlower",
+      "file": "rootsBlower.webp",
+      "size": [
+        1024,
+        466
+      ],
+      "bytes": 109534,
+      "sha256": "67c655bef5bb5bdeb28a7504094f9c99e8c386692116e1b18bccb9973e85c697",
+      "prompt": "Use case: product-mockup. One transparent-background industrial SCADA asset of a three-lobe Roots positive-displacement wastewater aeration blower skid. Show an unmistakable squat ribbed rectangular blue-gray cast iron Roots air block with two shaft housings, a wide cylindrical intake filter-silencer on the left, a physically distinct long horizontal matte blue finned electric motor on the right/rear with a trapezoidal enclosed belt guard, flat welded steel skid, low horizontal flanged air discharge clearly facing right and a forward visible intake flange at left. The front reads as a rectangular machine with two ribbed gearbox covers, never a snail-shaped centrifugal volute. Crisp premium physically-based manufacturable parts, restrained cool blue and brushed stainless, fine casting textures, quiet upper-left studio lighting, near orthographic front elevation with slight view of top, equipment width about 2.2 times height, transparent margin on all four edges. No building, shadows outside silhouette, enclosed cabinet, text, logo, gauges or checkerboard. Fit compatible with a light gray wastewater HMI equipment component library.",
+      "edits": []
+    },
+    {
+      "id": "equalizationBasin",
+      "file": "equalizationBasin.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 122318,
+      "sha256": "d99ab2d84b4f7f14ba3188d873c6f8f2727b98794f31a71d35486e78063ef6e2",
+      "prompt": "Use case: stylized-concept. Asset type: one runnable industrial water-treatment SCADA component library cutout. Match the supplied project style reference: low elevated nearly frontal three-quarter orthographic camera, look down 22 degrees, long axis left-right, clean realistic 2.5D technical cutaway, fine brushed stainless rails and flange hardware, pale warm-grey cast concrete, rare muted navy blue valve/motor accents, restrained translucent teal water. Real engineering miniature, crisp construction, subtle interior-only ambient occlusion, soft neutral top left light. Cut away just the front wall so each compartment is readable at thumbnail size while the structure remains continuous. Transparent PNG background/actual alpha, no backdrop, no ground shadow, no base except actual basin structure, no surrounding scene, no writing, legends, numbers or symbols; display isolated full asset with all flange ends and lower structure visible, a few percent padding, landscape near 2:1 silhouette. Draw a two-cell equalization basin (双格调节池), long reinforced concrete basin of two approximately equal WATER cells with one solid high central dividing wall, one shared slim service walkway with rails along the rear lip. Show grey-green teal wastewater in both, slightly different levels. Exactly one dark navy submerged slow-speed mixer with short lift guide rail in each cell, visible through the cutaway; gentle localized swirl, no aeration floor or bubbles; no filter media. Prominent left lateral circular inlet flange and right lateral circular pump discharge flange; lower front-right drain flange. Similar front cutaway like the reference with a distinct center divider and realistic freeboard.",
+      "edits": [],
+      "version": 1
+    },
+    {
+      "id": "gritChamber",
+      "file": "gritChamber.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 98282,
+      "sha256": "0815185883493a93f8f0d12fccadf8a69633d8b4da7c68c773428569cb4a3f26",
+      "prompt": "Use case: stylized-concept. Asset type: one runnable industrial water-treatment SCADA component library cutout. Match the supplied project style reference: low elevated nearly frontal three-quarter orthographic camera, look down 22 degrees, long axis left-right, clean realistic 2.5D technical cutaway, fine brushed stainless rails and flange hardware, pale warm-grey cast concrete, rare muted navy blue valve/motor accents, restrained translucent teal water. Real engineering miniature, crisp construction, subtle interior-only ambient occlusion, soft neutral top left light. Cut away just the front wall so each compartment is readable at thumbnail size while the structure remains continuous. Transparent PNG background/actual alpha, no backdrop, no ground shadow, no base except actual basin structure, no surrounding scene, no writing, legends, numbers or symbols; display isolated full asset with all flange ends and lower structure visible, a few percent padding, landscape near 2:1 silhouette. Draw a two-lane horizontal-flow grit chamber (双渠平流沉砂池) as a long low open concrete channel with a central longitudinal divider along the main left-to-right flow axis. Two parallel lanes are visible from the elevated view, with a fine stainless bridge crossing both lanes, separate open rectangular gates at inlet, quiet muted green water without foam, lower front cutaway reveals small tan settled grit beds and two discrete hopper depressions at the low inlet side, with a short grit withdrawal flange emerging at lower front-left. Clearly a settling grit structure with NO filtration media, no aeration, no moving rake mechanism. Large exposed side inlet flange on far left and channel discharge flange on far right.",
+      "edits": [],
+      "version": 1
+    },
+    {
+      "id": "a2oBasin",
+      "file": "a2oBasin.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 144206,
+      "sha256": "3fed0514de3b772065aadd259594acd6d7f0090028a134c27978a06a57bebc18",
+      "prompt": "Use case: stylized-concept. Asset type: one runnable industrial water-treatment SCADA component library cutout. Match the supplied project style reference: low elevated nearly frontal three-quarter orthographic camera, look down 22 degrees, long axis left-right, clean realistic 2.5D technical cutaway, fine brushed stainless rails and flange hardware, pale warm-grey cast concrete, rare muted navy blue valve/motor accents, restrained translucent teal water. Real engineering miniature, crisp construction, subtle interior-only ambient occlusion, soft neutral top left light. Cut away just the front wall so each compartment is readable at thumbnail size while the structure remains continuous. Transparent PNG background/actual alpha, no backdrop, no ground shadow, no base except actual basin structure, no surrounding scene, no writing, legends, numbers or symbols; display isolated full asset with all flange ends and lower structure visible, a few percent padding, landscape near 2:1 silhouette. Draw ONE long integrated three-compartment A2O biological reactor in the variant of the reference: leftmost narrow anaerobic chamber with slow blue mixer and flat water, middle wider anoxic chamber with blue mixer and flat water, rightmost largest aerobic chamber with clearly visible shallow silver diffuser headers and restrained vertical fine bubbles. Two distinct solid internal concrete crosswalls visibly divide the three zones from left to right (roughly 1:1.3:2). Use slight turquoise/green differentiation with no rainbow. Shared fine rear catwalk guardrail. Side influent flange at far left, side mixed liquor outlet flange on far right, one stainless air inlet rising over rear of the right zone, and one short horizontal recycle pipe stub near the front middle chamber. No lamella plates.",
+      "edits": [],
+      "version": 1
+    },
+    {
+      "id": "baffledFlocculator",
+      "file": "baffledFlocculator.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 173024,
+      "sha256": "f6d3c749dbe6f741c60681f4ec93f7b550e100e1ace5cdb2fba66f1358fa773b",
+      "prompt": "Use case: stylized-concept. Asset type: one runnable industrial water-treatment SCADA component library cutout. Match the supplied project style reference: low elevated nearly frontal three-quarter orthographic camera, look down 22 degrees, long axis left-right, clean realistic 2.5D technical cutaway, fine brushed stainless rails and flange hardware, pale warm-grey cast concrete, rare muted navy blue valve/motor accents, restrained translucent teal water. Real engineering miniature, crisp construction, subtle interior-only ambient occlusion, soft neutral top left light. Cut away just the front wall so each compartment is readable at thumbnail size while the structure remains continuous. Transparent PNG background/actual alpha, no backdrop, no ground shadow, no base except actual basin structure, no surrounding scene, no writing, legends, numbers or symbols; display isolated full asset with all flange ends and lower structure visible, a few percent padding, landscape near 2:1 silhouette. Draw a standalone folded-plate hydraulic flocculation basin (折板絮凝池) with three sections packed in a long concrete structure, visible zigzag alternating vertical chevron water-path baffles progressively spaced farther apart from left to right, teal water below trim, quieter than an aeration tank, a fine rear safety rail and simple narrow end walkways. Entire asset is a hydraulic baffled flocculator without rotary mixers or slanted settler packs. Stainless flanged inlet far left, flanged outlet far right, small front low drainage flange. Engineering cutaway visibly explains baffled passage; no arrows.",
+      "edits": [],
+      "version": 1
+    },
+    {
+      "id": "vFilterBasin",
+      "file": "vFilterBasin.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 189316,
+      "sha256": "e7e35699e50fd7bac912edf359b1307e8ccfc0e9cdadac707839a8cb6f67365a",
+      "prompt": "Use case: stylized-concept. Asset type: one runnable industrial water-treatment SCADA component library cutout. Match the supplied project style reference: low elevated nearly frontal three-quarter orthographic camera, look down 22 degrees, long axis left-right, clean realistic 2.5D technical cutaway, fine brushed stainless rails and flange hardware, pale warm-grey cast concrete, rare muted navy blue valve/motor accents, restrained translucent teal water. Real engineering miniature, crisp construction, subtle interior-only ambient occlusion, soft neutral top left light. Cut away just the front wall so each compartment is readable at thumbnail size while the structure remains continuous. Transparent PNG background/actual alpha, no backdrop, no ground shadow, no base except actual basin structure, no surrounding scene, no writing, legends, numbers or symbols; display isolated full asset with all flange ends and lower structure visible, a few percent padding, landscape near 2:1 silhouette. Draw a large TWO-CELL rectangular rapid gravity V-filter (双格 V 型滤池), two filter cells side-to-side separated by a concrete dividing gallery. Visible V-shaped side inlet troughs adjoining top water surfaces, consistent filter cross-section under BOTH water surfaces with horizontal medium brown sand layer above thin grey support layer and fine stainless or grey underdrain/nozzle deck. A modest grated service walkway with rails at back. One external influent flange at far left and filtrate flange at far right. Two visible short distinct backwash flange stubs at lower front, one near left quarter and one near right quarter. Keep water clear muted cool turquoise and filter layers tidy and physically believable.",
+      "edits": [],
+      "version": 1
+    },
+    {
+      "id": "clearwellBasin",
+      "file": "clearwellBasin.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 96210,
+      "sha256": "4f1a0830acbfb1146cd91a60c2eabadb83b228af258ceae24634a6792aeec0f6",
+      "prompt": "Use case: stylized-concept. Asset type: one runnable industrial water-treatment SCADA component library cutout. Match the supplied project style reference: low elevated nearly frontal three-quarter orthographic camera, look down 22 degrees, long axis left-right, clean realistic 2.5D technical cutaway, fine brushed stainless rails and flange hardware, pale warm-grey cast concrete, rare muted navy blue valve/motor accents, restrained translucent teal water. Real engineering miniature, crisp construction, subtle interior-only ambient occlusion, soft neutral top left light. Cut away just the front wall so each compartment is readable at thumbnail size while the structure remains continuous. Transparent PNG background/actual alpha, no backdrop, no ground shadow, no base except actual basin structure, no surrounding scene, no writing, legends, numbers or symbols; display isolated full asset with all flange ends and lower structure visible, a few percent padding, landscape near 2:1 silhouette. Draw a semi-buried twin-compartment clear-water reservoir (双格清水池) in isolated concrete cutaway. Wide low rectangular reservoir divided by one high central partition, clean calm translucent pale blue-teal water, parts of thin removable flat concrete roof slabs on the back only with two realistic square inspection hatches and small vent stacks. Front sections open for visibility, show staggered submerged contact baffle walls and two distinct main cells, no pumps, no sand, no bubbles. One upper water inlet flange on far left side, one lower finished-water outlet flange far right side, one small bottom front drain stub. Make it look like an enclosed potable clearwell sectional model, not a swimming pool.",
+      "edits": [],
+      "version": 1
     }
   ]
 }

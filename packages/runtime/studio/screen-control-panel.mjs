@@ -1,4 +1,4 @@
-import { projectScreenControl } from "./screen-controls.mjs";
+import { projectScreenControl, screenPanelRectStyle } from "./screen-controls.mjs";
 
 const ScreenPanelLocalAction = {
   props: ["item", "doc", "points", "windows", "controlError", "blocked"],
@@ -21,6 +21,9 @@ export const ScreenControlPanel = {
   components: { ScreenPanelLocalAction },
   props: ["state", "node", "doc", "targets", "points", "windows", "controlError", "demo", "editing", "blocked"],
   emits: ["command", "local"],
+  setup() {
+    return { panelRectStyle: screenPanelRectStyle };
+  },
   template: `<div class="screen-control-panel" @click.stop @mousedown.stop @pointerdown.stop @dblclick.stop>
     <p v-if="editing" class="screen-panel-note">{{targets?.length ? targets.map(target=>target.title).join('、') : '在「交互」选择控制面板目标'}}</p>
     <section v-else-if="state" class="faceplate-part faceplate-operation" aria-label="设备控制">
@@ -35,10 +38,15 @@ export const ScreenControlPanel = {
           <button :disabled="blocked" @click="$emit('command','confirm',state.id)">{{typeof state.pending.target==='number'?(state.pending.actionId?'确认设定':'确认频率设定'):'确认'+state.pending.label}}</button></div>
       </div>
       <template v-if="state.customRows">
-        <p v-if="!state.customRows.length">尚未添加弹窗控件</p>
-        <div v-for="row in state.customRows" :key="row.id" class="screen-custom-faceplate-row" :data-faceplate-row="row.type">
-          <div v-if="row.type==='read'" class="screen-custom-read">
-            <span>{{row.label}}</span><span>{{row.text}} {{row.text==='—'?'':row.unit}} <small>{{row.quality}}</small></span>
+        <p v-if="!state.customRows.length">尚未添加面板控件</p>
+        <div class="screen-custom-faceplate-layout" :data-layout="state.customLayout"
+          :style="state.customCanvas?{aspectRatio:state.customCanvas.width+' / '+state.customCanvas.height}:null">
+        <div v-for="row in state.customRows" :key="row.id" class="screen-custom-faceplate-row" :data-faceplate-row="row.type"
+          :data-span="row.type==='section'?'full':row.span||'full'"
+          :style="state.customCanvas?panelRectStyle(row.rect,state.customCanvas):null">
+          <h4 v-if="row.type==='section'" class="screen-faceplate-group">{{row.label}}</h4>
+          <div v-else-if="row.type==='read'||row.type==='status'" class="screen-custom-read">
+            <span>{{row.label}}</span><span><i v-if="row.type==='status'" class="screen-panel-indicator" :data-on="row.active" :data-tone="row.tone||'neutral'"></i>{{row.text}} {{row.text==='—'?'':row.unit}} <small>{{row.quality}}</small></span>
           </div>
           <template v-else-if="row.type==='signal'">
             <button :disabled="!demo||state.locked||!!state.pending||!!row.action.problem" @click="$emit('command','select',state.id,row.action)">{{row.label}}</button>
@@ -55,6 +63,7 @@ export const ScreenControlPanel = {
               <small v-if="!state.locked&&!state.pending&&row.action.problem">{{row.action.problem}}</small>
             </div>
           </template>
+        </div>
         </div>
       </template>
       <template v-else-if="demo&&!state.pending">

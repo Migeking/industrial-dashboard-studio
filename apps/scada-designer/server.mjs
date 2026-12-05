@@ -11,7 +11,13 @@ import {
 } from "./project-store.mjs";
 import { createCaseLibrary } from "./case-library.mjs";
 import { waterArtwork } from "../../packages/components/studio/water-artwork.mjs";
+import { orthographicArtwork, orthographicFrames } from "../../packages/components/studio/orthographic-artwork.mjs";
+import { generatedUnitArtwork, generatedUnitPorts, generatedPipeArtwork,
+  generatedDeviceArtwork, generatedDeviceFrames } from "../../packages/components/studio/surface-artwork.mjs";
 import { files, deploymentDigest, publicationManifest } from "./deployment.mjs";
+import { createProcessAgent } from "./process/agent-runtime.mjs";
+import { createProcessDiscussion } from "./process/discussion.mjs";
+import { exportProcessDemo } from "./process/offline-export.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../..");
@@ -19,7 +25,9 @@ const dir = process.env.STUDIO_DATA_DIR || path.join(root, "works/studio");
 const port = Number(process.env.STUDIO_PORT || 8099);
 await fs.mkdir(dir, { recursive: true });
 const assistant = modelAssistant(dir);
+const processAgent = createProcessAgent(dir);
 const projects = projectStore(dir);
+const processDiscussion = createProcessDiscussion(dir,projects,processAgent);
 const library = await createCaseLibrary(root);
 // Existing single-project instances can keep their old landing URL.
 const projectEntry = (process.env.STUDIO_ENTRY || (process.env.STUDIO_DATA_DIR ? "editor" : "projects")) === "projects";
@@ -101,12 +109,28 @@ async function offline(doc, payload, receivedAt, datasetFrame) {
     maxAgeMs: doc.source.maxAgeMs,
     demo: doc.source.demo === true,
   };
-  const usedSymbols = new Set([doc, ...(doc.pages || [])].flatMap(page =>
-    (page.nodes || []).filter(n => n.params?.appearance !== "picture").map(n => n.symbol)
-  ));
+  const pages = [doc, ...(doc.pages || [])];
+  const portableNodes = pages.flatMap(page => (page.nodes || []).filter(n => n.params?.appearance !== "picture"));
+  const viewingSymbols = new Set(portableNodes.map(n => n.symbol));
+  const usedSymbols = new Set(portableNodes.filter(n => n.params?.appearance !== "orthographic" &&
+    (n.params?.appearance !== "rendered" || !generatedUnitArtwork[n.symbol])).map(n => n.symbol));
+  const orthographicSymbols = new Set(portableNodes.filter(n => n.params?.appearance === "orthographic").map(n => n.symbol));
+  const renderedSymbols = new Set(portableNodes.filter(n => n.params?.appearance === "rendered").map(n => n.symbol));
+  const depthSymbols = new Set(portableNodes.filter(n => n.params?.appearance === "depth").map(n => n.symbol));
+  const usedMaterials = new Set(pages.flatMap(page => (page.pipes || []).map(pipe => pipe.style.appearance)));
   const embeddedArtwork = Object.fromEntries(
     Object.entries(waterArtwork).filter(([symbol]) => usedSymbols.has(symbol))
   );
+  const includedEntries = (map, keys) => Object.fromEntries(Object.entries(map).filter(([key]) => keys.has(key)));
+  const embeddedOrthographic = "const orthographicArtwork = " + JSON.stringify(includedEntries(orthographicArtwork, orthographicSymbols)) +
+    ";\nconst orthographicFrames = " + JSON.stringify(includedEntries(orthographicFrames, viewingSymbols)) + ";";
+  const embeddedSurfaces = [
+    "const generatedUnitArtwork = " + JSON.stringify(includedEntries(generatedUnitArtwork, renderedSymbols)),
+    "const generatedUnitPorts = " + JSON.stringify(includedEntries(generatedUnitPorts, renderedSymbols)),
+    "const generatedPipeArtwork = " + JSON.stringify(includedEntries(generatedPipeArtwork, usedMaterials)),
+    "const generatedDeviceArtwork = " + JSON.stringify(includedEntries(generatedDeviceArtwork, depthSymbols)),
+    "const generatedDeviceFrames = " + JSON.stringify(includedEntries(generatedDeviceFrames, depthSymbols)),
+  ].join(";\n") + ";";
   let html = await content("/editor");
   const windowlessCss = await content("/studio.css");
   html = html.replace(
@@ -124,14 +148,15 @@ async function offline(doc, payload, receivedAt, datasetFrame) {
     const script = await content(p);
     html = html.replace(
       '<script src="' + p + '"></script>',
-      () => "<script>" + inline(script) + "</script>",
+      () => "<script>/* Embedded from " + files.get(p) + " */\n" + inline(script) + "</script>",
     );
   }
   const modules = await Promise.all(
-    ["/packages/components/studio/water-equipment.mjs", "/packages/components/studio/water-artwork.mjs", "/packages/components/studio/native-data.mjs", "/packages/runtime/studio/native-model.mjs", "/packages/components/studio/screen-symbols.mjs", "/packages/components/studio/screen-artwork.mjs", "/packages/runtime/studio/screen-dynamics.mjs", "/packages/runtime/studio/screen-widgets.mjs", "/packages/runtime/studio/screen-themes.mjs", "/packages/runtime/studio/screen-controls.mjs", "/packages/runtime/studio/screen-model.mjs", "/packages/runtime/studio/screen-library.mjs", "/packages/runtime/studio/screen-pages.mjs", "/model.mjs", "/widgets.mjs", "/tag-manager.mjs", "/packages/runtime/studio/equipment-operation.mjs", "/packages/runtime/studio/native-renderer.mjs", "/packages/runtime/studio/screen-trend-panel.mjs", "/packages/runtime/studio/equipment-display.mjs", "/packages/runtime/studio/screen-routing.mjs", "/packages/runtime/studio/screen-control-panel.mjs", "/packages/runtime/studio/screen-renderer.mjs", "/screen-definitions.mjs", "/screen-rules.mjs", "/screen-actions.mjs", "/screen-widget-settings.mjs", "/packages/runtime/studio/screen-commands.mjs", "/screen-assistant.mjs", "/screen-control-settings.mjs", "/screen-inspector.mjs", "/screen-library.mjs", "/screen-viewport.mjs", "/screen-pages.mjs", "/app.mjs"].map(p =>
+    ["/packages/components/studio/water-equipment.mjs", "/packages/components/studio/water-artwork.mjs", "/packages/components/studio/orthographic-artwork.mjs", "/packages/components/studio/surface-artwork.mjs", "/packages/components/studio/native-data.mjs", "/packages/runtime/studio/native-model.mjs", "/packages/components/studio/screen-symbols.mjs", "/packages/components/studio/screen-artwork.mjs", "/packages/runtime/studio/screen-dynamics.mjs", "/packages/runtime/studio/screen-widgets.mjs", "/packages/runtime/studio/screen-themes.mjs", "/packages/runtime/studio/screen-controls.mjs", "/packages/runtime/studio/screen-model.mjs", "/packages/runtime/studio/screen-library.mjs", "/packages/runtime/studio/screen-pages.mjs", "/model.mjs", "/widgets.mjs", "/tag-manager.mjs", "/packages/runtime/studio/equipment-operation.mjs", "/packages/runtime/studio/native-renderer.mjs", "/packages/runtime/studio/screen-trend-panel.mjs", "/packages/runtime/studio/equipment-display.mjs", "/packages/runtime/studio/screen-routing.mjs", "/packages/runtime/studio/screen-control-panel.mjs", "/packages/runtime/studio/screen-pipe-surface.mjs", "/packages/runtime/studio/screen-renderer.mjs", "/screen-definitions.mjs", "/screen-rules.mjs", "/screen-panel-designer.mjs", "/screen-actions.mjs", "/screen-widget-settings.mjs", "/packages/runtime/studio/screen-commands.mjs", "/screen-assistant.mjs", "/screen-control-settings.mjs", "/screen-inspector.mjs", "/screen-library.mjs", "/screen-viewport.mjs", "/screen-pages.mjs", "/app.mjs"].map(p =>
       p === "/packages/components/studio/water-artwork.mjs"
         ? "const waterArtwork = " + JSON.stringify(embeddedArtwork) + ";"
-        : content(p)
+        : p === "/packages/components/studio/orthographic-artwork.mjs" ? embeddedOrthographic
+        : p === "/packages/components/studio/surface-artwork.mjs" ? embeddedSurfaces : content(p)
     ),
   );
   const code = modules
@@ -151,7 +176,7 @@ async function offline(doc, payload, receivedAt, datasetFrame) {
       "</script>",
   );
 }
-http
+const httpServer = http
   .createServer(async (req, res) => {
     const send = (status, value, type = "application/json", headers = {}) => {
       res.writeHead(status, {
@@ -195,9 +220,39 @@ http
               ? "text/javascript"
               : "text/html",
         );
+      if (p.startsWith('/api/process-discussion/')) {
+        const action=p.slice('/api/process-discussion/'.length);
+        const ticket=url.searchParams.get('ticket');
+        if(req.method==='GET'){
+          if(action==='status')return send(200,await processDiscussion.status(projectId));
+          if(action==='preview')return send(200,await processDiscussion.preview(projectId,ticket,url.searchParams.get('case')));
+          if(action==='artifact'){
+            const name=url.searchParams.get('name');
+            return send(200,await processDiscussion.artifact(projectId,ticket,name),name==='behavior.json'?'application/json':'image/png');
+          }
+        }
+        if(req.method==='POST')return send(200,await processDiscussion.act(projectId,action,await body(req),'http://'+req.headers.host));
+        return send(404,{error:'工艺对话接口不存在'});
+      }
+      if (p.startsWith('/api/process-agent/')) {
+        const job = url.searchParams.get('job');
+        if (req.method === 'GET' && p === '/api/process-agent/status') return send(200, processAgent.status(job));
+        if (req.method === 'GET' && p === '/api/process-agent/draft') return send(200, processAgent.draft(job));
+        if (req.method === 'POST') {
+          const input = await body(req);
+          if (p === '/api/process-agent/start') return send(202, await processAgent.start(input, 'http://' + req.headers.host));
+          if (p === '/api/process-agent/cancel') return send(200, await processAgent.cancel(input.job));
+          if (p === '/api/process-agent/tool') return send(200, await processAgent.tool(input.job, input.name, input.args));
+        }
+        return send(404, { error: '工艺 Agent 接口不存在' });
+      }
       if (req.method === "GET" && p.startsWith("/api/")) {
         if (p === "/api/assistant/config") return send(200, await assistant.publicConfig());
         if (p === "/api/projects") return send(200, { projects: await projects.list(), cases: library.cases });
+        if (p === "/api/published" && url.searchParams.has("case")) {
+          const doc = await library.caseDocument(url.searchParams.get("case"));
+          return send(doc ? 200 : 404, doc || { error: "可组态案例不存在" });
+        }
         if (p === "/api/project-backup") return send(200, await projects.backup(projectId));
         const state = await projects.read(projectId);
         if (p === "/api/draft") return send(200, state.draft);
@@ -233,7 +288,8 @@ http
         const data = await body(req);
         if (p === "/api/projects") {
           if (data.caseId && !library.cases.some(item => item.id === data.caseId)) throw Error("案例不存在");
-          return send(201, await projects.create(data));
+          const doc = data.doc || (!data.from && data.caseId ? await library.caseDocument(data.caseId) : null);
+          return send(201, await projects.create({ ...data, doc }));
         }
         if (p === "/api/projects/rename") return send(200, await projects.rename(data.id, data.name));
         if (p === "/api/assistant/config") return send(200, await assistant.save(data));
@@ -259,6 +315,9 @@ http
           return send(200, frame.payload, "application/json", {
             "X-Studio-Received-At": String(frame.receivedAt),
           });
+        }
+        if (p === "/api/process-export") {
+          return send(200, await exportProcessDemo(data), "text/html");
         }
         if (p === "/api/export") {
           validate(data.doc, true);
@@ -310,9 +369,20 @@ http
       }
       send(404, { error: "未找到" });
     } catch (e) {
-      send(e.code === "ENOENT" ? 404 : 400, { error: e.message });
+      send(e.status===409?409:e.code === "ENOENT" ? 404 : 400, { error: e.message });
     }
   })
   .listen(port, "127.0.0.1", () =>
     console.log("配置工作台 http://127.0.0.1:" + port),
   );
+let stopping = false;
+async function stopServer() {
+  if (stopping) return;
+  stopping = true;
+  processDiscussion.close();
+  await processAgent.close();
+  httpServer.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 5000).unref();
+}
+process.on('SIGINT', stopServer);
+process.on('SIGTERM', stopServer);

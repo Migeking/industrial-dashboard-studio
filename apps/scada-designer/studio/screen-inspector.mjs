@@ -6,8 +6,10 @@ import {
   screenSlotMappings,
   screenPorts,
   screenAppearanceOptions,
+  screenDefaultWaterTransparency,
 } from "../../../packages/components/studio/screen-symbols.mjs";
 import { waterEquipment } from '../../../packages/components/studio/water-equipment.mjs';
+import { generatedPipeArtwork } from "../../../packages/components/studio/surface-artwork.mjs";
 import {
   editScreenEndpoint,
   screenEndpointPosition,
@@ -360,11 +362,52 @@ export const ScreenInspector = {
         ? "工艺管道"
         : screenSymbols[props.item.symbol].label,
     );
+    const basins = Vue.computed(() => props.doc.nodes.filter(n => n.symbol === "processBasin"));
+    const basinOwner = Vue.computed(() => props.item.group
+      ? basins.value.find(n => n.group === props.item.group) : undefined);
+    const basinMembers = Vue.computed(() => props.item.group
+      ? props.doc.nodes.filter(n => n.id !== props.item.id && n.group === props.item.group) : []);
+    function assignBasin(id) {
+      if (props.item.locked || id === (basinOwner.value?.id || "")) return;
+      const basin = basins.value.find(n => n.id === id);
+      if (id && !basin) return;
+      emit("start");
+      if (basin) {
+        basin.group ||= basin.id;
+        props.item.group = basin.group;
+      } else delete props.item.group;
+    }
+    function resizeBasinSections(event) {
+      const count = Number(event.target.value);
+      const old = props.item.params.basinSections;
+      if (old.length === count) return;
+      emit("start");
+      props.item.params.basinSections = Array.from({ length: count }, (_, i) =>
+        old[i] || { label: String.fromCharCode(65 + i) + " 格", weight: 1 });
+    }
+    function editBasinSection(section, key, event) {
+      const next = key === "weight" ? Number(event.target.value) : event.target.value.trim();
+      if (key === "weight" ? Number.isInteger(next) && next >= 1 && next <= 100 : next.length > 0) {
+        if (next !== section[key]) {
+          emit("start");
+          section[key] = next;
+        }
+      }
+      event.target.value = section[key];
+    }
     return {
       search,
       screenControlKinds,
       screenChartKinds,
       screenAppearanceOptions,
+      screenDefaultWaterTransparency,
+      generatedPipeArtwork,
+      basins,
+      basinOwner,
+      basinMembers,
+      assignBasin,
+      resizeBasinSections,
+      editBasinSection,
       screenTableKinds,
       waterEquipment,
       endpointError,
@@ -407,9 +450,12 @@ export const ScreenInspector = {
       {{waterEquipment[item.symbol].description}}<br>
       <small>{{slots.length}} 个测点槽位<span v-if="item.equipmentVersion"> · 组件 v{{item.equipmentVersion}}</span></small>
     </p>
-    <div class="inspector-tabs" role="tablist" aria-label="图元设置"><button role="tab" :aria-selected="tab==='appearance'" @click="$emit('tab','appearance')">外观</button><button role="tab" :aria-selected="tab==='binding'" @click="$emit('tab','binding')">动态与测点</button><button role="tab" :aria-selected="tab==='definition'" @click="$emit('tab','definition')">元素定义</button><button v-if="item.type!=='pipe'" role="tab" :aria-selected="tab==='action'" @click="$emit('tab','action')">交互</button></div>
+    <div class="inspector-tabs" role="tablist" aria-label="图元设置"><button role="tab" :aria-selected="tab==='appearance'" @click="$emit('tab','appearance')">外观</button><button role="tab" :aria-selected="tab==='binding'" @click="$emit('tab','binding')">动态与测点</button><button role="tab" :aria-selected="tab==='definition'" @click="$emit('tab','definition')">元素定义</button><button v-if="item.type!=='pipe'" role="tab" :aria-selected="tab==='action'" @click="$emit('tab','action')">交互</button>
+      <button v-if="item.type!=='pipe'&&!screenControlKinds.has(item.symbol)&&(slots.length||item.symbol==='controlPanel')" role="tab" :aria-selected="tab==='panel'" @click="$emit('tab','panel')">设备面板</button>
+    </div>
     <screen-definitions v-if="tab==='definition'" :item="item" :doc="doc" @start="$emit('start')" @tool="$emit('tab',$event)"></screen-definitions>
-    <p v-else-if="tab==='action'&&screenControlKinds.has(item.symbol)" class="muted">本组件的运行交互在“外观 → 运行交互设置”中配置。</p><p class="muted" v-else-if="tab==='action'&&screenControlKinds.has(item.symbol)">本组件的运行交互在“外观 → 运行交互设置”中配置。</p><screen-actions v-else-if="tab==='action'&&item.type!=='pipe'" :item="item" :project="project" @start="$emit('start')" @data="$emit('data')"></screen-actions><template v-else-if="tab==='binding'">
+    <p v-else-if="tab==='action'&&screenControlKinds.has(item.symbol)" class="muted">本组件的运行交互在“外观 → 运行交互设置”中配置。</p>
+    <screen-actions v-else-if="item.type!=='pipe'&&(tab==='action'||tab==='panel'&&(slots.length||item.symbol==='controlPanel'))" :item="item" :project="project" :configure-panel="tab==='panel'" @start="$emit('start')" @data="$emit('data')" @locate="$emit('action',{key:'device-panel',id:$event})"></screen-actions><template v-else-if="tab==='binding'">
       <button class="source-link wide" @click="$emit('data')">管理连接与点位</button>
       <p class="muted">选择测点后立即显示结果。{{doc.mappings.length}} 个测点可用。</p>
       <input aria-label="搜索测点" placeholder="查找名称或业务编号" v-model="search" />
@@ -434,7 +480,7 @@ export const ScreenInspector = {
  <div v-if="item.symbol==='barGauge'" class="pair"><label>仪表下限<input type="number" aria-label="仪表下限" v-model.number="item.params.min" @focus="$emit('start')" /></label><label>仪表上限<input type="number" aria-label="仪表上限" v-model.number="item.params.max" @focus="$emit('start')" /></label></div>
         <template v-if="Object.keys(screenAppearanceOptions(item.symbol)).length">
           <label>外观预设<select aria-label="外观预设" :value="item.params.appearance||'classic'" @focus="$emit('start')" @change="item.params.appearance=$event.target.value"><option v-for="(label,key) in screenAppearanceOptions(item.symbol)" :value="key">{{label}}</option></select></label>
-          <p v-if="item.params.appearance==='depth'" class="note">内置设备外观与实时读数分别绘制；连接点、量程和测点沿用当前设置。</p>
+          <p v-if="['depth','rendered'].includes(item.params.appearance)" class="note">设备图稿为工艺示意，运行状态与读数由测点提供。</p>
           <template v-if="item.params.appearance==='picture'">
             <label class="button">载入设备图片<input aria-label="载入设备图片" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" @change="$emit('action',{key:'device-picture',file:$event.target.files[0]});$event.target.value=''" /></label>
             <p class="muted">{{item.image?'图片已内嵌，可更换。':'请选择透明 PNG、WebP 或其他本地图形。'}}连接点、测点和设备状态独立保存。</p>
@@ -445,6 +491,22 @@ export const ScreenInspector = {
         <template v-if="item.symbol==='valve'"><label>阀门类型<select aria-label="阀门类型" :value="item.params.valveMode||'switch'" @change="valveMode($event.target.value)"><option value="switch">开关阀</option><option value="control">调节阀</option></select></label><div v-if="item.params.valveMode==='control'" class="pair"><label>开度下限<input type="number" aria-label="开度下限" :value="item.params.positionMin??0" @focus="$emit('start')" @change="item.params.positionMin=Number($event.target.value)" /></label><label>开度上限<input type="number" aria-label="开度上限" :value="item.params.positionMax??100" @focus="$emit('start')" @change="item.params.positionMax=Number($event.target.value)" /></label></div></template>
         <label v-if="['tank','barGauge','pidBasin'].includes(item.symbol)">液位 / 棒图颜色<input type="color" aria-label="液位颜色" :value="item.params.waterColor||'#66abc5'" @focus="$emit('start')" @change="item.params.waterColor=$event.target.value" /></label><label v-if="item.symbol==='tank'">液位填充方向<select aria-label="液位填充方向" :value="item.params.levelDirection||'up'" @focus="$emit('start')" @change="item.params.levelDirection=$event.target.value"><option value="up">从下向上</option><option value="down">从上向下</option></select></label>
         <div class="pair"><label v-for="(label,key) in {x:'位置 X',y:'位置 Y',w:'宽度',h:'高度',angle:'角度'}">{{label}}<input type="number" :aria-label="label" :value="geometryValue(key)" @focus="startGeometry(key,$event)" @input="geometryDraft.value=$event.target.value" @change="commitGeometry(key,$event)" @blur="geometryDraft.id=''" /></label></div>
+        <fieldset v-if="item.symbol==='processBasin'" class="definition-card">
+          <legend>池体分格</legend>
+          <p class="muted">放入池内的图元会随池体移动。按 Alt 单选，或在下方选择成员。</p>
+          <div class="pair">
+            <label>格数<select aria-label="池体格数" :value="item.params.basinSections.length" @change="resizeBasinSections"><option v-for="count in 6" :value="count">{{count}}</option></select></label>
+            <label>排列<select aria-label="池格排列" :value="item.params.basinAxis" @change="$emit('start');item.params.basinAxis=$event.target.value"><option value="horizontal">左右串列</option><option value="vertical">上下并排</option></select></label>
+          </div>
+          <div v-for="(section,i) in item.params.basinSections" :key="i" class="pair">
+            <label>分格名称<input :aria-label="'第 '+(i+1)+' 格名称'" maxlength="32" :value="section.label" @change="editBasinSection(section,'label',$event)"></label>
+            <label>相对尺寸<input type="number" min="1" max="100" :aria-label="'第 '+(i+1)+' 格相对尺寸'" :value="section.weight" @change="editBasinSection(section,'weight',$event)"></label>
+          </div>
+          <div v-if="basinMembers.length" class="tools"><button v-for="member in basinMembers" :key="member.id" @click="$emit('action',{key:'inspect-object',id:member.id})">{{member.title}}</button></div>
+        </fieldset>
+        <label v-else-if="basins.length">所属池体<select aria-label="所属池体" :value="basinOwner?.id||''" :disabled="item.locked" @change="assignBasin($event.target.value)">
+          <option value="">独立图元</option><option v-for="basin in basins" :key="basin.id" :value="basin.id">{{basin.title}}</option>
+        </select></label>
         <label v-if="item.symbol==='text'">文字内容<textarea aria-label="文字内容" v-model="item.text" @focus="$emit('start')"></textarea></label>
         <template v-if="Array.isArray(item.points)"><h2>图形顶点</h2><p class="muted">拖动画布上的蓝色顶点，或按宽高百分比编辑位置。</p><div v-for="(point,i) in item.points" class="pair"><label>X {{i+1}} %<input type="number" min="0" max="100" :aria-label="'顶点 '+(i+1)+' X'" v-model.number="point.x" @focus="$emit('start')" /></label><label>Y {{i+1}} %<input type="number" min="0" max="100" :aria-label="'顶点 '+(i+1)+' Y'" v-model.number="point.y" @focus="$emit('start')" /></label><button v-if="item.symbol!=='line'" :disabled="item.points.length<=(item.symbol==='polygon'?3:2)" @click="$emit('start');item.points.splice(i,1)">移除顶点 {{i+1}}</button></div><button v-if="item.symbol!=='line'" @click="$emit('start');item.points.push({x:50,y:50})">添加顶点</button></template>
         <div v-if="item.symbol!=='image'" class="pair"><label v-if="!['pump','fan','valve','text','line','polyline'].includes(item.symbol)">填充颜色<input type="color" aria-label="填充颜色" :value="item.style.fill==='transparent'?'#ffffff':item.style.fill" @focus="$emit('start')" @input="item.style.fill=$event.target.value" /></label><label v-if="!['junction','line','polyline','polygon'].includes(item.symbol)">文字颜色<input type="color" aria-label="文字颜色" v-model="item.style.color" @focus="$emit('start')" /></label></div>
@@ -461,6 +523,15 @@ export const ScreenInspector = {
         <label class="screen-check"><input type="checkbox" v-model="item.hidden" @focus="$emit('start')" />隐藏对象</label>
       </template>
       <template v-else>
+        <label>管道外观<select aria-label="管道外观" :value="item.style.appearance||'classic'" @change="$emit('start');item.style.appearance=$event.target.value"><option v-for="(label,key) in screenAppearanceOptions('pipe')" :key="key" :value="key">{{label}}</option></select></label>
+        <img v-if="generatedPipeArtwork[item.style.appearance]" class="screen-pipe-swatch"
+          :src="generatedPipeArtwork[item.style.appearance]" alt="" />
+        <div class="pair"><label>{{item.style.appearance==='clearWater'?'水体颜色':'管道颜色'}}<input type="color" v-model="item.style.color" @focus="$emit('start')" /></label><label>管道宽度<input type="number" min="1" max="30" aria-label="管道宽度" v-model.number="item.style.width" @focus="$emit('start')" /></label></div>
+        <label v-if="item.style.appearance==='clearWater'">水体透明度 {{item.style.waterTransparency??screenDefaultWaterTransparency}}%
+          <input type="range" aria-label="水体透明度" :aria-valuetext="(item.style.waterTransparency??screenDefaultWaterTransparency)+'%'"
+            min="0" max="100" :value="item.style.waterTransparency??screenDefaultWaterTransparency"
+            @change="$emit('start');item.style.waterTransparency=$event.target.valueAsNumber" />
+        </label>
         <p class="muted">端点：{{doc.nodes.find(n=>n.id===item.source.nodeId)?.title||'开放端'}} → {{doc.nodes.find(n=>n.id===item.target.nodeId)?.title||'开放端'}}。拖动端点手柄或在下方重新连接。</p>
         <p v-if="endpointError" role="alert" class="definition-error">{{endpointError}}</p><fieldset class="definition-card" v-for="(label,key) in {source:'起点',target:'终点'}"><legend>{{label}}</legend><label>连接元素<select :aria-label="label+'元素'" :value="item[key].nodeId||''" @change="endpointNode(key,$event.target.value)"><option value="">开放端（未连接）</option><option v-for="n in endpointNodes" :value="n.id">{{n.title}}</option></select></label><label v-if="item[key].nodeId">连接点<select :aria-label="label+'连接点'" :value="item[key].portId" @change="setEndpoint(key,{nodeId:item[key].nodeId,portId:$event.target.value})"><option v-for="p in endPorts(key)" :value="p.id">{{p.label}}</option></select></label><div v-else class="pair"><label>X<input type="number" :aria-label="label+' X'" :value="item[key].x" @change="setEndpoint(key,{...item[key],x:Number($event.target.value)})" /></label><label>Y<input type="number" :aria-label="label+' Y'" :value="item[key].y" @change="setEndpoint(key,{...item[key],y:Number($event.target.value)})" /></label></div></fieldset>
         <details class="definition-card"><summary>转折点 · {{item.vertices.length}}</summary>
@@ -475,8 +546,7 @@ export const ScreenInspector = {
           <label>线型<select aria-label="管道线型" :value="item.style.pattern||'solid'" @focus="$emit('start')" @change="item.style.pattern=$event.target.value"><option value="solid">实线</option><option value="dashed">虚线</option></select></label>
           <label class="screen-check"><input type="checkbox" aria-label="跨线桥" :checked="!!item.style.jump" @change="$emit('start');item.style.jump=$event.target.checked" />跨线桥</label>
         </div>
-        <label>管道外观<select aria-label="管道外观" :value="item.style.appearance||'classic'" @focus="$emit('start')" @change="item.style.appearance=$event.target.value"><option v-for="(label,key) in screenAppearanceOptions('pipe')" :key="key" :value="key">{{label}}</option></select></label>
-        <label class="screen-check"><input type="checkbox" aria-label="管道流动动画" :checked="item.style.animateFlow!==false" @change="$emit('start');item.style.animateFlow=$event.target.checked" />显示流动动画</label><div class="pair"><label>管道颜色<input type="color" aria-label="管道颜色" v-model="item.style.color" @focus="$emit('start')" /></label><label>管道宽度<input type="number" min="1" max="30" aria-label="管道宽度" v-model.number="item.style.width" @focus="$emit('start')" /></label></div>
+        <label class="screen-check"><input type="checkbox" aria-label="管道流动动画" :checked="item.style.animateFlow!==false" @change="$emit('start');item.style.animateFlow=$event.target.checked" />显示流动动画</label>
         <div class="pair"><label>箭头<select aria-label="管道箭头" :value="item.style.arrow||'none'" @focus="$emit('start')" @change="item.style.arrow=$event.target.value"><option value="none">无</option><option value="forward">起点到终点</option><option value="reverse">终点到起点</option><option value="both">双向</option></select></label><label>流动方向<select aria-label="管道流动方向" :value="item.style.flowDirection||'forward'" @focus="$emit('start')" @change="item.style.flowDirection=$event.target.value"><option value="forward">起点到终点</option><option value="reverse">终点到起点</option></select></label></div>
         <label>流动颜色<input type="color" aria-label="管道流动颜色" :value="item.style.flowColor||'#36c2ff'" @change="$emit('start');item.style.flowColor=$event.target.value" /></label>
         <p class="muted">在画布选中管道后拖动管段或转折点；“动态与测点”可绑定流动状态。</p>

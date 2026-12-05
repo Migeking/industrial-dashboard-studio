@@ -70,7 +70,9 @@ export function executeScreenCommands(project, proposal, allowedPoints=[], makeI
         }
         if(JSON.stringify(endpoints.source)===JSON.stringify(endpoints.target))throw Error("不能连接同一个接口");
         if(doc.pipes.some(p=>JSON.stringify(p.source)===JSON.stringify(endpoints.source)&&JSON.stringify(p.target)===JSON.stringify(endpoints.target)))throw Error("管道已经存在");
-        n={id:fresh(op.tempId),type:"pipe",title:op.title||"工艺管道",...endpoints,vertices:op.vertices||[],style:{color:"#557f96",width:8,appearance:doc.canvas.appearance||"classic"},bindings:{}};
+        const appearance = Object.hasOwn(screenAppearanceOptions("pipe"), doc.canvas.appearance)
+          ? doc.canvas.appearance : "classic";
+        n={id:fresh(op.tempId),type:"pipe",title:op.title||"工艺管道",...endpoints,vertices:op.vertices||[],style:{color:"#557f96",width:8,appearance},bindings:{}};
         Object.assign(n.style, screenMediumPipeStyle(doc, endpoints));
         doc.pipes.push(n);break;
       }
@@ -103,7 +105,11 @@ export function pumpStationProposal(project,pageId,count=2,allowedPoints=[]) {
     const matches=doc.nodes.filter(n=>n.title===title&&n.symbol===symbol);
     if(matches.length>1)throw Error("同名设备不唯一，请先整理："+title);
     const ref=matches[0]?.id||"new-"+title;refs[title]=ref;
-    if(!matches.length){operations.push({op:"addNode",tempId:ref,symbol,title,x,y,w,h,...(params?{params}:{})});if(screenAppearanceOptions(symbol).depth)operations.push({op:"setAppearance",id:ref,appearance:"depth"});}
+    if (!matches.length) {
+      operations.push({op:"addNode",tempId:ref,symbol,title,x,y,w,h,...(params?{params}:{})});
+      if (doc.canvas.appearance !== "orthographic" && screenAppearanceOptions(symbol).depth)
+        operations.push({op:"setAppearance",id:ref,appearance:"depth"});
+    }
     return ref;
   };
   const bind=(id,slot,pointId)=>{

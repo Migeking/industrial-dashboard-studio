@@ -1,5 +1,42 @@
 # 水处理设备组件库验收
 
+## 池体容器与设备组合
+
+从「基础图形与管网」放置「工艺池体容器」。在右侧「外观」设定池格数量、排列、名称和相对尺寸。池体有 2D 平面与 2.5D 外观，可在「元素定义」添加进水、出水、送风和排砂连接点。
+
+把泵、搅拌机或仪表放入池体时，图元与池体成组。已有图元可通过「所属池体」加入或移出。选中池体可整体移动，按 Alt 或通过池体属性里的成员按钮可单选设备，继续调整位置、接管、绑定测点和配置面板。
+
+「污水工艺 · 可组态池体」案例演示 A²/O 生化池、双格调节池和双渠曝气沉砂池。「我的图元」中有对应的三份组合。放置新组合后，可按设备逐一绑定点位。案例使用本地模拟数据。
+
+分组及复用参考 WinCC Unified 的对象组和 Faceplate。外形、动态数据与操作对象分开组态的方式参考威纶通 EasyBuilder Pro 的图形库和对象属性。[WinCC 对象组](https://docs.tia.siemens.cloud/r/en-us/v20/configuring-screens-rt-unified/using-groups-rt-unified/basics-of-groups-rt-unified) · [WinCC Faceplate](https://docs.tia.siemens.cloud/r/en-us/v20/configuring-screens-rt-unified/configuring-faceplates-rt-unified/basics-rt-unified/basics-of-faceplates-rt-unified) · [EasyBuilder Pro 图形库](https://dl.weintek.com/public/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_14_Shape_Library_and_Picture_Library.pdf)
+
+## 2D 和 2.5D 双图稿
+
+「成套工艺单元」和「独立设备」的 39 个组件各有一套 2D 正投影图稿和一套 2.5D 图稿。2D 素材用内置 ImageGen 逐项生成，统一采用灰蓝钢件、浅灰混凝土、青绿色水体和平涂轮廓。图稿、生成提示、接口位置与校验值保存在 `packages/components/studio/assets/orthographic/`。
+
+单个组件在「外观 → 外观预设」换图；批量切换在右侧「图元与管道外观」选择 2D 正投影或 2.5D 并应用到选中项或本页。切换沿用原来的图元编号、测点、管道端点编号和转折点。图片锚点随外观和缩放更新，手工定位的连接点保留工程位置。选定 2D 默认外观后，组件库预览与新放置的组件使用同一图稿。
+
+离线导出按各画面实际使用的外观嵌入对应图稿。2D 和 2.5D 可以在同一工程并行使用。
+
+## 净水与污水分格构筑物
+
+在「成套工艺单元」可以放置以下六个构筑物。各池段的图稿、预置测点和接管方向随组件保存。
+
+| 用途 | 组件 | 分区与接口 |
+| --- | --- | --- |
+| 污水预处理 | 双渠平流沉砂池 | 两渠液位、过渠流量、含砂排放 |
+| 污水均衡 | 双格调节池 | 两格液位和搅拌反馈、来水和回流接口 |
+| 污水生化 | A²/O 三分区生化池 | 厌氧与缺氧 ORP、好氧溶解氧、独立曝气与内回流接口 |
+| 净水絮凝 | 折板絮凝池 | 进口段、中段及末段水位 |
+| 净水过滤 | 双格 V 型滤池 | 两格水头损失、反洗反馈与各自的反洗进水接口 |
+| 净水储水 | 双格清水池 | 两格液位、公共出水余氯与流量 |
+
+选中池体，在「元素定义 → 工艺分区」调整分区显示名。每个数据槽位可调整所属分区，再在「动态与测点」独立绑点。设备详情按分区展示，分区名称和槽位配置可随「我的图元」复用。池壁和分格数量由所选组件图稿定义。
+
+六张透明图稿采用内置 ImageGen 生成，沿用现有构筑物的浅灰混凝土、青绿色水体和低俯视剖面。完整提示、资产文件名与校验值见 `packages/components/studio/assets/water/provenance.json`。
+
+## 原组件库验收
+
 2026-11-19，分支 `codex/visual-config-platform`。本轮将左侧资源区改为按组件用途浏览，并把常用水处理设备封装为可放置、接管、绑点、复制和离线交付的组件。
 
 ## 用户操作

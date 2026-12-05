@@ -58,7 +58,7 @@ def main():
       if symbol=='pump':button.drag_to(page.locator('.board'),target_position={'x':100,'y':100})
       else:button.click();page.mouse.click(*point(100,100))
       expect(page.locator('.x6-node')).to_have_count(1);inserted=save()['nodes'][0]
-      assert inserted['params']['appearance']=='depth',symbol
+      assert inserted['params']['appearance']==('rendered' if symbol in ('dosingSkid','lamellaClarifier') else 'depth'),symbol
       assert cell(inserted['id']).locator('image').get_attribute('xlink:href')==thumb,symbol
       page.get_by_role('button',name='撤销',exact=True).click();expect(page.locator('.x6-node')).to_have_count(0)
      ids={}
@@ -113,24 +113,70 @@ def main():
      publish();page.goto(base+'/view');expect(page.locator('.x6-node')).to_have_count(4);page.screenshot(path=str(OUT/'03-authored-published.png'))
      cell(ids['lamellaClarifier']).click();details=page.get_by_role('dialog');expect(details).to_contain_text('PAC 投加量');expect(details).to_contain_text('26 mg/L');details.get_by_role('button',name='关闭详情',exact=True).click()
      page.set_viewport_size({'width':1366,'height':768});page.screenshot(path=str(OUT/'04-authored-1366.png'));b=page.locator('.board').bounding_box();assert abs(b['width']/b['height']-1920/1080)<.01
-     # All 14 component contracts also run together on reusable gallery pages.
-     assert page.request.post(base+'/api/draft',data=data['gallery']).ok;page.goto(base);publish();page.set_viewport_size({'width':1920,'height':1080})
-     for page_id,count in [('main',4),('clean-water',4),('equipment',6),('more-equipment',3),('more-units',2)]:
+     gallery_pages=[('main',4),('clean-water',4),('equipment',6),('more-equipment',3),('more-units',2),
+                    ('wastewater-basins',3),('drinking-water-basins',3)]
+     assert page.request.post(base+'/api/draft',data=data['gallery']).ok
+     page.goto(base+'/?page=wastewater-basins')
+     select('gallery-equalizationBasin','元素定义')
+     field('A 格 分区名称','北侧调节格')
+     page.locator('[data-slot-definition="outflow"]').get_by_label('槽位 5 工艺分区',exact=True).select_option('cell-b')
+     edited=save()
+     edited_basin=next(n for p in edited['pages'] if p['id']=='wastewater-basins' for n in p['nodes'] if n['symbol']=='equalizationBasin')
+     assert edited_basin['params']['sectionLabels']['cell-a']=='北侧调节格'
+     assert edited_basin['bindings']['levelB']=='EQ101.levelB'
+     connect('gallery-equalizationBasin','right','gallery-a2oBasin','left')
+     expect(page.locator('.x6-edge')).to_have_count(1)
+     publish()
+     page.set_viewport_size({'width':1920,'height':1080})
+     for page_id,count in gallery_pages:
       page.goto(base+'/view'+('' if page_id=='main' else '?page='+page_id));expect(page.locator('.x6-node')).to_have_count(count+1)
       images=page.locator('.x6-node image');expect(images).to_have_count(count)
       urls=images.evaluate_all('(els)=>els.map(e=>e.getAttribute("href")||e.getAttribute("xlink:href"))')
       assert all(u.startswith('data:image/webp;base64,') for u in urls)
       assert page.evaluate('async urls=>{await Promise.all(urls.map(src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=resolve;i.onerror=reject;i.src=src;})));return true;}',urls)
       page.screenshot(path=str(OUT/('gallery-'+page_id+'.png')))
+     page.goto(base+'/view?page=wastewater-basins')
+     cell('gallery-equalizationBasin').click()
+     details=page.get_by_role('dialog')
+     north=details.locator('.faceplate-part').filter(has=page.get_by_role('heading',name='北侧调节格',exact=True))
+     south=details.locator('.faceplate-part').filter(has=page.get_by_role('heading',name='B 格',exact=True))
+     expect(north).to_contain_text('2.64 m')
+     expect(south).to_contain_text('3.15 m')
+     expect(south).to_contain_text('出水流量')
+     page.goto(base+'/?page=wastewater-basins')
+     basin='gallery-equalizationBasin'
+     old_image=cell(basin).locator('image').get_attribute('xlink:href')
+     before_switch=page.request.get(base+'/api/draft').json()
+     page.locator('.screen-page-appearance summary').click()
+     page.get_by_label('绘图外观',exact=True).select_option('orthographic')
+     page.get_by_role('button',name='应用到本页',exact=True).click()
+     flat_image=cell(basin).locator('image').get_attribute('xlink:href')
+     assert flat_image and flat_image!=old_image
+     switched=save()
+     original_page=next(p for p in before_switch['pages'] if p['id']=='wastewater-basins')
+     converted=next(p for p in switched['pages'] if p['id']=='wastewater-basins')
+     assert converted['pipes']==original_page['pipes']
+     assert [n['bindings'] for n in converted['nodes']]==[n['bindings'] for n in original_page['nodes']]
+     assert all(n['params']['appearance']=='orthographic' for n in converted['nodes'] if n['symbol']!='text')
+     page.get_by_label('绘图外观',exact=True).select_option('depth')
+     page.get_by_role('button',name='应用到本页',exact=True).click()
+     assert cell(basin).locator('image').get_attribute('xlink:href')==old_image
+     restored=next(p for p in save()['pages'] if p['id']=='wastewater-basins')
+     assert restored['pipes']==original_page['pipes']
+     assert page.request.post(base+'/api/draft',data=switched).ok
      page.goto(base);page.locator('.project-menu summary').click()
      with page.expect_download() as download:page.get_by_role('button',name='导出离线演示',exact=True).click()
      artifact=OUT/'water-components-offline.html';download.value.save_as(artifact)
      local=browser.new_page();requests=[];local.on('request',lambda r:requests.append(r.url) if r.url.startswith('http') else None);local.on('pageerror',lambda e:errors.append(str(e)))
-     for page_id,count in [('main',4),('clean-water',4),('equipment',6),('more-equipment',3),('more-units',2)]:
+     for page_id,count in gallery_pages:
       local.goto(artifact.as_uri()+'?page='+page_id);expect(local.locator('.x6-node image')).to_have_count(count)
+      urls=local.locator('.x6-node image').evaluate_all('(els)=>els.map(e=>e.getAttribute("href")||e.getAttribute("xlink:href"))')
+      assert all(u and u.startswith('data:image/webp;base64,') for u in urls),page_id
+      if page_id=='wastewater-basins':
+       assert local.locator('[data-cell-id="gallery-equalizationBasin"] image').get_attribute('xlink:href')==flat_image
      assert not requests and not errors,(requests,errors)
      (OUT/'gallery-project.json').write_text(json.dumps(data['gallery'],ensure_ascii=False,indent=2),'utf-8')
-     report={'scope':'production UI; local synthetic points, no field device IO','components':19,'authoredFromBlank':4,'pipes':4,'verified':['component categories/search/no-results recovery','no appearance selector in left palette','image cards independent of canvas appearance','actual port drags','different units per slot','resize preserves connections/bindings and one undo','copy clears bindings','fault and invalid/stale quality visible','save/reload/publish/two sizes','all 19 images decoded across 5 pages','offline all pages zero HTTP'],'errors':errors}
+     report={'scope':'production UI; local synthetic points, no field device IO','components':sum(n for _,n in gallery_pages),'authoredFromBlank':4,'pipes':5,'verified':['component categories/search/no-results recovery','image cards independent of canvas appearance','actual port drags','different units per slot','resize preserves connections/bindings and one undo','copy clears bindings','fault and invalid/stale quality visible','save/reload/publish/two sizes','cell rename and independent bindings','2D/2.5D switching preserves pipes and bindings','gallery artwork decoded online and offline without HTTP'],'errors':errors}
      (OUT/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf-8');print(json.dumps(report,ensure_ascii=False))
     except Exception:
      page.screenshot(path=str(OUT/'failure.png'));(OUT/'diagnostics.json').write_text(json.dumps({'url':page.url,'errors':errors,'text':page.locator('body').inner_text()},ensure_ascii=False,indent=2),'utf-8');print(errors,flush=True);raise

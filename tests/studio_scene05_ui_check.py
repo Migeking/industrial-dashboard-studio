@@ -492,7 +492,7 @@ def exercise(page, base, source_url, browser):
     expect(cell(pumps[0])).to_contain_text("运行 · 38.5 Hz")
     expect(cell(pumps[2])).to_have_attribute("data-state", "停止")
     expect(cell(well)).to_contain_text("3.24 m")
-    expect(cell(well).locator(".screen-tank-shell")).to_have_attribute("visibility", "visible")
+    expect(cell(well).locator("image[visibility=visible]")).to_be_visible()
     expect(cell(tank_pipe).locator(".screen-pipe-rim")).to_have_attribute("stroke", "#233947")
     expect(cell(tank_pipe).locator(".screen-pipe-flow")).to_have_count(1)
     page.screenshot(path=str(OUT / "08-depth-published.png"))

@@ -33,6 +33,8 @@ import { NativeStage } from "../../../packages/runtime/studio/native-renderer.mj
 import { isScreen, blankScreen, copyScreenSelection,validateScreenAsset,screenAssetProblem,screenMediumPipeStyle } from "../../../packages/runtime/studio/screen-model.mjs";
 import { screenDepthArtwork } from "../../../packages/components/studio/screen-artwork.mjs";
 import { waterArtwork } from '../../../packages/components/studio/water-artwork.mjs';
+import { generatedUnitArtwork, generatedDeviceArtwork } from "../../../packages/components/studio/surface-artwork.mjs";
+import { orthographicArtwork } from "../../../packages/components/studio/orthographic-artwork.mjs";
 import { waterEquipment, waterEquipmentGroups } from '../../../packages/components/studio/water-equipment.mjs';
 import { resizeScreenPorts, screenSymbols, screenPidSymbols } from "../../../packages/components/studio/screen-symbols.mjs";
 import { ScreenStage } from "../../../packages/runtime/studio/screen-renderer.mjs";
@@ -51,7 +53,7 @@ const screenPaletteGroups = {
   measurements: { label: "数据与素材", symbols: ["readout", "trend", "image"] },
   widgets: { label: "驾驶舱组件", symbols: ["controlPanel", "modeSwitch", "numberStepper", "trendRange", "status", "barGauge", "gauge", "barChart", "pieChart", "table", "events", "button"] },
   pid: { label: "工业控制 · P&ID", symbols: Object.keys(screenPidSymbols) },
-  shapes: { label:'基础图形与管网', symbols:['junction','rect','ellipse','line','polyline','polygon','text'] },
+  shapes: { label:'基础图形与管网', symbols:['processBasin','junction','rect','ellipse','line','polyline','polygon','text'] },
 };
 const offline = window.OFFLINE;
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -62,9 +64,11 @@ const kindNames = {
   dataset: "数据表",
 };
 const projectKey = new URLSearchParams(location.search).get("project");
+const caseKey = location.pathname === "/view" && new URLSearchParams(location.search).get("case");
 const projectScopedApis = new Set(["/api/draft", "/api/published", "/api/publish", "/api/versions", "/api/rollback"]);
 async function api(url, data, decode, signal) {
-  if (projectKey && projectScopedApis.has(url)) url += "?project=" + encodeURIComponent(projectKey);
+  if (caseKey && url === "/api/published") url += "?case=" + encodeURIComponent(caseKey);
+  else if (projectKey && projectScopedApis.has(url)) url += "?project=" + encodeURIComponent(projectKey);
   const r = await fetch(
     url,
     data === undefined
@@ -93,6 +97,7 @@ const viewer = !!offline || location.pathname === "/view";
 async function boot() {
   const initial =
     offline || (await api(viewer ? "/api/published" : "/api/draft"));
+  if(initial.process&&!offline){location.replace((viewer?'/process-view':'/process-editor')+location.search);return;}
   document.getElementById("app").classList.toggle("editor-shell", !viewer);
   Vue.createApp({
     components: { ScreenAssistant,Widget, TagManager, PointConversion, NativeStage, ScreenStage, ScreenInspector,ScreenLibrary,ScreenViewportTools,ScreenRulers,ScreenPageNavigator },
@@ -138,7 +143,9 @@ async function boot() {
       const screen = computed(()=>isScreen(doc.value)), screenTool = ref("select"), libraryTab = ref("symbols");
       const componentQuery=ref(''),componentCategory=ref('all');
       const componentCategories={all:'全部组件',units:'成套工艺单元',devices:'独立设备',pid:'工业控制 · P&ID',measurements:'数据与素材',widgets:'驾驶舱组件',shapes:'基础图形与管网'};
-      const componentArtwork={...screenDepthArtwork,...waterArtwork};
+      const componentDepthArtwork = { ...screenDepthArtwork, ...waterArtwork, ...generatedUnitArtwork, ...generatedDeviceArtwork };
+      const componentArtwork = computed(() => doc.value.canvas.appearance === "orthographic"
+        ? { ...componentDepthArtwork, ...orthographicArtwork } : componentDepthArtwork);
       const screenPaletteSections = computed(() => {
         const preset = screenPurposes[doc.value.canvas?.purpose] || screenPurposes.process;
         const order=preset.groups[0]==='widgets'?['widgets','measurements','pid','units','devices','shapes']:['units','devices','pid','measurements','widgets','shapes'];
@@ -149,6 +156,7 @@ async function boot() {
       const pages=computed(()=>screen.value?screenPages(project.value):[]),publishedUrl=computed(()=>{
         const params = new URLSearchParams();
         if (projectKey) params.set("project", projectKey);
+        if (caseKey) params.set("case", caseKey);
         if (screen.value && activePageId.value !== "main") params.set("page", activePageId.value);
         return "/view" + (params.size ? "?" + params : "");
       });
@@ -214,9 +222,16 @@ async function boot() {
         if (selectedOnly&&!targets.length) { message.value="请先选择需要换外观的设备或管道。"; return; }
         snapshot();
         const count=applyScreenAppearance(doc.value,doc.value.canvas.appearance||"classic",targets);
-        message.value=`已更新 ${count} 个对象的外观；锁定对象和自带图稿已保留。`;
+        message.value=`已更新 ${count} 个对象的外观。`;
       }
       function screenSelect(selected) { ids.value=selected; }
+      function screenPickLayer(node, event) {
+        if (event.altKey || !node.group && !event.shiftKey) return screenSelect([node.id]);
+        if (event.shiftKey) return screenSelect([...new Set([...ids.value, node.id])]);
+        const group = doc.value.nodes.filter(member => member.group === node.group).map(member => member.id);
+        if (node.symbol === "processBasin") return screenSelect([...group.filter(id => id !== node.id), node.id]);
+        screenSelect(group);
+      }
       function screenGeometry(change) {
         const n = doc.value.nodes.find((node) => node.id === change.id);
         if (!n || n.locked) return;
@@ -232,7 +247,20 @@ async function boot() {
         n.x = Math.max(0, Math.min(1920 - width, n.x));
         n.y = Math.max(0, Math.min(1080 - height, n.y));
       }
-      function screenInsert(n) {if(componentArtwork[n.symbol])n.params.appearance="depth";applyScreenNodeDefaults(n,doc.value.canvas);doc.value.nodes.push(n);ids.value=[n.id];inspectorTab.value="appearance";}
+      function screenInsert(n) {
+        if (componentDepthArtwork[n.symbol] && !n.params.appearance) n.params.appearance = "depth";
+        applyScreenNodeDefaults(n, doc.value.canvas);
+        if (n.symbol !== "processBasin") {
+          const cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+          const basin = doc.value.nodes.filter(item => item.symbol === "processBasin" && !item.locked && !item.hidden &&
+            cx >= item.x && cx <= item.x + item.w && cy >= item.y && cy <= item.y + item.h)
+            .sort((a, b) => b.z - a.z).at(0);
+          if (basin) n.group = basin.group ||= basin.id;
+        }
+        doc.value.nodes.push(n);
+        ids.value = [n.id];
+        inspectorTab.value = "appearance";
+      }
       function screenPipe(pipe) {
 
         const index = doc.value.pipes.findIndex((p) => p.id === pipe.id);
@@ -245,15 +273,28 @@ async function boot() {
         }
         if (doc.value.canvas.theme === "cockpit-dark")
           pipe.style = { ...pipe.style, color: "#224253", width: 8, appearance: "detailed" };
-        if(doc.value.canvas.appearance) pipe.style.appearance=doc.value.canvas.appearance;
-        if([pipe.source,pipe.target].some(e=>doc.value.nodes.find(n=>n.id===e.nodeId)?.params.appearance==="depth"))pipe.style={...pipe.style,appearance:"depth",width:5};
+        if(doc.value.canvas.appearance && doc.value.canvas.appearance!=="orthographic") pipe.style.appearance=doc.value.canvas.appearance;
+        if([pipe.source,pipe.target].some(e=>["depth","rendered"].includes(doc.value.nodes.find(n=>n.id===e.nodeId)?.params.appearance)))pipe.style={...pipe.style,appearance:"depth",width:5};
         Object.assign(pipe.style, screenMediumPipeStyle(doc.value, pipe));
         doc.value.pipes.push(pipe);
       }
       function setScreenTool(tool) {screenView.panTool=false;screenTool.value=tool;if(tool==="pipe")ids.value=[];}
       function screenDrag(event,symbol) {event.dataTransfer.setData("application/x-scada-symbol",symbol);}
       function screenLibraryPlace({id,x,y}){try{const symbol=doc.value.symbols?.find(s=>s.id===id);if(!symbol)throw Error("图元已不存在");ids.value=placeScreenSymbol(doc.value,symbol,x,y,()=>crypto.randomUUID());if(doc.value.canvas.theme)doc.value.nodes.filter(n=>ids.value.includes(n.id)).forEach(n=>applyScreenNodeTheme(n,doc.value.canvas.theme));inspectorTab.value="appearance";message.value="图元已放置，请为新实例选择测点。";}catch(e){message.value=e.message;}}
-      function screenCommand({key,step=1,file}) {
+      function screenCommand({key,step=1,file,id}) {
+        if (key === "device-panel") {
+          const page = pages.value.find(candidate => candidate.nodes.some(node => node.id === id));
+          if (page) {
+            switchScreenPage(page.id);
+            ids.value = [id];
+            inspectorTab.value = "panel";
+          }
+          return;
+        }
+        if (key === "inspect-object") {
+          if (doc.value.nodes.some(node => node.id === id)) ids.value = [id];
+          return;
+        }
         if(key==="undo")return undo(); if(key==="redo")return redo();
         if(key==="image")return loadImage(file);
         if(key==="device-picture")return loadImage(file, true);
@@ -1632,7 +1673,7 @@ async function boot() {
       }
       return {
         componentQuery,componentCategory,componentCategories,componentArtwork,waterEquipment,
-        returnToProjects,assistantOpen,assistantResult,assistantError,assistantSession,assistantDoc,cancelAssistant,previewAssistant,applyAssistant,screenDepthArtwork,screenDrawingAppearances,setScreenDrawingAppearance,applyDrawingAppearance,screen,screenSymbols,screenTool,libraryTab,screenItems,screenLayerName,screenLayerSections,openWorkspaceCategory,newScreen,screenSelect,screenGeometry,screenInsert,screenPipe,setScreenTool,screenDrag,screenCommand,screenLibraryPlace,screenView,screenThemes,setScreenTheme,screenPurposes,screenPaletteSections,setScreenPurpose,project,pages,activePageId,publishedUrl,bindingReason,bindingIssueLabel,switchScreenPage,addPage,pageAction,
+        returnToProjects,assistantOpen,assistantResult,assistantError,assistantSession,assistantDoc,cancelAssistant,previewAssistant,applyAssistant,screenDepthArtwork,screenDrawingAppearances,setScreenDrawingAppearance,applyDrawingAppearance,screen,screenSymbols,screenTool,libraryTab,screenItems,screenLayerName,screenLayerSections,openWorkspaceCategory,newScreen,screenSelect,screenPickLayer,screenGeometry,screenInsert,screenPipe,setScreenTool,screenDrag,screenCommand,screenLibraryPlace,screenView,screenThemes,setScreenTheme,screenPurposes,screenPaletteSections,setScreenPurpose,project,pages,activePageId,publishedUrl,bindingReason,bindingIssueLabel,switchScreenPage,addPage,pageAction,
         native, legacyTypes, nativeRecipes, addNative, nativeSelect, nativeMove, nativePatch, nativeRects, rectValue, rectDraft, rectInputValue, startRect, chosenDataMode, nodeCount, pipePoints, updatePipe,
         navigatorNodes, depth, expandable, collapsed, toggleTree, layerSearch, hasBindings, nativeBindingTargets, nativeSlots, nativeSlotMappings, nativeBinding, nativeReadback,
         activeStep,

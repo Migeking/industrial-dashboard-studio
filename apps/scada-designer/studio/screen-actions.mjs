@@ -12,13 +12,23 @@ import {
   screenEquipmentFrequencySlots,
   screenFrequencyMapping,
   screenEquipmentSummaryLimit,
+  screenPanelControlLabels,
+  screenPanelCanvasDraft,
+  screenPanelTemplateSlotPrefix,
+  newScreenPanelControl,
+  placeScreenPanelControl,
+  createScreenPanelTemplate,
+  applyScreenPanelTemplate,
   validateScreenEquipmentPanel,
+  validateScreenPanelTemplates,
 } from "../../../packages/runtime/studio/screen-controls.mjs";
 import { screenPages } from "../../../packages/runtime/studio/screen-pages.mjs";
+import { ScreenPanelDesigner } from "./screen-panel-designer.mjs";
 
 export const ScreenActions = {
-  props: ["item", "project"],
-  emits: ["start", "data"],
+  components: { ScreenPanelDesigner },
+  props: ["item", "project", "configurePanel"],
+  emits: ["start", "data", "locate"],
   setup(props, { emit }) {
     const pages = Vue.computed(() => screenPages(props.project)),
       slots = Vue.computed(() =>
@@ -30,7 +40,8 @@ export const ScreenActions = {
       if (props.item.symbol !== "controlPanel") return [];
       const allowed = props.item.params.targetKind === "local"
         ? item => screenControlKinds.has(item.symbol)
-        : screenPanelEquipmentEnabled;
+        : item => item.symbol !== "controlPanel" && !screenControlKinds.has(item.symbol) &&
+          (screenPanelEquipmentEnabled(item) || screenSlots(item).length > 0);
       return pages.value.flatMap(page => page.nodes.filter(allowed).map(item =>
         ({ id: item.id, name: item.title, label: item.title + " · " + page.title })));
     });
@@ -139,7 +150,11 @@ export const ScreenActions = {
       props.item.action = targetId ? { type: "details", targetId } : { type: "details" };
     };
     const customKind = ref("read");
-    const customKinds = { read: "数据字段", signal: "开关量按钮", setpoint: "数值设定" };
+    const customKinds = screenPanelControlLabels;
+    const canvasOpen = ref(false);
+    const templateName = ref(""), templateId = ref("");
+    const templates = computed(() => props.project.panelTemplates || []);
+    const chosenTemplate = computed(() => templates.value.find(t => t.id === templateId.value));
     const changeCustom = value => {
       const panel = { ...props.item.panel };
       if (value) panel.custom = value;
@@ -147,12 +162,41 @@ export const ScreenActions = {
       return changePanel(panel);
     };
     const enableCustom = value => changeCustom(value ? { title: "", items: [] } : null);
+    const setCustomLayout = layout => changeCustom(layout === "canvas"
+      ? screenPanelCanvasDraft(custom.value) : { ...custom.value, layout });
+    const applyCanvas = draft => {
+      if (changeCustom(draft)) canvasOpen.value = false;
+    };
+    const saveTemplate = () => {
+      try {
+        const template = createScreenPanelTemplate(props.item, crypto.randomUUID(), templateName.value.trim());
+        const next = [...templates.value, template];
+        validateScreenPanelTemplates(next);
+        emit("start");
+        props.project.panelTemplates = next;
+        templateId.value = template.id;
+        templateName.value = "";
+        panelError.value = "";
+      } catch (error) {
+        panelError.value = error.message;
+      }
+    };
+    const useTemplate = () => {
+      if (!chosenTemplate.value) return;
+      try {
+        const next = applyScreenPanelTemplate(props.item, chosenTemplate.value, () => crypto.randomUUID());
+        validateScreenEquipmentPanel({ ...props.item, ...next });
+        emit("start");
+        Object.assign(props.item, next);
+        panelError.value = "";
+      } catch (error) {
+        panelError.value = error.message;
+      }
+    };
     const addCustom = () => {
-      const type = customKind.value;
-      const row = { id: crypto.randomUUID(), type, label: customKinds[type], slot: "" };
-      if (type === "signal") Object.assign(row, { value: true, permit: "", interlock: "" });
-      if (type === "setpoint") Object.assign(row, { min: 0, max: 100, step: 1, permit: "", interlock: "" });
-      changeCustom({ ...custom.value, items: [...custom.value.items, row] });
+      const row = newScreenPanelControl(customKind.value, crypto.randomUUID());
+      changeCustom(custom.value.layout === "canvas" ? placeScreenPanelControl(custom.value, row)
+        : { ...custom.value, items: [...custom.value.items, row] });
     };
     const reviseCustom = (id, key, event) => {
       const row = custom.value.items.find(item => item.id === id);
@@ -170,6 +214,50 @@ export const ScreenActions = {
       changeCustom({ ...custom.value, items });
     };
     const customSlots = (kind) => allSlots.value.filter(slot => !kind || slot.kinds.includes(kind));
+    const isAction = row => row.type === "signal" || row.type === "setpoint";
+    const rowPointKind = (row, field) => field !== "slot" || ["status", "signal"].includes(row.type) ? "boolean"
+      : row.type === "setpoint" ? "number" : null;
+    const rowPoints = (row, field) => {
+      const kind = rowPointKind(row, field);
+      const query = pointQuery.value.trim().toLowerCase();
+      return props.project.mappings.filter(point => (!kind || point.kind === kind) &&
+        (point.id === props.item.bindings[row[field]] || (point.label + " " + point.id).toLowerCase().includes(query)));
+    };
+    const bindRowPoint = (row, field, event) => {
+      const id = event.target.value;
+      if (id === (props.item.bindings[row[field]] || "")) return;
+      const point = rowPoints(row, field).find(candidate => candidate.id === id);
+      if (id && !point) return;
+      const dataSlots = [...allSlots.value];
+      const bindings = { ...props.item.bindings };
+      const sharedSlot = dataSlots.find(s => s.key === row[field] && s.key.startsWith(screenPanelTemplateSlotPrefix));
+      if (sharedSlot && (!point || sharedSlot.kinds.includes(point.kind))) {
+        emit("start");
+        if (point) bindings[sharedSlot.key] = id;
+        else delete bindings[sharedSlot.key];
+        props.item.bindings = bindings;
+        panelError.value = "";
+        return;
+      }
+      let slot = point && dataSlots.find(s => s.kinds.includes(point.kind) && bindings[s.key] === id);
+      if (point && !slot) {
+        slot = { key: "panel-" + crypto.randomUUID(), label: point.label.slice(0, 64),
+          kinds: [point.kind], role: "extra", required: false };
+        dataSlots.push(slot);
+        bindings[slot.key] = id;
+      }
+      const panel = { ...props.item.panel, custom: { ...custom.value,
+        items: custom.value.items.map(item => item.id === row.id ? { ...item, [field]: slot?.key || "" } : item) } };
+      try {
+        validateScreenEquipmentPanel({ ...props.item, panel, dataSlots, bindings });
+        emit("start");
+        Object.assign(props.item, { dataSlots, bindings, panel });
+        panelError.value = "";
+      } catch (error) {
+        panelError.value = error.message;
+        event.target.value = props.item.bindings[row[field]] || "";
+      }
+    };
     const changeFields = (key, custom) => {
       const panel = { ...props.item.panel };
       if (!custom) delete panel[key];
@@ -252,6 +340,8 @@ export const ScreenActions = {
     return { pages, slots, type, dataset, choose, change, changeEquipmentCode,
       panelTargets, setPanelKind, setPanelTargets, togglePanelTarget,
       custom, customKind, customKinds, dialogTargets, setDialogTarget, changeCustom, enableCustom, addCustom, reviseCustom, moveCustom, customSlots,
+      canvasOpen, setCustomLayout, applyCanvas, templateName, templateId, templates, chosenTemplate, saveTemplate, useTemplate,
+      isAction, rowPointKind, rowPoints, bindRowPoint,
       allSlots, summarySlots, summaryLimit, operationTemplate, operation, enabled,
       roles, valve, pointQuery, controlPointOptions, panelError, changeFields, toggleField, enable, changeCommand, bind,
       frequency, frequencyEnabled, frequencyTemplate, frequencyFields, limits, enableFrequency, applyLimits, changeFrequencyCommand };
@@ -267,7 +357,8 @@ export const ScreenActions = {
         @change="setPanelTargets($event.target.value?[$event.target.value]:[])">
         <option value="">请选择设备</option><option v-for="target in panelTargets" :key="target.id" :value="target.id">{{target.label}}</option>
       </select></label>
-      <p class="muted">{{panelTargets.length?'面板沿用所选设备的动作、测点和回读。':'先选中设备，在「交互」开启启停、开关或频率设定。'}}</p>
+      <button v-if="item.params.targetIds[0]" @click="$emit('locate',item.params.targetIds[0])">组态目标设备面板</button>
+      <p class="muted">弹窗与常驻面板共用目标设备的布局、测点和操作。</p>
     </template>
     <template v-else>
       <fieldset class="definition-card"><legend>引用画面控件</legend>
@@ -282,7 +373,8 @@ export const ScreenActions = {
     <p v-if="item.params.targetIds.some(id=>!panelTargets.some(target=>target.id===id))" class="quality-note">
       部分引用已失效。<button @click="setPanelTargets(item.params.targetIds.filter(id=>panelTargets.some(target=>target.id===id)))">移除失效引用</button>
     </p>
-  </section><section v-else class="screen-actions"><h2>点击元素时</h2><p class="muted">编辑时只选择元素。预览或发布后才执行显示动作。</p><label>点击动作<select aria-label="点击动作" :value="type" @change="choose($event.target.value)"><option value="none">不执行动作</option><option value="details">打开设备详情</option><option value="trend" :disabled="!slots.length">打开趋势面板</option><option value="navigate">切换画面</option><option value="link">打开链接</option></select></label><label v-if="type==='trend'">趋势测点槽位<select aria-label="趋势面板槽位" :value="item.action.slot" @change="change('slot',$event.target.value)"><option value="">请选择数值或数据集槽位</option><option v-for="s in slots" :value="s.key">{{s.label}}</option></select></label>
+  </section><section v-else class="screen-actions">
+    <template v-if="!configurePanel"><h2>点击元素时</h2><p class="muted">编辑时只选择元素。预览或发布后才执行显示动作。</p><label>点击动作<select aria-label="点击动作" :value="type" @change="choose($event.target.value)"><option value="none">不执行动作</option><option value="details">打开设备详情</option><option value="trend" :disabled="!slots.length">打开趋势面板</option><option value="navigate">切换画面</option><option value="link">打开链接</option></select></label><label v-if="type==='trend'">趋势测点槽位<select aria-label="趋势面板槽位" :value="item.action.slot" @change="change('slot',$event.target.value)"><option value="">请选择数值或数据集槽位</option><option v-for="s in slots" :value="s.key">{{s.label}}</option></select></label>
     <fieldset v-if="dataset">
       <legend>历史数据字段</legend>
       <label>时间字段<input aria-label="趋势面板时间字段" maxlength="128" placeholder="time" :value="item.action.timeField || ''" @change="change('timeField',$event.target.value.trim())" /></label>
@@ -298,25 +390,62 @@ export const ScreenActions = {
         <option value="">当前图元</option>
         <option v-for="target in dialogTargets" :value="target.id" :key="target.id">{{target.title}}</option>
       </select></label>
-      <fieldset v-if="!item.action?.targetId" class="definition-card">
-        <legend>弹窗内容</legend>
-        <label class="screen-check"><input type="checkbox" :checked="!!custom" @change="enableCustom($event.target.checked)" />使用自定义弹窗</label>
+    </template></template>
+    <template v-if="configurePanel||type==='details'&&!item.action?.targetId">
+      <fieldset v-if="configurePanel" class="definition-card">
+        <legend>面板画布与模板</legend>
+        <button class="primary wide" type="button" @click="canvasOpen=true">编辑面板画布</button>
+        <label v-if="templates.length">项目面板模板<select aria-label="项目面板模板" v-model="templateId">
+          <option value="">选择模板</option><option v-for="template in templates" :key="template.id" :value="template.id">{{template.name}}</option>
+        </select></label>
+        <button v-if="templates.length" type="button" :disabled="!chosenTemplate" @click="useTemplate">套用模板</button>
+        <details v-if="custom?.items.length" class="definition-card">
+          <summary>保存为模板</summary>
+          <label>模板名称<input aria-label="模板名称" v-model="templateName" maxlength="64" placeholder="例如 曝气风机操作"></label>
+          <button type="button" :disabled="!templateName.trim()" @click="saveTemplate">保存面板模板</button>
+        </details>
+      </fieldset>
+      <screen-panel-designer v-if="canvasOpen" :custom="custom||{title:'',items:[]}" :device-title="item.title"
+        @close="canvasOpen=false" @apply="applyCanvas"></screen-panel-designer>
+      <fieldset class="definition-card">
+        <legend>{{configurePanel?'面板组态':'弹窗内容'}}</legend>
+        <label class="screen-check"><input type="checkbox" :checked="!!custom" @change="enableCustom($event.target.checked)" />{{configurePanel?'使用自定义面板':'使用自定义弹窗'}}</label>
         <template v-if="custom">
           <label>弹窗标题<input maxlength="80" :value="custom.title" :placeholder="item.title" @change="changeCustom({...custom,title:$event.target.value.trim()})" /></label>
-          <p class="muted">按下方顺序显示。可在「元素定义」新增槽位，在「动态与测点」完成绑定。</p>
+          <label>面板布局<select aria-label="面板布局" :value="custom.layout||'list'" @change="setCustomLayout($event.target.value)">
+            <option value="list">单列</option><option value="grid">两列</option><option value="canvas">自由画布</option>
+          </select></label>
+          <label>搜索面板测点<input v-model="pointQuery" placeholder="按名称或位号筛选" /></label>
+          <p class="muted">直接选择工程测点。套用模板后，共用的槽位只需重新绑定一次。</p>
           <fieldset v-for="(row,i) in custom.items" :key="row.id" class="definition-card">
             <legend>{{i+1}}. {{customKinds[row.type]}}</legend>
             <label>控件名称<input maxlength="64" :value="row.label" @change="reviseCustom(row.id,'label',$event)" /></label>
-            <label>{{row.type==='read'?'显示槽位':'回读槽位'}}<select :aria-label="row.type==='read'?'显示槽位':'回读槽位'" :value="row.slot||''" @change="reviseCustom(row.id,'slot',$event)">
-              <option value="">请选择槽位</option><option v-for="s in customSlots(row.type==='signal'?'boolean':row.type==='setpoint'?'number':null)" :key="s.key" :value="s.key">{{s.label}}</option>
+            <label v-if="custom.layout==='grid'&&row.type!=='section'">占用宽度<select aria-label="占用宽度" :value="row.span||'full'" @change="reviseCustom(row.id,'span',$event)">
+              <option value="full">整行</option><option value="half">半行</option>
             </select></label>
-            <template v-if="row.type!=='read'">
-              <label>命令编号<input maxlength="64" :value="row.command||''" @change="reviseCustom(row.id,'command',$event)" /></label>
-              <label v-for="(label,key) in {permit:'许可槽位',interlock:'联锁槽位'}" :key="key">{{label}}
-                <select :aria-label="label" :value="row[key]||''" @change="reviseCustom(row.id,key,$event)">
-                  <option value="">请选择槽位</option><option v-for="s in customSlots('boolean')" :key="s.key" :value="s.key">{{s.label}}</option>
+            <div v-if="row.type==='status'" class="pair">
+              <label>有信号文字<input maxlength="24" placeholder="有信号" :value="row.onText||''" @change="reviseCustom(row.id,'onText',$event)" /></label>
+              <label>无信号文字<input maxlength="24" placeholder="无信号" :value="row.offText||''" @change="reviseCustom(row.id,'offText',$event)" /></label>
+            </div>
+            <label v-if="row.type==='status'">有信号时的颜色<select :value="row.tone||'neutral'" @change="reviseCustom(row.id,'tone',$event)">
+              <option value="neutral">蓝色 · 状态</option><option value="running">绿色 · 运行</option><option value="warning">琥珀色 · 警示</option>
+            </select></label>
+            <template v-if="row.type!=='section'">
+              <label v-for="(label,key) in isAction(row)?{slot:'回读测点',permit:'许可测点',interlock:'联锁测点'}:{slot:'显示测点'}" :key="key">{{label}}
+                <select :aria-label="label" :value="item.bindings[row[key]]||''" @change="bindRowPoint(row,key,$event)">
+                  <option value="">请选择工程测点</option><option v-for="point in rowPoints(row,key)" :key="point.id" :value="point.id">{{point.label}} · {{point.id}}</option>
                 </select>
               </label>
+              <details class="definition-card"><summary>设备槽位</summary>
+                <label v-for="(label,key) in isAction(row)?{slot:'回读槽位',permit:'许可槽位',interlock:'联锁槽位'}:{slot:'显示槽位'}" :key="key">{{label}}
+                  <select :aria-label="label" :value="row[key]||''" @change="reviseCustom(row.id,key,$event)">
+                    <option value="">请选择槽位</option><option v-for="s in customSlots(rowPointKind(row,key))" :key="s.key" :value="s.key">{{s.label}}</option>
+                  </select>
+                </label>
+              </details>
+            </template>
+            <template v-if="isAction(row)">
+              <label>命令编号<input maxlength="64" :value="row.command||''" @change="reviseCustom(row.id,'command',$event)" /></label>
               <label v-if="row.type==='signal'">动作目标<select :value="String(row.value)" @change="reviseCustom(row.id,'value',$event)"><option value="true">有效</option><option value="false">无效</option></select></label>
               <label v-for="(label,key) in row.type==='setpoint'?{min:'设定下限',max:'设定上限',step:'设定步长'}:{}" :key="key">{{label}}<input type="number" step="any" :value="row[key]" @change="reviseCustom(row.id,key,$event)" /></label>
             </template>
@@ -324,10 +453,10 @@ export const ScreenActions = {
               <button :disabled="i===custom.items.length-1" @click="moveCustom(i,1)">下移</button><button @click="moveCustom(i,0)">移除</button></div>
           </fieldset>
           <label>控件类型<select aria-label="控件类型" v-model="customKind"><option v-for="(label,key) in customKinds" :key="key" :value="key">{{label}}</option></select></label>
-          <button :disabled="custom.items.length>=16" @click="addCustom">添加弹窗控件</button>
+          <button :disabled="custom.items.length>=16" @click="addCustom">{{configurePanel?'添加面板控件':'添加弹窗控件'}}</button>
         </template>
       </fieldset>
-      <template v-if="!custom&&!item.action?.targetId">
+      <template v-if="!custom">
       <fieldset v-if="summarySlots.length || allSlots.length" class="definition-card">
         <legend>面板显示</legend>
         <template v-if="summarySlots.length">

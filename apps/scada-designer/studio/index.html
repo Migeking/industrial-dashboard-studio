@@ -107,7 +107,7 @@
             <input aria-label="查找画布对象" placeholder="查找名称、位号或图元类型" v-model="layerSearch" />
             <section v-for="group in screenLayerSections" :key="group.key" class="screen-layer-group" :data-layer-group="group.key">
               <h2>{{group.label}} <small>{{group.items.length}}</small></h2>
-              <button v-for="n in group.items" :key="n.id" class="layer" :class="{active:ids.includes(n.id)}" :data-layer="n.id" @click="screenSelect($event.altKey?[n.id]:$event.shiftKey?[...new Set([...ids,n.id])]:n.group?doc.nodes.filter(v=>v.group===n.group).map(v=>v.id):[n.id])">
+              <button v-for="n in group.items" :key="n.id" class="layer" :class="{active:ids.includes(n.id)}" :data-layer="n.id" @click="screenPickLayer(n,$event)">
                 <span>{{n.locked?'▣ ':''}}{{n.hidden?'◌ ':''}}{{screenLayerName(n)}}</span>
                 <small>{{n.type==='pipe'?'管道':screenSymbols[n.symbol].label}}<span v-if="bindingReason(n)"> · 待绑定</span></small>
               </button>
@@ -403,7 +403,7 @@
 <p v-if="published" class="publish-success">发布成功，展示端已更新。</p>
         </template>
         <template v-else>
-          <details v-if="screen" class="screen-page-appearance"><summary>基础图元与管道外观</summary><label>默认外观<select aria-label="绘图外观" :value="doc.canvas.appearance||'classic'" @change="setScreenDrawingAppearance($event.target.value)"><option v-for="(label,key) in screenDrawingAppearances" :value="key">{{label}}</option></select></label><div class="pair"><button @click="applyDrawingAppearance(true)">应用到选中</button><button @click="applyDrawingAppearance(false)">应用到本页</button></div><p class="muted">成套组件使用自带图稿。锁定对象和本地图片保持原样，可撤销。</p></details>
+          <details v-if="screen" class="screen-page-appearance"><summary>图元与管道外观</summary><label>默认外观<select aria-label="绘图外观" :value="doc.canvas.appearance||'classic'" @change="setScreenDrawingAppearance($event.target.value)"><option v-for="(label,key) in screenDrawingAppearances" :value="key">{{label}}</option></select></label><div class="pair"><button @click="applyDrawingAppearance(true)">应用到选中</button><button @click="applyDrawingAppearance(false)">应用到本页</button></div><p class="muted">2D 正投影适用于成套工艺和独立设备。</p></details>
           <template v-if="screen && sel">
             <screen-inspector :item="sel" :doc="doc" :project="project" :points="points" :tab="inspectorTab" :count="ids.length" :selected="ids" @start="snapshot" @geometry="screenGeometry" @action="screenCommand" @tab="inspectorTab=$event" @data="openConfig"></screen-inspector>
           </template>

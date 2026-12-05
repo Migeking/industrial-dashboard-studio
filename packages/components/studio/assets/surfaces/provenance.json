@@ -1,0 +1,515 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "highRateClarifier",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, symbols, numbers, labels, logos, frame or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. For equipment, near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal, muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the object, show complete silhouette, maintain generous transparent clearance at all four edges, no detached props, restrained shadow within the silhouette. Context: reusable wastewater component library, compact readable silhouette.\nSubject and geometry: High-density flocculation and lamella settling package. One continuous low rectangular concrete cutaway, left to right: raw water flange, small fast mixing bay with blue gearmotor, wider flocculation bay with its own gearmotor, broad upward-inclined closely packed gray lamella plates, clean overflow trough. Show sloping sludge hopper under lamella. A visible brass PAC inlet above the first mixer, a distinct muted purple PAM inlet above the second, one brown sludge outlet below the settling bay. Show left inlet and right outlet as horizontal metal flange mouths. Landmarks approximately x=4%, x=96% at half body height, PAC/PAM from left x=23%,45%; sludge at x=68% near base. Distinct angular bays, no text.",
+      "ports": {
+        "left": [
+          3.45,
+          37.098
+        ],
+        "right": [
+          96.06,
+          37.098
+        ],
+        "pacIn": [
+          27.95,
+          7.965
+        ],
+        "pamIn": [
+          50.0,
+          7.698
+        ],
+        "bottom": [
+          62.446,
+          60.484
+        ]
+      },
+      "file": "highRateClarifier.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "1df37652ffc487a27f962daf4478968ea980306bc62c198251a1cc4f4c9885f6"
+    },
+    {
+      "id": "stainless",
+      "kind": "pipe",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, symbols, numbers, labels, logos, frame or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. For equipment, near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal, muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the object, show complete silhouette, maintain generous transparent clearance at all four edges, no detached props, restrained shadow within the silhouette. Context: reusable wastewater component library, compact readable silhouette.\nSubject and geometry: An industrial clean 316L stainless steel pipe material swatch for a path renderer. ONE perfectly horizontal straight cylindrical pipe, end-on profile hidden, no elbows/flanges/joints/valves. Orthographic SIDE elevation, zero perspective or tilt. Pipe fills 95% of image width, aspect ratio approximately 8:1, centered with transparent space above and below. A broad vertical cross-sectional cylindrical lighting variation along the ENTIRE horizontal length: dark steel lower half, silky medium silver-gray upper half, slim glancing softbox highlight near upper quarter, visible ultra-fine linear brushing and subtle variation left to right. Refined industrial stainless, metallic but not a glowing stripe. Straight parallel edges, flat open sides outside visible crop. No labels, background, or ground shadows.",
+      "file": "stainless.webp",
+      "size": [
+        288,
+        48
+      ],
+      "sha256": "01a14fb853345a52d626c164dd9922feb86335a95c32b2c99117c896ba219f9f"
+    },
+    {
+      "id": "clearWater",
+      "kind": "pipe",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, symbols, numbers, labels, logos, frame or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. For equipment, near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal, muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the object, show complete silhouette, maintain generous transparent clearance at all four edges, no detached props, restrained shadow within the silhouette. Context: reusable wastewater component library, compact readable silhouette.\nSubject and geometry: Photorealistic high-fidelity material source for a pipeline of transparent borosilicate sight-glass with clean blue water. ONE perfectly straight horizontal round tube in strict orthographic side elevation, edge-to-edge body with straight parallel walls, aspect ratio approximately 8:1. No fittings, no flange, no elbows, no text. Tube wall has bright narrow glass specular edge, muted darker lower refraction, a PALE AQUA inner water volume with restrained flowing refractive caustics and very few elongated tiny clear bubbles. No foam. Entire perimeter clean. Truly transparent background above and below, glass body visibly translucent, avoid a black or gray checkerboard or opaque drawn background. Designed to sample the material along the center of the tube and wrap it around a designer route.",
+      "file": "clearWater.webp",
+      "size": [
+        288,
+        48
+      ],
+      "sha256": "b61429c5e9113560268a32ace6220c7ee652ac04cf58de5b412ab843ee173ae4"
+    },
+    {
+      "id": "polymerPreparation",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Automatic PAM three-chamber polymer preparation machine. Front-cutaway shallow three-quarter product render. Single stainless rectangular raised body, three equal compartments with visible baffles, left wetting/mixing compartment under one white dry-polymer hopper with precise blue drive, middle maturation chamber with slow mixer, right reservoir with barely tinted water and outlet. Left horizontal water inlet, right horizontal polymer outlet, top powder feed nozzle near left third, drain below right quarter. Clean restrained industrial skid.",
+      "ports": {
+        "left": [
+          12.164,
+          39.57
+        ],
+        "right": [
+          86.795,
+          45.316
+        ],
+        "top": [
+          28.884,
+          2.285
+        ],
+        "bottom": [
+          68.42,
+          63.491
+        ]
+      },
+      "file": "polymerPreparation.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "979d5990625b6f6743097682781aa8650353f735c4c2695c865b2ebad61239d0"
+    },
+    {
+      "id": "dissolvedAirFlotation",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Dissolved air flotation separator, one long rectangular stainless treatment tank in cutaway. An inlet contact chamber left with fine microbubbles, calm pale turquoise central chamber, a continuous mechanical chain skimmer and thin tan floated blanket, right discharge weir and clear-water outlet, a small slim blue recycle pump in the integrated base. Show four compact physical stubs for left raw water, right clarified water, top dosing and lower skimmate discharge. Avoid unrelated equipment.",
+      "ports": {
+        "left": [
+          2.568,
+          31.418
+        ],
+        "right": [
+          97.04,
+          31.953
+        ],
+        "top": [
+          16.68,
+          4.958
+        ],
+        "bottom": [
+          76.46,
+          49.259
+        ]
+      },
+      "file": "dissolvedAirFlotation.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "55b818c6eb441fc00cb7c8562be922b0d3c1c99cc990c130d7073776beea4ed0"
+    },
+    {
+      "id": "liftStation",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Self-contained sewage lift station in cutaway. A low broad cylindrical fiberglass wet well cut open from the front, two blue vertical submersible sewage pumps with straight discharge risers, guide rails and joined discharge header, top access cover and a small integrated cabinet. Muted clear teal liquid below pumps, quiet suspended geometry. One influent flange protrudes horizontally from left wet well wall, discharge flange protrudes above right, top centered access flange and bottom centered drain. Keep full vessel and internal risers in frame.",
+      "ports": {
+        "left": [
+          25.846,
+          37.432
+        ],
+        "right": [
+          71.66,
+          9.502
+        ],
+        "top": [
+          49.958,
+          13.043
+        ],
+        "bottom": [
+          49.958,
+          64.827
+        ]
+      },
+      "file": "liftStation.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "1d763c5530f5908757c7cf9570f5fd5ff1cb55b0bfdd8865473e363d7c320533"
+    },
+    {
+      "id": "lamellaClarifier",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: High-efficiency inclined plate clarifier, rectangular concrete compact cutaway. Left integrated short rapid mixing bay with one blue motor, a wider clarification basin at right filled by precisely repeated slanted stainless inclined tubes, overlying turquoise clarified-water launder, clearly visible sloped sludge hopper at bottom. Four compact process nozzles: left and right flange at same midline, one auxiliary dosing stub rising from top center-right, one low sludge flange below the settling section. No duplicate motor pair; distinct from a high-density three-bay classifier.",
+      "ports": {
+        "left": [
+          16.116,
+          30.75
+        ],
+        "right": [
+          83.442,
+          30.75
+        ],
+        "top": [
+          62.715,
+          8.299
+        ],
+        "bottom": [
+          53.822,
+          62.355
+        ]
+      },
+      "file": "lamellaClarifier.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "0c4a067ee5dd96338e83f01d7e0bca7929561b53c93bc8f581f8aa23e77e8136"
+    },
+    {
+      "id": "dualChemicalDosing",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Two independent chemical dosing trains integrated on a single stainless skid. On left an upright translucent ivory PAC day tank, one compact blue diaphragm metering pump at its foot and short brass-toned left-facing discharge flange. On right a rectangular stainless PAM three-chamber polymer make-down tank with three tops, petite dry-powder feed, blue metering pump and muted violet right-facing discharge flange. Very clear separation of the two trains, neat tubing, no interconnecting chemical lines. Industrial line-up with readable silhouettes and no text.",
+      "ports": {
+        "pacOut": [
+          15.896,
+          51.397
+        ],
+        "pamOut": [
+          83.442,
+          51.397
+        ]
+      },
+      "file": "dualChemicalDosing.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "73d8bd3b6973b358e3c329b55a238ff5fdae5bfc4e413f805c7c833f360aba48"
+    },
+    {
+      "id": "circularClarifier",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Wide low circular secondary wastewater clarifier. Orthographic three-quarter near-front view showing a shallow elliptical outer retaining wall and rear water surface, front wedge cut to reveal inclined concrete floor, gray submerged sludge collection, central feed well, slim gray maintenance bridge with blue center drive, peripheral serrated overflow weir. Horizontal inlet and outlet flange at left and right sides, centered visible bottom sludge outlet and auxiliary inlet near upper left. Calm muted green-blue liquid, physically credible.",
+      "ports": {
+        "left": [
+          3.254,
+          35.895
+        ],
+        "right": [
+          96.746,
+          35.895
+        ],
+        "top": [
+          9.428,
+          10.705
+        ],
+        "bottom": [
+          50.196,
+          63.491
+        ]
+      },
+      "file": "circularClarifier.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "af8d32f8689659c7a4826aaa301e430d18f5c20cec09a12f7b3c3378bf4bba8e"
+    },
+    {
+      "id": "aerationTank",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Wastewater biological aeration basin. One rectangular concrete vessel cut away front-to-back at water line to expose horizontal runs of dark gray air manifold under the green-blue water and four diffuser discs on the floor, controlled fine bubbles rising in gentle ribbons. Show left inlet and right outlet flanged pipe mouths, upper-left air feed manifold, and low right drain port. Crisp concrete thickness and realistic translucent water, exactly one basin, no neon.",
+      "ports": {
+        "left": [
+          4.845,
+          32.554
+        ],
+        "right": [
+          95.633,
+          34.091
+        ],
+        "top": [
+          20.822,
+          5.827
+        ],
+        "bottom": [
+          84.249,
+          61.152
+        ]
+      },
+      "file": "aerationTank.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "b5f9de8785ab104804be95aa705f70a2ea6ec79402ff0fc6d719684581cb1d32"
+    },
+    {
+      "id": "mbrModule",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Wastewater submerged membrane bioreactor cutaway. Concrete rectangle with right maintenance rail and two clearly visible cassette frames holding dense stacked cream membrane panels inside calm muted teal water, dark gray air sparger under frames, one stainless permeate header over the cell. Visible flanged nozzles for mixed liquor at left, permeate at right, air supply above left, sludge drain low right. Credible depth through water and separated steel piping. No text.",
+      "ports": {
+        "left": [
+          15.675,
+          37.098
+        ],
+        "right": [
+          79.18,
+          55.94
+        ],
+        "top": [
+          17.513,
+          10.705
+        ],
+        "bottom": [
+          69.404,
+          62.355
+        ]
+      },
+      "file": "mbrModule.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "4cfb6b3c1e4bcf5e440ac5790abbcd1c1feae7488767e0b9050dec43f5f53552"
+    },
+    {
+      "id": "dosingSkid",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Two matching vertical translucent ivory chemical day tanks on one rigid stainless process skid. Two small blue diaphragm metering pumps across front on their own pipes, narrow integrated gray control cabinet on back, compact injection manifolds with short left inlet and right dosing flange, top dilution-water inlet and lower drain. Keep the two identical day tanks distinct from a polymer preparation skid. Subtle industrial surface finish and believable fixtures.",
+      "ports": {
+        "left": [
+          20.6,
+          51.13
+        ],
+        "right": [
+          79.18,
+          51.731
+        ],
+        "top": [
+          49.78,
+          1.885
+        ],
+        "bottom": [
+          49.78,
+          62.622
+        ]
+      },
+      "file": "dosingSkid.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "a8421762a22d3d5a4f45749933368c55be7c610cd8fc9d3947c0ecdaa9f7ff68"
+    },
+    {
+      "id": "filterTrain",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Single-cell open gravity sand filter for water treatment in low rectangular concrete cutaway. Top raw-water launder left, quiet turquoise shallower water layer, clean physical strata of dark anthracite and golden sand over coarse gravel, underdrain nozzles beneath. A left-facing water inlet high, a right-facing filtered water flange at middle height, upper-left backwash drainage and a low center backwash inlet below bed. No labels. Full cartridge profile visible.",
+      "ports": {
+        "left": [
+          14.573,
+          27.409
+        ],
+        "right": [
+          85.427,
+          37.432
+        ],
+        "top": [
+          21.482,
+          9.168
+        ],
+        "bottom": [
+          50.22,
+          64.159
+        ]
+      },
+      "file": "filterTrain.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "a27a434bd8970bf281af432148c58e7858bb8e6043edadec94aac6a7f07e4841"
+    },
+    {
+      "id": "roSkid",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Industrial reverse-osmosis modular skid: a left compact blue high-pressure multistage pump and inlet piping, two-by-two stack of horizontal matte white membrane pressure vessels held in blue-gray frame, precise stainless high-pressure headers with restrained brushed reflection, right product-water outlet, distinct separate brine outlet below at right and cleaning inlet at top. Complete stainless base. Wide low silhouette; process CAD product catalogue quality.",
+      "ports": {
+        "left": [
+          2.764,
+          45.45
+        ],
+        "right": [
+          97.04,
+          26.474
+        ],
+        "top": [
+          54.9,
+          9.368
+        ],
+        "bottom": [
+          97.04,
+          45.049
+        ]
+      },
+      "file": "roSkid.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "c4f91ab93e9581d9b18341306a23151ccc3cce5695ec57caa138b23e5d2cf91a"
+    },
+    {
+      "id": "uvChannel",
+      "kind": "unit",
+      "prompt": "Use case: product-mockup. One isolated reusable 2.5D industrial HMI bitmap, true transparent alpha, no text, numbers, labels, logos, icons, arrows, frame, environment or floor. Product-grade physically based 3D render. Calm upper-left studio lighting, high surface detail, controlled highlights, subtle industrial wear. Near orthographic three-quarter front elevation from slightly above, front horizontal axis almost horizontal. Consistent premium water-treatment series using muted warm white concrete and bead-blasted steel, restrained blue gearmotors, natural muted teal water. Center the complete compact silhouette, leave transparent clearance at all four edges, no detached props, no shadow outside object. Intended as a standard asset for the wastewater HMI designer. Primary subject: Open-channel UV disinfection unit. Horizontal concrete flume cutaway, shallow lightly tinted blue clean water, one rack of parallel submerged quartz UV sleeves and stainless retaining frame, subdued violet only within sleeves and only as material tint, square control cabinet and small access handrail physically part of the unit. Left/right horizontal short connection nozzles, auxiliary cleaning port above left, drain below right. No artificial purple ambient light or glowing aura.",
+      "ports": {
+        "left": [
+          4.367,
+          44.715
+        ],
+        "right": [
+          94.676,
+          44.715
+        ],
+        "top": [
+          15.464,
+          19.19
+        ],
+        "bottom": [
+          79.37,
+          65.095
+        ]
+      },
+      "file": "uvChannel.webp",
+      "size": [
+        1200,
+        600
+      ],
+      "sha256": "ec3426cf062748e0e20878918d851e83ead00db43bdd557abfa2ae81202ce62e"
+    },
+    {
+      "id": "coatedSteel",
+      "kind": "pipe",
+      "prompt": "Use case: product-mockup. One photoreal industrial pipe bitmap material swatch with genuine transparent alpha above and below. ONE perfectly horizontal straight cylindrical pipe, strict orthographic side elevation, zero perspective, zero tilt, parallel horizontal top and bottom edges. Length about 8 times diameter; fill at least 90% of image width. No elbows/flanges/joints/valves/end cap logos; complete straight uniform body extends to the extreme left and right. Refined real PBR light: vertical cylindrical shading across the ENTIRE horizontal length, calm upper-left softbox, dark lower half, true microtexture, no glow. No text, labels, ground, cast shadow or fake checkerboard. Intended to sample the pipe body into a repeatable texture for bends and straight runs. Material: Tough industrial epoxy-coated carbon steel pipe, restrained deep process-blue enamel with a silky satin finish, slight orange-peel microtexture and one broad understated diffuse silver-blue highlight, shaded lower half. No seams, detachments or painted stripes.",
+      "file": "coatedSteel.webp",
+      "size": [
+        288,
+        48
+      ],
+      "sha256": "ababeab1f140c3fb99b7274dc37a434b50e8ef46d3e07a7212bfa196a86771a6"
+    },
+    {
+      "id": "galvanized",
+      "kind": "pipe",
+      "prompt": "Use case: product-mockup. One photoreal industrial pipe bitmap material swatch with genuine transparent alpha above and below. ONE perfectly horizontal straight cylindrical pipe, strict orthographic side elevation, zero perspective, zero tilt, parallel horizontal top and bottom edges. Length about 8 times diameter; fill at least 90% of image width. No elbows/flanges/joints/valves/end cap logos; complete straight uniform body extends to the extreme left and right. Refined real PBR light: vertical cylindrical shading across the ENTIRE horizontal length, calm upper-left softbox, dark lower half, true microtexture, no glow. No text, labels, ground, cast shadow or fake checkerboard. Intended to sample the pipe body into a repeatable texture for bends and straight runs. Material: Hot-dip galvanized steel pipe, realistic pale silver zinc spangle and matte mottled zinc crystals, mildly reflective coherent cylindrical cross-section, no chrome mirror, no corrosion or rust.",
+      "file": "galvanized.webp",
+      "size": [
+        288,
+        48
+      ],
+      "sha256": "ccb6f71a244090f4f3d5861a1eff14c061522526eb19f491013b7ac2b49008c3"
+    },
+    {
+      "id": "upvc",
+      "kind": "pipe",
+      "prompt": "Use case: product-mockup. One photoreal industrial pipe bitmap material swatch with genuine transparent alpha above and below. ONE perfectly horizontal straight cylindrical pipe, strict orthographic side elevation, zero perspective, zero tilt, parallel horizontal top and bottom edges. Length about 8 times diameter; fill at least 90% of image width. No elbows/flanges/joints/valves/end cap logos; complete straight uniform body extends to the extreme left and right. Refined real PBR light: vertical cylindrical shading across the ENTIRE horizontal length, calm upper-left softbox, dark lower half, true microtexture, no glow. No text, labels, ground, cast shadow or fake checkerboard. Intended to sample the pipe body into a repeatable texture for bends and straight runs. Material: Light cool-gray industrial rigid UPVC pressure pipe with realistic smooth satin plastic, a broad soft diffuse highlight, dark lower rim, absolutely no text printing or seams. Avoid the appearance of metal.",
+      "file": "upvc.webp",
+      "size": [
+        288,
+        48
+      ],
+      "sha256": "74698b8abac0b0237d50a4ae8fd550372828295c7f962ed386c0ef5455f3190a"
+    },
+    {
+      "id": "hdpe",
+      "kind": "pipe",
+      "prompt": "Use case: product-mockup. One photoreal industrial pipe bitmap material swatch with genuine transparent alpha above and below. ONE perfectly horizontal straight cylindrical pipe, strict orthographic side elevation, zero perspective, zero tilt, parallel horizontal top and bottom edges. Length about 8 times diameter; fill at least 90% of image width. No elbows/flanges/joints/valves/end cap logos; complete straight uniform body extends to the extreme left and right. Refined real PBR light: vertical cylindrical shading across the ENTIRE horizontal length, calm upper-left softbox, dark lower half, true microtexture, no glow. No text, labels, ground, cast shadow or fake checkerboard. Intended to sample the pipe body into a repeatable texture for bends and straight runs. Material: Industrial black HDPE pressure pipe, graphite charcoal with a soft restrained polymer highlight, fine extruded surface and one narrow muted blue longitudinal stripe low on the pipe, no labels or fittings.",
+      "file": "hdpe.webp",
+      "size": [
+        288,
+        48
+      ],
+      "sha256": "c0bbdbe60fd4718f6790da52b2baafedc0a84384cdc0914f5c47105ecc3ead03"
+    },
+    {
+      "id": "ductileIron",
+      "kind": "pipe",
+      "prompt": "Use case: product-mockup. One photoreal industrial pipe bitmap material swatch with genuine transparent alpha above and below. ONE perfectly horizontal straight cylindrical pipe, strict orthographic side elevation, zero perspective, zero tilt, parallel horizontal top and bottom edges. Length about 8 times diameter; fill at least 90% of image width. No elbows/flanges/joints/valves/end cap logos; complete straight uniform body extends to the extreme left and right. Refined real PBR light: vertical cylindrical shading across the ENTIRE horizontal length, calm upper-left softbox, dark lower half, true microtexture, no glow. No text, labels, ground, cast shadow or fake checkerboard. Intended to sample the pipe body into a repeatable texture for bends and straight runs. Material: Dark graphite ductile iron water pipe with realistic rough fine-cast exterior and a muted matte epoxy patina, subtle granular texture and physical cylindrical shading. No seams, text, rust or fittings.",
+      "file": "ductileIron.webp",
+      "size": [
+        288,
+        48
+      ],
+      "sha256": "a751c38896deff4a8bf4a5028738cd2028e5749262ab946569bfde28d9005eb6"
+    },
+    {
+      "id": "tank",
+      "kind": "device",
+      "prompt": "Use case: product-mockup. Generate one isolated empty industrial water tank as an HMI component, real transparent alpha outside silhouette. Premium physically based industrial product rendering, almost exactly orthographic straight-on front, very slight top visible, no left/right perspective skew. Portrait 4:5 composition. A compact welded brushed stainless rectangular process water tank on small plinths, slim blue-gray steel fittings, centered short inlet on top and centered short drain underneath, one short horizontal flange each at left and right around mid-height. The dominant front feature is ONE tall, large, fully unobstructed rectangular sight window centered in front, with completely level and vertical inner edges and slightly rounded inner corners. Window interior EMPTY and DRY: visible matte neutral dark gray empty back wall with restrained edge shadows, no water, no liquid surface, no gauge marks, no text. The actual level will be drawn programmatically inside that window. Keep all nozzles, feet, complete tank and generous margin in frame. Soft upper-left studio light, controlled brushed texture, realistic industrial details, compatible with light gray process HMI. No floor, scene, ground shadow, logos, dimensions, callouts, checkerboard or text.",
+      "frame": {
+        "ports": {
+          "left": [
+            11.21,
+            143.22
+          ],
+          "right": [
+            207.73,
+            143.22
+          ],
+          "top": [
+            110.0,
+            19.46
+          ],
+          "bottom": [
+            110.0,
+            256.64
+          ]
+        },
+        "levelWindow": [
+          74.17,
+          64.25,
+          71.66,
+          152.64
+        ]
+      },
+      "file": "tank.webp",
+      "size": [
+        660,
+        900
+      ],
+      "sha256": "d7b81c8e540999f4eab09bb8c2ec4ae025bf2e53f5d84a36355807bb8de0f651"
+    },
+    {
+      "id": "fan",
+      "kind": "device",
+      "prompt": "Use case: product-mockup. One authentic industrial motor-driven centrifugal aeration blower, isolated transparent-background HMI catalog object, photorealistic compact blue-gray steel scroll housing with strong volute silhouette, matte blue finned induction motor visible behind it on a robust common low steel base, brushed stainless flange and realistic fixing bolts. Almost straight orthographic front elevation with only a very slight view of the top and front faces, horizontally oriented left-to-right equipment. The axial suction is represented by a short, unmistakable LEFT-facing intake duct and round flange; the tangential discharge is represented by a short, unmistakable RIGHT-facing outlet duct and round flange. Both flange mouths exactly on the same horizontal center line so the designer can connect left and right. Compact horizontal aspect about 2:1, generous transparent clearance around the complete subject. Soft upper-left studio lighting, restrained blue/silver industrial color, real texture. No propeller visible, no spinning blur, no separate standalone industrial assets, no glowing lights, no numerical panel, floor, cast shadow, text, branding or checkerboard. Air-moving equipment, distinct from a water pump.",
+      "frame": {
+        "ports": {
+          "left": [
+            13.6,
+            72.62
+          ],
+          "right": [
+            157.08,
+            86.73
+          ]
+        }
+      },
+      "file": "fan.webp",
+      "size": [
+        510,
+        480
+      ],
+      "sha256": "6b35d62473d6b194519d7ec850b1593e58cee7ca118c239cc9b08f1ad807af0c"
+    }
+  ]
+}

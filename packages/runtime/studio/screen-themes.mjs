@@ -1,15 +1,21 @@
-import { screenAppearanceOptions } from "../../components/studio/screen-symbols.mjs";
+import { screenAppearanceOptions, screenHasOrthographicEquipment, screenSymbols } from "../../components/studio/screen-symbols.mjs";
 
-export const screenDrawingAppearances = { classic: "经典平面", detailed: "精细平面", depth: "2.5D 立体" };
+export const screenDrawingAppearances = { classic: "经典平面", detailed: "精细平面", orthographic: "2D 正投影图稿", depth: "2.5D 立体" };
 export function applyScreenAppearance(doc, appearance, selected) {
   if (!Object.hasOwn(screenDrawingAppearances, appearance)) throw Error("绘图外观无效");
+  const restoreArtwork = appearance === "depth" && doc.nodes.some(node => !node.locked &&
+    (!selected || selected.includes(node.id)) && node.params.appearance === "orthographic");
   let count = 0;
   for (const item of [...doc.nodes, ...doc.pipes]) {
     if (item.locked || selected && !selected.includes(item.id)) continue;
+    if (restoreArtwork && item.type === "pipe") continue;
     const target = item.type === "pipe" ? item.style : item.params;
-    if (!screenAppearanceOptions(item.type === "pipe" ? "pipe" : item.symbol)[appearance]) continue;
-    if (target.appearance === "picture") continue;
-    if (target.appearance !== appearance) { target.appearance = appearance; count++; }
+    const requested = item.symbol === "processBasin" && appearance === "orthographic" ? "classic" : appearance;
+    if (!screenAppearanceOptions(item.type === "pipe" ? "pipe" : item.symbol)[requested]) continue;
+    if (target.appearance === "picture" || target.appearance === "rendered" && appearance !== "orthographic") continue;
+    const next = appearance === "depth" && target.appearance === "orthographic" && screenSymbols[item.symbol]?.category === "units"
+      ? "rendered" : requested;
+    if (target.appearance !== next) { target.appearance = next; count++; }
   }
   return count;
 }
@@ -75,7 +81,11 @@ export function applyScreenPurpose(doc, purpose) {
 
 export function applyScreenNodeDefaults(node, canvas) {
   if (canvas.theme) applyScreenNodeTheme(node, canvas.theme);
-  if (!node.params.appearance && canvas.appearance && screenAppearanceOptions(node.symbol)[canvas.appearance])
+  if (canvas.appearance === "orthographic" && node.symbol === "processBasin")
+    node.params.appearance = "classic";
+  else if (canvas.appearance === "orthographic" && screenHasOrthographicEquipment(node.symbol))
+    node.params.appearance = "orthographic";
+  else if (!node.params.appearance && canvas.appearance && screenAppearanceOptions(node.symbol)[canvas.appearance])
     node.params.appearance = canvas.appearance;
   const size = screenPurposes[canvas.purpose]?.fontSizes?.[node.symbol];
   if (size !== undefined) node.style.fontSize = size;

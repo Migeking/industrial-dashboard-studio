@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>双格调节池 · 离线演示</title>
+  <!-- PROCESS_STYLE -->
+</head>
+<body>
+  <div id="app" class="preview process-offline" v-cloak>
+    <header>
+      <div class="brand"><div><strong>{{project.title}}</strong><small>点击泵体或位号打开操作面板</small></div></div>
+      <nav class="view-tabs" aria-label="工艺视图">
+        <button @click="view='plan'" :aria-pressed="view==='plan'">2D 平面</button>
+        <button @click="view='depth'" :aria-pressed="view==='depth'">2.5D 轴测</button>
+      </nav>
+      <span class="demo">离线演示</span>
+    </header>
+    <main :data-render-ready="renderReady">
+      <section class="workspace" aria-label="工艺画布">
+        <div class="canvas-wrap"><div ref="stageHost" class="process-stage"></div></div>
+        <div v-if="problems.length" id="diagnostics">
+          <strong>画面检查</strong>
+          <ul><li v-for="problem in problems" :key="problem.message">{{problem.message}}</li></ul>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span role="status">{{notice}}</span>
+      <span class="footer-right">演示反馈 · Ctrl + 滚轮缩放 · 中键平移</span>
+    </footer>
+    <process-pump-panel v-model:pump-id="pumpId" :project="project" @feedback="applyFeedback"></process-pump-panel>
+  </div>
+  <!-- PROCESS_RUNTIME -->
+</body>
+</html>

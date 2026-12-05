@@ -15,6 +15,7 @@ import {
   screenRoleSlot,
   screenDefaultAction,
   screenAppearanceOptions,
+  screenDefaultWaterTransparency,
   screenPortMediaProblem,
 } from "../../components/studio/screen-symbols.mjs";
 import { screenNode, screenState, screenDisplay, screenEndpointPosition } from "./screen-model.mjs";
@@ -22,6 +23,9 @@ import { screenRuleProjection } from "./screen-dynamics.mjs";
 import { screenDepthArtwork, screenDepthArtworkFrames } from "../../components/studio/screen-artwork.mjs";
 import { waterEquipment } from '../../components/studio/water-equipment.mjs';
 import { waterArtwork } from '../../components/studio/water-artwork.mjs';
+import { generatedUnitArtwork, generatedPipeArtwork, generatedDeviceArtwork, generatedDeviceFrames } from "../../components/studio/surface-artwork.mjs";
+import { orthographicArtwork, orthographicFrames } from "../../components/studio/orthographic-artwork.mjs";
+import { decodePipeSurface, paintPipeSurface } from "./screen-pipe-surface.mjs";
 import { equipmentStatus, equipmentReadings } from './equipment-display.mjs';
 import {routeScreenPipe} from './screen-routing.mjs';
 import { ScreenRuntimeTrend } from "./screen-trend-panel.mjs";
@@ -49,6 +53,62 @@ const screenStateColors = {
   故障: "#cf5757",
   未知: "#9baab5",
 };
+
+const pipeMaterials = {
+  stainless: {
+    rim: "#435461",
+    tint: "#98a9b3 72%",
+    reflection: { stroke: "#e9f1f5", opacity: 0.66, width: 0.48, shift: -0.13 },
+    edge: { stroke: "#f5f8fa", opacity: 0.68, width: 0.12, shift: -0.29 },
+    arrow: "#263c49",
+  },
+  coatedSteel: {
+    rim: "#31434e",
+    tint: "#283d47 12%",
+    reflection: { stroke: "#ecf4f6", opacity: 0.27, width: 0.54, shift: -0.12 },
+    edge: { stroke: "#dbeaf0", opacity: 0.25, width: 0.11, shift: -0.3 },
+    arrow: "#f4f8fa",
+  },
+  clearWater: {
+    rim: "#668fa4",
+    reflection: { stroke: "#f2fcff", opacity: 0.8, width: 0.13, shift: -0.32 },
+    edge: { stroke: "#3c6279", opacity: 0.52, width: 0.11, shift: 0.32 },
+    arrow: "#3b6379",
+  },
+};
+
+function pipeMaterialStrokes(style, color, material) {
+  const { width } = style;
+  const clear = style.appearance === "clearWater";
+  const dashed = style.pattern === "dashed";
+  const path = {
+    strokeDasharray: dashed ? `${Math.max(7, width * 1.8)} ${Math.max(6, width * 0.9)}` : "none",
+    strokeLinecap: dashed ? "butt" : "round",
+    strokeLinejoin: "round",
+  };
+  // All strokes share the routed path. Offsetting the specular bands in canvas
+  // space keeps the light direction consistent through turns and crossing arcs.
+  const band = ({ stroke, opacity, width: ratio, shift }) => ({
+    ...path,
+    stroke,
+    strokeOpacity: opacity,
+    strokeWidth: Math.max(0.5, width * ratio),
+    transform: `translate(${width * shift} ${width * shift})`,
+  });
+  return {
+    rim: { ...path, stroke: material.rim, strokeWidth: width + 2, strokeOpacity: clear ? 0.28 : 1 },
+    line: {
+      ...path,
+      stroke: clear ? color : `color-mix(in srgb, ${color}, ${material.tint})`,
+      strokeWidth: width * (clear ? 0.72 : 1),
+      strokeOpacity: clear ? 1 - (style.waterTransparency ?? screenDefaultWaterTransparency) / 100 : 1,
+      sourceMarker: null,
+      targetMarker: null,
+    },
+    highlight: band(material.reflection),
+    sheen: band(material.edge),
+  };
+}
 
 function screenEventPager(move) {
   const nav = document.createElement("nav");
@@ -83,6 +143,44 @@ function screenArtworkAt(node, x, y) {
   return `translate(${x} ${y}) scale(${scale / sx} ${scale / sy}) translate(${-x} ${-y})`;
 }
 
+function screenBasinArtwork(node) {
+  const { basinSections, basinAxis, appearance } = node.params;
+  const depth = appearance === "depth";
+  const horizontal = basinAxis === "horizontal";
+  const margin = 14, gutter = depth ? 11 : 5, top = 56;
+  const availableWidth = 960 - margin * 2, availableHeight = 480 - top - margin;
+  const total = basinSections.reduce((sum, section) => sum + section.weight, 0);
+  const length = (horizontal ? availableWidth : availableHeight) - gutter * (basinSections.length - 1);
+  const attrs = {
+    body: { fill: node.style.fill, stroke: node.style.stroke, strokeWidth: 2 },
+    caption: { text: node.title, textAnchor: "start", fontSize: node.style.fontSize, fill: node.style.color,
+      transform: screenArtworkAt(node, 24, 35) },
+    basinWall: { d: depth ? "M14 466H946V56L939 64V459H22Z" : "",
+      stroke: "none", fill: node.style.stroke, opacity: .24 },
+  };
+  let offset = 0;
+  for (let i = 0; i < 6; i++) {
+    const section = basinSections[i];
+    if (!section) {
+      attrs["basinCell" + i] = { visibility: "hidden" };
+      attrs["basinLabel" + i] = { visibility: "hidden" };
+      continue;
+    }
+    const size = length * section.weight / total;
+    const x = margin + (horizontal ? offset : 0), y = top + (horizontal ? 0 : offset);
+    attrs["basinCell" + i] = {
+      x, y, width: horizontal ? size : availableWidth, height: horizontal ? availableHeight : size,
+      fill: "#c3dadb", stroke: node.style.stroke, strokeWidth: 1.3, visibility: "visible",
+    };
+    attrs["basinLabel" + i] = {
+      x: x + 12, y: y + 26, text: section.label, textAnchor: "start", fill: "#234b52", visibility: "visible",
+      transform: screenArtworkAt(node, x + 12, y + 26),
+    };
+    offset += size + gutter;
+  }
+  return attrs;
+}
+
 function screenPictureStubs(node, bounds) {
   const def=screenSymbols[node.symbol],sx=node.w/def.w,sy=node.h/def.h,k=Math.min(sx,sy);
   const [x,y,w,h]=bounds,frame=screenDepthArtworkFrames[node.symbol];
@@ -100,9 +198,27 @@ function screenPictureStubs(node, bounds) {
   }).join(" ");
 }
 
+function screenDevicePictureStubs(node, artworkPorts, connectedPorts) {
+  const { w, h } = screenSymbols[node.symbol];
+  const sx = node.w / w, sy = node.h / h, scale = Math.min(sx, sy);
+  return screenPorts(node).map(port => {
+    const anchor = artworkPorts[port.id];
+    if (!anchor || !connectedPorts.has(node.id + ":" + port.id)) return "";
+    const x = port.x * w / 100, y = port.y * h / 100;
+    const ax = w / 2 + (anchor[0] - w / 2) * scale / sx;
+    const ay = h / 2 + (anchor[1] - h / 2) * scale / sy;
+    if (port.id === "top" || port.id === "bottom") {
+      const turn = (y + ay) / 2;
+      return "M" + x + " " + y + "V" + turn + "H" + ax + "V" + ay;
+    }
+    const turn = (x + ax) / 2;
+    return "M" + x + " " + y + "H" + turn + "V" + ay + "H" + ax;
+  }).join(" ");
+}
+
 function screenPumpBadges(node, points, attrs, state, reading) {
   const monitor = node.params.appearance === "monitor";
-  const depth = node.params.appearance === "depth";
+  const depth = ["depth", "orthographic"].includes(node.params.appearance);
   const modeSlot = screenRoleSlot(node, "text");
   const mode = screenPoint(node, points, "text");
   const showMode = monitor && !!node.bindings[modeSlot?.key];
@@ -180,6 +296,8 @@ class ScreenGraph {
     this.charts = new Map();
     this.projections = new Map();
     this.portDefinitions = new Map();
+    this.pipeTextures = new Map();
+    this.pipeSurfaces = new Map();
     this.drawing = null;
     const { Graph, Selection, Transform, Snapline } = window.X6;
     registerScreenSymbols(window.X6, (node) => this.chartElement(node));
@@ -192,6 +310,8 @@ class ScreenGraph {
           { tagName: "path", selector: "rim" },
           { tagName: "path", selector: "line" },
           { tagName: "path", selector: "highlight" },
+          { tagName: "path", selector: "sheen" },
+          { tagName: "image", selector: "surface" },
           { tagName: "path", selector: "flow" },
         ],
         attrs: {
@@ -203,7 +323,7 @@ class ScreenGraph {
             cursor: "pointer",
           },
           rim: { connection: true, class: "screen-pipe-rim", fill: "none", strokeLinecap: "round", pointerEvents: "none" },
-          line: { connection: true, fill: "none", strokeLinecap: "round" },
+          line: { connection: true, class: "screen-pipe-body", fill: "none", strokeLinecap: "round" },
           highlight: {
             connection: true,
             class: "screen-pipe-highlight",
@@ -211,6 +331,8 @@ class ScreenGraph {
             pointerEvents: "none",
             strokeLinecap: "round",
           },
+          sheen: { connection: true, class: "screen-pipe-sheen", fill: "none", pointerEvents: "none" },
+          surface: { class: "screen-pipe-surface", visibility: "hidden", pointerEvents: "none" },
           flow: { connection: true, fill: "none", pointerEvents: "none" },
         },
       },
@@ -285,6 +407,10 @@ class ScreenGraph {
             },
           }),
       },
+    });
+    this.graph.on("render:done", () => this.schedulePipeSurfaces());
+    this.graph.on("view:mounted", ({ view }) => {
+      if (view.cell.isEdge()) this.schedulePipeSurfaces();
     });
     this.graph.use(
       new Selection({
@@ -542,15 +668,17 @@ class ScreenGraph {
           : p.selected.includes(node.id)
             ? p.selected
             : [node.id];
+      const selected = n?.symbol === "processBasin" && next.includes(n.id)
+        ? [...next.filter(id => id !== n.id), n.id] : next;
       // Select before translation. Otherwise the engine can move the previous
       // selection, or move only one member on the first drag of a group.
       this.applying = true;
       try {
-        graph.getPlugin("selection").reset(next);
+        graph.getPlugin("selection").reset(selected);
       } finally {
         this.applying = false;
       }
-      this.emit("select", next);
+      this.emit("select", selected);
     });
     graph.on("node:click", ({ node, e }) => {
       const p = this.props(),
@@ -597,7 +725,8 @@ class ScreenGraph {
           : n?.group
             ? p.doc.nodes.filter((v) => v.group === n.group).map((v) => v.id)
             : [node.id];
-      this.emit("select", next);
+      this.emit("select", n?.symbol === "processBasin" && next.includes(n.id)
+        ? [...next.filter(id => id !== n.id), n.id] : next);
     });
     graph.on("edge:click", ({ edge }) => {
       if (this.props().editing && this.props().tool === "select")
@@ -701,6 +830,7 @@ class ScreenGraph {
           this.disposeChart(cell.id);
           this.projections.delete(cell.id);
           this.portDefinitions.delete(cell.id);
+          this.pipeSurfaces.delete(cell.id);
           graph.removeCell(cell);
         }
       graph.drawBackground({ color: p.doc.canvas.background });
@@ -741,7 +871,7 @@ class ScreenGraph {
         if (position.x !== n.x || position.y !== n.y) cell.position(n.x, n.y);
         if (size.width !== n.w || size.height !== n.h) cell.resize(n.w, n.h);
         if (cell.angle() !== n.angle) cell.rotate(n.angle, { absolute: true });
-        const layer=n.z+(p.editing&&p.tool==='pipe'&&screenPorts(n).length?10000:0);
+        const layer=(n.symbol === "processBasin" ? Math.min(-1, n.z) : n.z)+(p.editing&&p.tool==='pipe'&&screenPorts(n).length?10000:0);
         if (cell.getZIndex() !== layer) cell.setZIndex(layer);
         n.hidden ? cell.hide() : cell.show();
       }
@@ -818,7 +948,7 @@ class ScreenGraph {
     this.selectionKey = key;
     this.applying = true;
     try {
-      for(const n of p.doc.nodes){const cell=graph.getCellById(n.id);cell?.setZIndex(n.z+(p.editing&&p.tool==='pipe'&&screenPorts(n).length?10000:0));}
+      for(const n of p.doc.nodes){const cell=graph.getCellById(n.id);cell?.setZIndex((n.symbol === "processBasin" ? Math.min(-1, n.z) : n.z)+(p.editing&&p.tool==='pipe'&&screenPorts(n).length?10000:0));}
       graph.getPlugin("transform").clearWidgets();
       graph.getEdges().forEach((edge) => edge.removeTools());
       graph
@@ -856,7 +986,9 @@ class ScreenGraph {
         if (!cell) continue;
         cell.attr("root/data-proposed",p.proposalIds?.includes(n.id)?"true":"false");
         let attrs;
-        if (Object.hasOwn(screenPidSymbols, n.symbol)) {
+        if (n.symbol === "processBasin") {
+          attrs = screenBasinArtwork(n);
+        } else if (Object.hasOwn(screenPidSymbols, n.symbol)) {
           const reading = screenDisplay(n, p.points, p.doc.mappings);
           const quality = screenQualityLabels[reading.quality] || "未绑定";
           const color = n.style.color;
@@ -897,7 +1029,10 @@ class ScreenGraph {
           const def=waterEquipment[n.symbol],status=equipmentStatus(n,p.points);
           const dark=p.doc.canvas.theme==='cockpit-dark';
           const color=status==='故障'?(dark?'#ff9696':'#b63c3c'):['运行','只读监视'].includes(status)?(dark?'#63dab0':'#08745b'):status==='停止'?(dark?'#a9c1d1':'#536d7e'):(dark?'#e7bf77':'#93631f');
-          const image=n.params.appearance==='picture'?n.image:waterArtwork[n.symbol];
+          const appearance = n.params.appearance;
+          const image = appearance === "picture" ? n.image
+            : appearance === "orthographic" ? orthographicArtwork[n.symbol]
+            : (appearance === "rendered" ? generatedUnitArtwork[n.symbol] : null) || waterArtwork[n.symbol];
           attrs={
             devicePicture:{'xlink:href':image||'',visibility:image?'visible':'hidden',transform:screenArtworkAt(n,def.w/2,def.pictureHeight/2)},
             equipmentStubs:{d:'',stroke:n.style.stroke},
@@ -994,13 +1129,18 @@ class ScreenGraph {
                   );
           const monitor =
             n.symbol === "tank" && n.params.appearance === "monitor";
-          const levelHeight = (n.symbol === "barGauge" ? 212 : 232) * ratio;
-          const levelY = n.params.levelDirection === "down"
-            ? 29
-            : (n.symbol === "barGauge" ? 241 : 261) - levelHeight;
+          const flat = n.symbol === "tank" && n.params.appearance === "orthographic";
           const depth = n.symbol === "tank" && n.params.appearance === "depth";
+          const picture = flat ? orthographicArtwork.tank : depth ? generatedDeviceArtwork.tank : null;
+          const frame = flat ? orthographicFrames.tank : picture ? generatedDeviceFrames.tank : null;
+          const [waterX, waterTop, waterWidth, waterRange] = frame?.levelWindow ||
+            [29, 29, 162, n.symbol === "barGauge" ? 212 : 232];
+          const levelHeight = waterRange * ratio;
+          const levelY = n.params.levelDirection === "down"
+            ? waterTop
+            : waterTop + waterRange - levelHeight;
           const valueY = monitor ? Math.max(83, Math.min(248, levelY + 20)) : 158;
-          const captionY = monitor ? 52 : depth && n.params.labelPosition === "top" ? -10 : 289;
+          const captionY = monitor ? 52 : (depth || flat) && n.params.labelPosition === "top" ? -10 : 289;
           attrs = {
             body: {
               stroke: n.style.stroke,
@@ -1020,18 +1160,28 @@ class ScreenGraph {
               text: value.text,
               fill: n.style.color,
               y: valueY,
-              transform: monitor || depth ? screenArtworkAt(n, 110, valueY) : "",
+              transform: monitor || picture ? screenArtworkAt(n, 110, valueY) : "",
             },
             caption: {
               text: n.title,
               fill: n.style.color,
               fontSize: n.style.fontSize,
               y: captionY,
-              transform: monitor || depth ? screenArtworkAt(n, 110, captionY) : "",
+              transform: monitor || picture ? screenArtworkAt(n, 110, captionY) : "",
             },
           };
           if (n.symbol === "tank") {
-            attrs.tankShell = { visibility: depth ? "visible" : "hidden" };
+            const transform = picture ? screenArtworkAt(n, 110, 150) : "";
+            attrs.body.visibility = picture ? "hidden" : "visible";
+            attrs.tankShell = { visibility: depth && !picture ? "visible" : "hidden" };
+            attrs.devicePicture = {
+              "xlink:href": picture || "", visibility: picture ? "visible" : "hidden", transform,
+            };
+            Object.assign(attrs.water, { x: waterX, width: waterWidth, opacity: picture ? 0.86 : 1, rx: picture ? 3 : 0, transform });
+            Object.assign(attrs.value, {
+              stroke: picture ? "#253943" : "none", strokeWidth: 1.2, paintOrder: "stroke",
+              fill: picture ? "#f5fbff" : n.style.color,
+            });
             const stubs = screenPorts(n).map(({ x, y }) => {
               const px = x * 2.2,
                 py = y * 3;
@@ -1040,9 +1190,8 @@ class ScreenGraph {
               return `M${px} ${py}L${insideX} ${insideY}`;
             });
             attrs.tankStubs = {
-              d: monitor || depth
-                ? stubs.join(" ")
-                : "M0 150H25M195 150H220M110 0V25M110 265V300",
+              d: flat ? "" : frame ? screenDevicePictureStubs(n, frame.ports, connectedPorts)
+                : monitor || depth ? stubs.join(" ") : "M0 150H25M195 150H220M110 0V25M110 265V300",
               stroke: n.style.stroke,
             };
           }
@@ -1224,13 +1373,15 @@ class ScreenGraph {
                   : 139;
           attrs.caption.visibility =
             n.params.labelPosition === "none" ? "hidden" : "visible";
-          attrs.caption.transform=n.params.appearance === "depth"
+          attrs.caption.transform=["depth", "orthographic"].includes(n.params.appearance)
             ? screenArtworkAt(n,screenSymbols[n.symbol].w/2,attrs.caption.y) : "";
         }
         if (attrs && screenAppearanceOptions(n.symbol).picture && !waterEquipment[n.symbol]) {
           const depth = n.params.appearance === "depth";
-          const image = depth
-            ? screenDepthArtwork[n.symbol]
+          const flat = n.params.appearance === "orthographic";
+          const frame = depth ? generatedDeviceFrames[n.symbol] : null;
+          const image = flat ? orthographicArtwork[n.symbol] : depth
+            ? generatedDeviceArtwork[n.symbol] || screenDepthArtwork[n.symbol]
             : n.params.appearance === "picture" && n.image;
           const def = screenSymbols[n.symbol];
           attrs.body.visibility = image ? "hidden" : "visible";
@@ -1246,7 +1397,7 @@ class ScreenGraph {
             pump: [31,35,108,90], fan: [31,35,108,90],
             valve: [25,25,100,86], checkValve: [17,6,66,48],
           }[n.symbol];
-          const bounds = depth ? {
+          const bounds = flat || frame ? [0, 0, def.w, def.h] : depth ? {
             pump: [12,33,146,86], fan: [12,33,146,86],
             valve: [17,15,116,90], checkValve: [10,4,80,52],
           }[n.symbol] : pictureBounds;
@@ -1254,7 +1405,7 @@ class ScreenGraph {
             const [x,y,width,height]=bounds;
             Object.assign(attrs.devicePicture,{x,y,width,height});
           }
-          if (depth && n.symbol === "valve") {
+          if ((depth || flat) && n.symbol === "valve") {
             const state=screenState(n,p.points);
             Object.assign(attrs.state,{
               fill: state === "故障" ? "#ff6565" : state === "开启" ? "#14855f" : n.style.color,
@@ -1263,11 +1414,13 @@ class ScreenGraph {
             attrs.caption.transform=screenArtworkAt(n,75,attrs.caption.y);
           }
           if (n.symbol === "valve") {
-            if (!depth) attrs.state.transform="";
+            if (!depth && !flat) attrs.state.transform="";
             attrs.stubs.d="M0 70H30M120 70H150M75 70V20M56 20H94";
           }
-          if (depth && bounds) attrs.stubs.d=screenPictureStubs(n,bounds);
-          if (!depth && n.symbol === "checkValve") attrs.stubs.d="M0 30H30M70 30H100";
+          if (flat) attrs.stubs.d = "";
+          else if (frame) attrs.stubs.d = screenDevicePictureStubs(n, frame.ports, connectedPorts);
+          else if (depth && bounds) attrs.stubs.d=screenPictureStubs(n,bounds);
+          if (!depth && !flat && n.symbol === "checkValve") attrs.stubs.d="M0 30H30M70 30H100";
           if (n.params.appearance === "monitor")
             attrs.caption.visibility = "visible";
         }
@@ -1303,15 +1456,20 @@ class ScreenGraph {
         const detailed = n.style.appearance === "detailed";
         const depth = n.style.appearance === "depth";
         const process=n.style.appearance==='process';
-        const attrs = {
+        const clearWater = n.style.appearance === "clearWater";
+        const material = Object.hasOwn(pipeMaterials, n.style.appearance) ? pipeMaterials[n.style.appearance] : null;
+        const color = dynamic.fill || n.style.color;
+        const strokes = material ? pipeMaterialStrokes(n.style, color, material) : {
           rim: {
             stroke: process && n.style.pattern !== "dashed" ? p.doc.canvas.background : depth ? "#233947" : "none",
             strokeWidth: n.style.width + 2,strokeLinecap:"round",strokeLinejoin:"round",
+            strokeOpacity: 1, strokeDasharray: "none",
           },
           line: {
-            stroke: dynamic.fill || n.style.color,
+            stroke: color,
             strokeWidth: n.style.width,strokeLinecap:"round",strokeLinejoin:"round",
             strokeDasharray: n.style.pattern === "dashed" ? "7 6" : "none",
+            strokeOpacity: 1,
             sourceMarker: null,
             targetMarker: null,
           },
@@ -1319,12 +1477,17 @@ class ScreenGraph {
             stroke: detailed || depth ? "#ffffff" : "none",
             strokeOpacity: depth ? 0.27 : 0.13,
             strokeWidth: Math.max(1, n.style.width * (depth ? 0.32 : 0.54)),
+            strokeDasharray: "none", strokeLinecap: "round", transform: "translate(0 0)",
           },
+          sheen: { stroke: "none" },
+        };
+        const attrs = {
+          ...strokes,
           flow: {
             stroke: flowing && n.style.pattern !== "dashed" ? n.style.flowColor || "#36c2ff" : "none",
-            strokeWidth: Math.max(1, n.style.width * 0.46),
-            strokeDasharray: process?"2 18":"12 8",
-            strokeOpacity:process?.6:1,
+            strokeWidth: Math.max(1, n.style.width * (clearWater ? 0.24 : 0.46)),
+            strokeDasharray: clearWater ? "5 15" : process ? "2 18" : "12 8",
+            strokeOpacity: clearWater ? 0.46 : process ? 0.6 : 1,
             strokeLinecap: "round",
             class: flowing ? "screen-pipe-flow" : "",
             style: {
@@ -1360,7 +1523,7 @@ class ScreenGraph {
                   arrow: {
                     d: n.style.appearance==='process'?(direction===1?"M-5 -3L0 0L-5 3":"M5 -3L0 0L5 3"):direction === 1 ? "M-8 -5L0 0L-8 5" : "M8 -5L0 0L8 5",
                     fill: "none",
-                    stroke: n.style.color,
+                    stroke: material?.arrow || n.style.color,
                     strokeWidth: n.style.appearance==='process'?1.5:3,
                   },
                 },
@@ -1370,9 +1533,50 @@ class ScreenGraph {
           cell.setData({ screenArrow: arrowKey });
         }
       }
+      this.schedulePipeSurfaces();
     } finally {
       this.applying = false;
     }
+  }
+  schedulePipeSurfaces() {
+    if (this.disposed || this.pipeFrame !== undefined) return;
+    const { pipes } = this.props().doc;
+    if (!this.pipeSurfaces.size && !pipes.some(pipe => Object.hasOwn(generatedPipeArtwork, pipe.style.appearance))) return;
+    this.pipeFrame = requestAnimationFrame(() => {
+      this.pipeFrame = undefined;
+      const { doc, points } = this.props();
+      for (const pipe of doc.pipes) {
+        const cell = this.graph.getCellById(pipe.id);
+        if (!cell) continue;
+        const appearance = pipe.style.appearance;
+        if (!Object.hasOwn(generatedPipeArtwork, appearance)) {
+          if (this.pipeSurfaces.delete(pipe.id)) {
+            cell.attr("root/data-pipe-surface", "false");
+            cell.attr("surface", { visibility: "hidden", "xlink:href": "" });
+          }
+          continue;
+        }
+        if (!this.pipeTextures.has(appearance)) {
+          this.pipeTextures.set(appearance, null);
+          decodePipeSurface(generatedPipeArtwork[appearance]).then(texture => {
+            if (this.disposed) return;
+            this.pipeTextures.set(appearance, texture);
+            this.schedulePipeSurfaces();
+          }).catch(() => {});
+        }
+        const texture = this.pipeTextures.get(appearance);
+        const path = this.graph.findViewByCell(cell)?.container.querySelector(".screen-pipe-body");
+        if (!texture || !path?.getAttribute("d")) continue;
+        const color = screenRuleProjection(pipe, points).fill || pipe.style.color;
+        const key = JSON.stringify([path.getAttribute("d"), appearance, pipe.style.width, pipe.style.pattern, pipe.style.waterTransparency, color]);
+        if (this.pipeSurfaces.get(pipe.id) === key) continue;
+        const surface = paintPipeSurface(path, texture, pipe.style, color);
+        if (!surface) continue;
+        cell.attr("surface", surface);
+        cell.attr("root/data-pipe-surface", "true");
+        this.pipeSurfaces.set(pipe.id, key);
+      }
+    });
   }
   moveEventPage(id, move) {
     const p = this.props();
@@ -1556,6 +1760,8 @@ class ScreenGraph {
     }
   }
   dispose() {
+    this.disposed = true;
+    if (this.pipeFrame !== undefined) cancelAnimationFrame(this.pipeFrame);
     this.removeListeners();
     for (const id of this.charts.keys()) this.disposeChart(id);
     this.graph.dispose();
@@ -1710,19 +1916,19 @@ export const ScreenStage = {
         : [],
     );
     const fieldSections = computed(() => {
-      const parts = waterEquipment[object.value?.symbol]?.sections;
+      const item = object.value;
+      const parts = waterEquipment[item?.symbol]?.sections;
       if (!parts) return [{ id: "readings", fields: fields.value }];
-      const byKey = new Map(fields.value.map(field => [field.key, field]));
+      const slotSections = new Map(screenSlots(item).map(slot => [slot.key, slot.section ??
+        parts.find(part => part.slots.includes(slot.key))?.id ?? ""]));
       const sections = parts.map(part => {
-        const rows = part.slots.map(key => {
-          const field = byKey.get(key);
-          byKey.delete(key);
-          return field;
-        }).filter(Boolean);
-        return { ...part, fields: rows };
-      }).filter(part => part.fields.length);
-      if (byKey.size) sections.push({ id: "extras", label: "其他测点", fields: [...byKey.values()] });
-      return sections;
+        const rows = fields.value.filter(field => slotSections.get(field.key) === part.id);
+        const position = new Map(part.slots.map((key, index) => [key, index]));
+        rows.sort((a, b) => (position.get(a.key) ?? position.size) - (position.get(b.key) ?? position.size));
+        return { id: part.id, label: item.params.sectionLabels?.[part.id] ?? part.label, fields: rows };
+      });
+      sections.push({ id: "extras", label: "其他测点", fields: fields.value.filter(field => !slotSections.get(field.key)) });
+      return sections.filter(part => part.fields.length);
     });
     const pendingSelection = ref(null), rejection = ref(null);
     const records = ref({});
@@ -1759,20 +1965,25 @@ export const ScreenStage = {
       return {
         id: item.id, title: item.title, valve, actions, frequency, readback, input, request, progress,
         customTitle: item.panel?.custom?.title || item.title,
+        customLayout: item.panel?.custom?.layout || "list",
+        customCanvas: item.panel?.custom?.layout === "canvas" ? item.panel.custom.canvas : null,
         customRows: item.panel?.custom?.items.map(row => {
+          if (row.type === "section") return row;
           const id = item.bindings[row.slot];
           const point = runtimePoints.value[id];
           const unit = props.doc.mappings.find(mapping => mapping.id === id)?.unit || "";
           const read = point?.quality === "good" ? point.value : null;
-          const text = read == null ? "—" : typeof read === "boolean" ? (read ? "有效" : "无效") :
+          const text = read == null ? "—" : row.type === "status"
+            ? (read === true ? row.onText || "有信号" : row.offText || "无信号")
+            : typeof read === "boolean" ? (read ? "有效" : "无效") :
             Array.isArray(read) ? read.length + " 行" : String(read);
           const input = frequencyDrafts.value[JSON.stringify([item.id,row.id])] ?? read ?? "";
           const target = row.type === "setpoint" ? (input === "" ? NaN : Number(input)) : row.value;
           const label = row.type === "setpoint" ? row.label + "设为 " + target + (unit ? " " + unit : "") : row.label;
-          return { ...row, text, unit, input, quality: screenQualityLabels[point?.quality] || "未绑定",
-            action: row.type === "read" ? null : {
+          return { ...row, text, unit, input, active: read === true, quality: screenQualityLabels[point?.quality] || "未绑定",
+            action: ["signal", "setpoint"].includes(row.type) ? {
               actionId: row.id, target, label, problem: context(item, target, row.id).problem,
-            } };
+            } : null };
         }),
         locked: blocked(item.id), deviceStatus: deviceStatus(item),
         pending: pendingSelection.value?.itemId === item.id ? pendingSelection.value : null,

@@ -1,4 +1,6 @@
 import { waterEquipment } from './water-equipment.mjs';
+import { generatedUnitPorts } from './surface-artwork.mjs';
+import { orthographicFrames } from './orthographic-artwork.mjs';
 // Independent symbols. No scene HTML, CSS, node IDs or sample points are used.
 const slot = (key, label, kinds, required = false) => ({
   key,
@@ -103,6 +105,10 @@ export const screenSymbols = {
     slots: [slot("value", "趋势数据", ["number", "dataset"], true)],
   },
   rect: { label: "矩形面板", w: 360, h: 220, ports: [], slots: [] },
+  processBasin: {
+    label: "工艺池体容器", prefix: "B", w: 960, h: 480,
+    ports: [], slots: [],
+  },
   ellipse: { label: "圆 / 椭圆", w: 160, h: 160, ports: [], slots: [] },
   text: { label: "文字", w: 460, h: 60, ports: [], slots: [] },
   image: { label: "图片", w: 400, h: 260, ports: [], slots: [] },
@@ -164,8 +170,19 @@ export const screenSymbols = {
   button: { label: "导航按钮", w: 200, h: 60, ports: [], slots: [] },
 };
 export const pipeSlots = [slot("run", "流动状态", ["boolean"])];
+export const screenDefaultWaterTransparency = 45;
+export function screenHasOrthographicEquipment(symbol) {
+  return Object.hasOwn(waterEquipment, symbol) ||
+    ["pump", "fan", "valve", "checkValve", "tank"].includes(symbol);
+}
+
 export function screenAppearanceOptions(symbol) {
-  if (waterEquipment[symbol]) return {depth:'内置设备图稿',picture:'本地图片外观'};
+  if (symbol === "processBasin") return { classic: "2D 平面池体", depth: "2.5D 池体" };
+  if (waterEquipment[symbol]) {
+    return waterEquipment[symbol].category === "units"
+      ? { orthographic: "2D 正投影图稿", rendered: "2.5D 工艺图稿", depth: "原版设备图稿", picture: "本地图片外观" }
+      : { orthographic: "2D 正投影图稿", depth: "2.5D 设备图稿", picture: "本地图片外观" };
+  }
   if (
     !["pump", "fan", "valve", "tank", "readout", "checkValve", "junction", "pipe"].includes(symbol)
   )
@@ -175,10 +192,22 @@ export function screenAppearanceOptions(symbol) {
   if (symbol === "readout") options.inline = "行内数值";
   if (symbol === "tank") options.monitor = "监控液位";
   if (["pump", "fan", "valve", "checkValve", "tank", "readout", "junction"].includes(symbol)) options.depth = "2.5D 设备外观";
+  if (symbol === "tank" || symbol === "fan") options.depth = "拟真设备图稿";
   if(symbol==='junction') options.process='管线接头';
-  if (symbol === "pipe") {options.depth = "2.5D 管壁";options.process="工艺管线";}
+  if (symbol === "pipe") Object.assign(options, {
+    depth: "2.5D 管壁",
+    process: "工艺管线",
+    stainless: "不锈钢管",
+    coatedSteel: "涂装钢管",
+    clearWater: "透明水管",
+    galvanized: "镀锌钢管",
+    upvc: "UPVC 管",
+    hdpe: "HDPE 管",
+    ductileIron: "球墨铸铁管",
+  });
   if (["pump", "fan", "valve", "checkValve"].includes(symbol))
     options.picture = "本地图片外观";
+  if (screenHasOrthographicEquipment(symbol)) options.orthographic = "2D 正投影图稿";
   return options;
 }
 export function screenSlots(n) {
@@ -208,6 +237,7 @@ export const screenPortSides = {
 };
 export const screenMedia = {
   water: { label: "水", color: "#3c8095" },
+  air: { label: "空气", color: "#8b762c" },
   sludge: { label: "污泥", color: "#956a4c" },
   pac: { label: "PAC", color: "#a27328" },
   pam: { label: "PAM", color: "#776595" },
@@ -239,34 +269,58 @@ function equipmentPortPosition(equipment, width, height, [ax, ay]) {
 
 export function screenPorts(n) {
   const equipment = waterEquipment[n?.symbol];
-  if (equipment && !n.ports) {
-    return equipment.portDefinitions.map((p) => ({
-      ...p,
-      ...equipmentPortPosition(equipment, n.w || equipment.w, n.h || equipment.h, p.anchor || [p.x, p.y]),
-    }));
-  }
-  return (
-    n?.ports ??
-    screenSymbols[n?.symbol]?.portDefinitions ?? (screenSymbols[n?.symbol]?.ports || []).map((id) => ({
+  const def = screenSymbols[n?.symbol];
+  const defaults = def?.portDefinitions ?? (def?.ports || []).map((id) => ({
       id,
       label: screenPortSides[id],
       x: id === "left" ? 0 : id === "right" ? 100 : 50,
       y: id === "top" ? 0 : id === "bottom" ? 100 : 50,
       direction: "both",
-    }))
-  );
+    }));
+  const frames = orthographicFrames[n?.symbol];
+  const ports = n?.ports ?? defaults;
+  const appearance = n?.params?.appearance;
+  if (!equipment && !frames || appearance === "picture" && n.ports) return ports;
+  const layout = equipment || { ...def, pictureHeight: def.h };
+  const width = n.w || layout.w, height = n.h || layout.h;
+  const artwork = appearance === "orthographic" ? frames?.ports
+    : appearance === "rendered" ? generatedUnitPorts[n.symbol] : null;
+  return ports.map(port => {
+    const standard = defaults.find(candidate => candidate.id === port.id);
+    if (!standard) return port;
+    if (n.ports) {
+      const flatAnchor = frames?.ports[port.id];
+      const fromFlat = flatAnchor?.every((value, i) => value === port.anchor?.[i]);
+      if (!(appearance === "orthographic" || fromFlat) || !followsEquipmentArtwork(port, layout, width, height))
+        return port;
+    }
+    const anchor = artwork?.[port.id] || (equipment && (standard.anchor || [standard.x, standard.y]));
+    if (!anchor) {
+      const original = { ...port, x: standard.x, y: standard.y };
+      delete original.anchor;
+      return original;
+    }
+    return { ...port, anchor, ...equipmentPortPosition(layout, width, height, anchor) };
+  });
+}
+
+function followsEquipmentArtwork(port, layout, width, height) {
+  const { anchor } = port;
+  if (!Array.isArray(anchor) || anchor.length !== 2 || !anchor.every(Number.isFinite)) return false;
+  const current = equipmentPortPosition(layout, width, height, anchor);
+  return Math.abs(port.x - current.x) <= 1e-6 && Math.abs(port.y - current.y) <= 1e-6;
 }
 
 export function resizeScreenPorts(node, width, height) {
-  const equipment = waterEquipment[node.symbol];
-  if (!equipment || !Array.isArray(node.ports)) return node.ports;
+  if (!Array.isArray(node.ports) || !screenHasOrthographicEquipment(node.symbol)) return node.ports;
+  const def = screenSymbols[node.symbol];
+  const equipment = waterEquipment[node.symbol] || { ...def, pictureHeight: def.h };
   return node.ports.map((port) => {
     const { anchor } = port;
     if (!Array.isArray(anchor) || anchor.length !== 2 || !anchor.every(Number.isFinite))
       return port;
-    const current = equipmentPortPosition(equipment, node.w, node.h, anchor);
     // Older library exports may retain an anchor after a user changes its coordinates.
-    if (Math.abs(port.x - current.x) > 1e-6 || Math.abs(port.y - current.y) > 1e-6) {
+    if (!followsEquipmentArtwork(port, equipment, node.w, node.h)) {
       const manual = { ...port };
       delete manual.anchor;
       return manual;
@@ -383,6 +437,15 @@ export function registerScreenSymbols({ Graph, Shape }, renderChart) {
     tagName: "rect",
     attrs: { width: w, height: h, fill: "transparent" },
   });
+  artwork("processBasin", [
+    { tagName: "rect", selector: "body", attrs: { width: 960, height: 480, rx: 5 } },
+    ...Array.from({ length: 6 }, (_, i) => [
+      { tagName: "rect", selector: "basinCell" + i },
+      text("basinLabel" + i, 0, 0),
+    ]).flat(),
+    { tagName: "path", selector: "basinWall", attrs: { pointerEvents: "none" } },
+    text("caption", 24, 35, 24),
+  ]);
   const devicePicture = (x, y, width, height) => ({
     tagName: "image",
     selector: "devicePicture",
@@ -559,6 +622,7 @@ export function registerScreenSymbols({ Graph, Shape }, renderChart) {
         strokeWidth: 3,
       },
     },
+    devicePicture(0, 0, 220, 300),
     {
       tagName: "rect",
       selector: "water",

@@ -3,14 +3,17 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {waterEquipment} from '../packages/components/studio/water-equipment.mjs';
 import {waterArtwork} from '../packages/components/studio/water-artwork.mjs';
-import {screenSlots,screenPorts} from '../packages/components/studio/screen-symbols.mjs';
-import {blankScreen,screenNode,validateScreen} from '../packages/runtime/studio/screen-model.mjs';
+import {orthographicArtwork, orthographicFrames} from '../packages/components/studio/orthographic-artwork.mjs';
+import {generatedUnitArtwork, generatedUnitPorts, generatedPipeArtwork} from '../packages/components/studio/surface-artwork.mjs';
+import {screenSlots,screenPorts,screenSymbols,screenHasOrthographicEquipment} from '../packages/components/studio/screen-symbols.mjs';
+import {blankScreen,editScreenDefinition,screenNode,validateScreen} from '../packages/runtime/studio/screen-model.mjs';
 import {equipmentStatus,equipmentReadings} from '../packages/runtime/studio/equipment-display.mjs';
 import {makeScreenSymbol,placeScreenSymbol} from '../packages/runtime/studio/screen-library.mjs';
 import {compileScreenIntent,screenModelContext} from '../packages/runtime/studio/screen-intent.mjs';
 import {executeScreenCommands} from '../packages/runtime/studio/screen-commands.mjs';
 import {screenIntentSchemaFor} from '../apps/scada-designer/model-schema.mjs';
 import {waterComponentBlank,waterComponentGallery} from './studio_water_fixture.mjs';
+import {applyScreenAppearance,applyScreenNodeDefaults} from '../packages/runtime/studio/screen-themes.mjs';
 
 const doc=waterComponentBlank(),allowed=doc.mappings.map(m=>m.id);
 const artworkRoot = new URL('../packages/components/studio/assets/water/', import.meta.url);
@@ -18,7 +21,11 @@ const provenance = JSON.parse(fs.readFileSync(new URL('provenance.json', artwork
 for(const [key,def] of Object.entries(waterEquipment)){
   assert(waterArtwork[key]?.startsWith('data:image/webp;base64,'),key+' artwork not packaged');
   const node=screenNode(key,key,0,0);node.title=def.prefix+'101 '+def.label;
-  assert.equal(node.params.appearance,'depth');assert.deepEqual(node.bindings,{});
+  assert.equal(node.params.appearance,def.category==='units'?'rendered':'depth');assert.deepEqual(node.bindings,{});
+  if (generatedUnitArtwork[key]) {
+    assert(generatedUnitArtwork[key]?.startsWith('data:image/webp;base64,'));
+    assert.deepEqual(Object.keys(generatedUnitPorts[key]).sort(), [...def.ports].sort());
+  }
   assert(screenSlots(node).every(s=>['extra','run','fault','value'].includes(s.role)));
   assert.equal(new Set(screenPorts(node).map(p=>p.id)).size,def.ports.length);
   const test={...doc,nodes:[node]};validateScreen(test,false);
@@ -57,8 +64,13 @@ assert(!JSON.stringify(context).includes('data:image/'));
 console.log('PASS: packaged contracts, publishing gate, versioned artwork, multi-unit readings, quality/fault precedence, reusable isolated bindings, Agent catalog');
 
 const fitting=screenNode('lamellaClarifier','fit',0,0);fitting.w=900;
+fitting.params.appearance='depth';
 const port=screenPorts(fitting).find(p=>p.id==='left');
 assert(Math.abs(port.x-(50+(5-50)/1.5))<1e-8);
+fitting.params.appearance='rendered';
+const [fittingAnchor] = generatedUnitPorts.lamellaClarifier.left;
+assert(Math.abs(screenPorts(fitting).find(p=>p.id==='left').x-(50+(fittingAnchor-50)/1.5))<1e-8);
+assert(Object.keys(generatedPipeArtwork).length === 7);
 assert.equal(screenPorts(screenNode('motor','em',0,0)).length,0);
 console.log('PASS: image-space ports follow equal-aspect resizing; motor has no fluid ports');
 
@@ -97,3 +109,61 @@ for (const name of ['scene05-pump-loop','scene13-coagulation','scene25-dewaterin
   assert(project.nodes.every(n => !Object.keys(n.bindings).length));
 }
 console.log('PASS: typed chemical ports, mismatched media rejection, version checks and cross-project unit reuse');
+
+const basin = screenNode('equalizationBasin', 'eq', 100, 80);
+const basinDoc = { ...doc, nodes: [basin] };
+basin.bindings = { value: 'EQ101.value', levelB: 'EQ101.levelB' };
+editScreenDefinition(basinDoc, basin.id, 'sectionLabels', 'edit', { id: 'cell-a', label: '北格' });
+editScreenDefinition(basinDoc, basin.id, 'slots', 'edit', { key: 'outflow', section: 'cell-b' });
+assert.equal(basin.params.sectionLabels['cell-a'], '北格');
+assert.equal(screenSlots(basin).find(s => s.key === 'outflow').section, 'cell-b');
+assert.deepEqual(basin.bindings, { value: 'EQ101.value', levelB: 'EQ101.levelB' });
+assert.throws(() => editScreenDefinition(basinDoc, basin.id, 'slots', 'edit',
+  { key: 'outflow', section: 'invalid' }), /测点分区/);
+const basinSymbol = makeScreenSymbol(basinDoc, [basin.id], '分格池', 'basin-symbol');
+const placedBasin = blankScreen();
+placeScreenSymbol(placedBasin, basinSymbol, 50, 50, () => `basin-${index++}`);
+assert.equal(placedBasin.nodes[0].params.sectionLabels['cell-a'], '北格');
+assert.deepEqual(placedBasin.nodes[0].bindings, {});
+assert.equal(screenPorts(screenNode('a2oBasin', 'a2o', 0, 0)).find(p => p.id === 'airIn').medium, 'air');
+assert.deepEqual(screenPorts(screenNode('vFilterBasin', 'vf', 0, 0)).filter(p => p.id.startsWith('wash')).map(p => p.direction), ['in', 'in']);
+console.log('PASS: partition overrides, independent cell points, library reuse, separate air and backwash connections');
+
+const flatRoot = new URL('../packages/components/studio/assets/orthographic/', import.meta.url);
+const flatManifest = JSON.parse(fs.readFileSync(new URL('provenance.json', flatRoot), 'utf8')).assets;
+const supported = Object.keys(screenSymbols).filter(screenHasOrthographicEquipment);
+assert.deepEqual(Object.keys(orthographicArtwork).sort(), supported.sort());
+assert.equal(new Set(Object.values(orthographicArtwork)).size, supported.length);
+assert.equal(flatManifest.length, supported.length);
+for (const record of flatManifest) {
+  const bytes = fs.readFileSync(new URL(record.file, flatRoot));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), record.sha256);
+  assert.equal(orthographicArtwork[record.id].split(',')[1], bytes.toString('base64'));
+  assert.deepEqual(orthographicFrames[record.id], record.frame);
+  const n = screenNode(record.id, record.id, 0, 0);
+  const originalPorts = screenPorts(n);
+  n.params.appearance = 'orthographic';
+  assert.deepEqual(screenPorts(n).map(p => p.id), originalPorts.map(p => p.id));
+  validateScreen({ ...doc, nodes: [n] }, false);
+}
+const paired = waterComponentGallery();
+const view = paired.pages.find(page => page.id === 'wastewater-basins');
+const sample = view.nodes.find(n => n.symbol === 'equalizationBasin');
+const priorConnections = structuredClone(screenPorts(sample));
+sample.ports = structuredClone(priorConnections);
+const manual = sample.ports.find(p => p.id === 'top');
+manual.y = 3;
+delete manual.anchor;
+const priorBindings = structuredClone(sample.bindings);
+assert.equal(applyScreenAppearance(view, 'orthographic'), 3);
+const flatInlet = screenPorts(sample).find(p => p.id === 'left');
+assert.notEqual(flatInlet.y, priorConnections.find(p => p.id === 'left').y);
+assert.equal(screenPorts(sample).find(p => p.id === 'top').y, 3);
+assert.deepEqual(sample.bindings, priorBindings);
+applyScreenAppearance(view, 'depth');
+assert.equal(sample.params.appearance, 'rendered');
+assert.deepEqual(screenPorts(sample).find(p => p.id === 'left'), priorConnections.find(p => p.id === 'left'));
+const newPump = screenNode('pump', 'new-pump', 40, 40);
+applyScreenNodeDefaults(newPump, { appearance: 'orthographic' });
+assert.equal(newPump.params.appearance, 'orthographic');
+console.log(`PASS: ${supported.length} distinct 2D images, portable aspect-aware ports, manually positioned ports and binding preservation`);
