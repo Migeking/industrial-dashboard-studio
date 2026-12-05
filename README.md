@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> 工业大屏产品化工作区 · 30 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 6 个可交付 Skill
+> 工业大屏产品化工作区 · 31 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 6 个可交付 Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | 入口 | 预览 |
 |------|------|
-| **Showcase 横屏互动入口 (30 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase 横屏互动入口 (31 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA 场景设计器** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>展开查看 30 套场景全量分类与截图</b></summary>
+<summary><b>展开查看 31 套场景全量分类与截图</b></summary>
+
+### 污水处理厂全厂总览 · 3D 数字孪生工艺控制（最新上线）
+
+| 场景 | 文件 | 预览 |
+|------|------|------|
+| 31 污水处理厂全厂工艺总览 3D 数字孪生 | `scenarios/water-treatment/31-污水处理厂全厂工艺总览3D数字孪生.html` | ![31](docs/screenshots/31-wwtp-plant-overview-3d.png) |
 
 ### 单机就地操作 · 鼓风机控制屏（最新上线）
 
@@ -155,6 +161,20 @@ open apps/scada-designer/index.html
 ---
 
 ## 场景详解
+
+### 31 污水处理厂全厂工艺总览 3D 数字孪生（最新上线）
+- **布局与定位**：全厂工艺控制总览 — 64px 深蓝主导航栏 + 顶部通栏与二级 9 工段标签 + 中央全幅 3D 厂区数字孪生画布 + 左右可收起毛玻璃数据面板 + 底部 8 工段快捷飞镜卡片。
+- **核心能力**：程序化构建 16 处水工构筑物与建筑群（预处理、1#/2# 生化系列、二沉池、1#/2# 高沉、紫外消毒与生态排口、鼓风机房、加药间与污泥脱水区）及 6 色动态流光工艺管网；支持 45° 轴测/顶视/侧视/复位/构筑物透视/隐藏标注、1#/2# 工况切换、进出水对照、日夜双主题及 4 类可复现模拟工况（稳态/雨季高峰/水质预警/通信离线）。
+- **文件**：`scenarios/water-treatment/31-污水处理厂全厂工艺总览3D数字孪生.html`
+
+<details>
+<summary>查看 31 多视角与日夜主题特写截图</summary>
+
+| 全厂总览（暗夜主题） | 1# 生化聚焦 + 进出水对照 | 日间浅色主题 + 雨季高峰 |
+|---|---|---|
+| ![31 main](docs/screenshots/31-wwtp-plant-overview-3d.png) | ![31 bio1](docs/screenshots/states/31-bio1-focus-compare.png) | ![31 light](docs/screenshots/states/31-light-theme-storm.png) |
+
+</details>
 
 ### 01 A2O 脱氮除磷精准调控驾驶舱
 - **布局**：`process-overview` — 中央 52%~60% SVG 工艺流程，左翼入口条件/质量指标，右翼设备群/报警，底部达标趋势
@@ -560,7 +580,7 @@ apps/
   scada-designer/      # SCADA 场景设计器
 scenarios/
   building-automation/ # 22 智能楼宇自控与空间微气候数字孪生、30 智慧园区多建筑集群运营管控
-  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28,29 (水务全流程，含25号污泥脱水、26号水质预测、27号鼓风供风能效与28号就地控制屏)
+  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28,29,31 (水务全流程，含31号全厂工艺总览3D数字孪生)
   predictive-maintenance/ # 02 关键机组预测性维护
   reactor-safety/      # 03 反应釜热失控安全联锁
   process-control/     # 15 连续分离工艺驾驶舱, 23 现场DCS就地控制屏

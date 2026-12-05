@@ -2,6 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from scene_25_check import assert_scene_25
 from scene_30_check import assert_scene_30
+from scene_31_check import assert_scene_31
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -644,16 +645,23 @@ with sync_playwright() as playwright:
         assert_scene_30,
     )
 
+    run_case(
+        page,
+        "water-treatment/31-污水处理厂全厂工艺总览3D数字孪生.html",
+        lambda p: None,
+        assert_scene_31,
+    )
+
     showcase = browser.new_page(viewport={"width": 1440, "height": 900})
     showcase.route("http://**/*", lambda route: route.abort())
     showcase.route("https://**/*", lambda route: route.abort())
     showcase.goto((ROOT / "apps" / "showcase" / "index.html").as_uri(), wait_until="networkidle")
-    assert showcase.locator(".card").count() == 30
-    latest_card = showcase.locator('.card[data-src*="30-"]')
+    assert showcase.locator(".card").count() == 31
+    latest_card = showcase.locator('.card[data-src*="31-"]')
     latest_card.scroll_into_view_if_needed()
     assert latest_card.is_visible()
     latest_card.click()
-    assert "多建筑" in showcase.locator("#stageTitle").inner_text()
+    assert "全厂工艺总览" in showcase.locator("#stageTitle").inner_text()
     portrait = browser.new_page(viewport={"width": 390, "height": 844})
     portrait.goto((ROOT / "apps" / "showcase" / "index.html").as_uri(), wait_until="domcontentloaded")
     assert portrait.locator(".rotate").is_visible()

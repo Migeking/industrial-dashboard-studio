@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>31 · 污水处理厂二期全厂工艺总览3D数字孪生</title>
+<script src="../../vendor/vue.global.prod.js"></script>
+<script src="../../vendor/echarts.min.js"></script>
+<script src="../../vendor/three.min.js"></script>
+<script src="../../vendor/OrbitControls.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#060d16;color:#e6f0fa;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+button,input{font:inherit;color:inherit;border:none;outline:none;background:none}
+button{cursor:pointer}
+[v-cloak]{display:none}
+.num{font-family:"Bahnschrift","DIN Alternate","Segoe UI",Consolas,sans-serif;font-variant-numeric:tabular-nums}
+
+:root{
+  --bg-canvas:#0a1522;
+  --bg-canvas-radial:radial-gradient(ellipse at 52% 46%,#152940 0%,#0c1928 56%,#07101b 100%);
+  --rail-bg:linear-gradient(180deg,#1b4b8a 0%,#14396b 45%,#0f2a52 100%);
+  --rail-border:rgba(120,178,245,0.22);
+  --topbar-bg:rgba(13,25,39,0.94);
+  --subbar-bg:rgba(16,30,46,0.90);
+  --panel-bg:rgba(14,27,42,0.84);
+  --panel-bg-solid:#102032;
+  --panel-border:rgba(92,146,198,0.26);
+  --panel-border-strong:rgba(56,189,248,0.58);
+  --card-item-bg:rgba(18,34,52,0.86);
+  --card-item-hover:rgba(28,54,82,0.92);
+  --divider:rgba(100,152,202,0.16);
+  --text-main:#ecf4fc;
+  --text-sub:#9bb4ce;
+  --text-dim:#6b86a3;
+  --accent:#38bdf8;
+  --accent-strong:#0ea5e9;
+  --ok:#10b981;
+  --warn:#f59e0b;
+  --alarm:#ef4444;
+  --offline:#64748b;
+  --label-bg:rgba(11,22,35,0.88);
+  --label-border:rgba(104,162,216,0.44);
+  --label-text:#eef6ff;
+  --shadow-card:0 12px 32px rgba(2,8,16,0.46);
+}
+
+#screen.theme-light{
+  --bg-canvas:#dce6f1;
+  --bg-canvas-radial:radial-gradient(ellipse at 52% 46%,#edf3fa 0%,#dde7f2 58%,#cddbe9 100%);
+  --rail-bg:linear-gradient(180deg,#1a4d8f 0%,#153c73 100%);
+  --rail-border:rgba(255,255,255,0.16);
+  --topbar-bg:rgba(246,250,255,0.95);
+  --subbar-bg:rgba(238,244,251,0.94);
+  --panel-bg:rgba(248,251,255,0.90);
+  --panel-bg-solid:#f4f8fd;
+  --panel-border:rgba(48,96,148,0.20);
+  --panel-border-strong:rgba(2,132,199,0.55);
+  --card-item-bg:rgba(255,255,255,0.90);
+  --card-item-hover:rgba(234,244,255,0.98);
+  --divider:rgba(48,96,148,0.14);
+  --text-main:#10243a;
+  --text-sub:#46627f;
+  --text-dim:#6c849e;
+  --accent:#0284c7;
+  --accent-strong:#0369a1;
+  --label-bg:rgba(255,255,255,0.92);
+  --label-border:rgba(36,92,150,0.34);
+  --label-text:#0f2640;
+  --shadow-card:0 10px 28px rgba(15,38,68,0.12);
+}
+
+#screen{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:1920px;
+  height:1080px;
+  transform-origin:center center;
+  overflow:hidden;
+  background:var(--bg-canvas-radial);
+  color:var(--text-main);
+  box-shadow:0 28px 90px rgba(0,0,0,0.85);
+  display:grid;
+  grid-template-columns:64px 1fr;
+  user-select:none;
+}
+
+/* 左侧主导航栏 */
+.side-rail{
+  position:relative;
+  z-index:40;
+  background:var(--rail-bg);
+  border-right:1px solid var(--rail-border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 0 14px;
+  color:#e2eeff;
+}
+.rail-avatar{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#38bdf8,#1d4ed8);
+  border:2px solid rgba(255,255,255,0.55);
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:18px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.28);
+}
+.rail-nav{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  gap:4px;
+}
+.rail-btn{
+  position:relative;
+  width:100%;
+  height:60px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  font-size:11px;
+  color:rgba(224,238,255,0.78);
+  transition:all .18s ease;
+}
+.rail-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.rail-btn:hover{background:rgba(255,255,255,0.10);color:#fff}
+.rail-btn.active{background:rgba(255,255,255,0.16);color:#fff;font-weight:600}
+.rail-btn.active::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:10px;
+  bottom:10px;
+  width:3px;
+  border-radius:0 3px 3px 0;
+  background:#38bdf8;
+  box-shadow:0 0 10px #38bdf8;
+}
+.rail-footer{
+  margin-top:auto;
+  font-size:10px;
+  color:rgba(215,232,255,0.62);
+  text-align:center;
+  line-height:1.35;
+}
+
+/* 右侧主体区 */
+.workspace{
+  position:relative;
+  width:1856px;
+  height:1080px;
+  overflow:hidden;
+}
+
+/* 顶部通栏 */
+.topbar{
+  position:relative;
+  z-index:35;
+  height:52px;
+  padding:0 18px;
+  background:var(--topbar-bg);
+  border-bottom:1px solid var(--panel-border);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand-group{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.plant-title{font-size:18px;font-weight:700;letter-spacing:.04em;color:var(--text-main)}
+.phase-tag{
+  font-size:12px;
+  color:var(--text-sub);
+  padding:2px 8px;
+  border-radius:4px;
+  background:rgba(56,189,248,0.10);
+  border:1px solid var(--panel-border);
+}
+.module-pill{
+  font-size:12px;
+  font-weight:600;
+  padding:4px 12px;
+  border-radius:6px;
+  background:rgba(56,189,248,0.16);
+  border:1px solid rgba(56,189,248,0.34);
+  color:var(--accent);
+}
+.quality-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:600;
+  background:rgba(16,185,129,0.14);
+  border:1px solid rgba(16,185,129,0.36);
+  color:var(--ok);
+}
+.quality-chip.warn{background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.42);color:var(--warn)}
+.quality-chip.offline{background:rgba(100,116,139,0.18);border-color:rgba(100,116,139,0.45);color:var(--offline)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;flex-shrink:0}
+.dot.pulse{animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.3)}}
+
+.top-actions{display:flex;align-items:center;gap:10px}
+.scenario-switcher{
+  display:flex;
+  align-items:center;
+  background:rgba(125,165,205,0.10);
+  border:1px solid var(--panel-border);
+  border-radius:6px;
+  padding:2px;
+  gap:2px;
+}
+.sc-btn{
+  padding:4px 10px;
+  border-radius:4px;
+  font-size:12px;
+  color:var(--text-sub);
+  transition:all .16s ease;
+}
+.sc-btn:hover{color:var(--text-main)}
+.sc-btn.active{background:var(--accent-strong);color:#fff;font-weight:600}
+
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  height:30px;
+  padding:0 10px;
+  border-radius:6px;
+  background:rgba(125,165,205,0.10);
+  border:1px solid var(--panel-border);
+}
+.search-box input{width:132px;font-size:12px;color:var(--text-main)}
+.search-box input::placeholder{color:var(--text-dim)}
+
+.icon-btn{
+  position:relative;
+  height:30px;
+  min-width:30px;
+  padding:0 8px;
+  border-radius:6px;
+  border:1px solid var(--panel-border);
+  background:rgba(125,165,205,0.08);
+  color:var(--text-sub);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:12px;
+  transition:all .16s ease;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--text-main)}
+.icon-btn.active{background:rgba(56,189,248,0.18);border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9}
+.badge-count{
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  min-width:16px;
+  height:16px;
+  padding:0 4px;
+  border-radius:999px;
+  background:var(--alarm);
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  display:grid;
+  place-items:center;
+}
+
+/* 二级工艺工段栏 */
+.subbar{
+  position:relative;
+  z-index:32;
+  height:42px;
+  padding:0 18px;
+  background:var(--subbar-bg);
+  border-bottom:1px solid var(--panel-border);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.stage-tabs{display:flex;align-items:center;gap:6px;height:100%}
+.stage-tab{
+  position:relative;
+  height:100%;
+  padding:0 12px;
+  font-size:13px;
+  color:var(--text-sub);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  transition:color .16s ease;
+}
+.stage-tab:hover{color:var(--text-main)}
+.stage-tab.active{color:var(--accent);font-weight:600}
+.stage-tab.active::after{
+  content:"";
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:0;
+  height:2px;
+  background:var(--accent);
+  border-radius:2px 2px 0 0;
+  box-shadow:0 0 8px var(--accent);
+}
+.collapse-btn{
+  height:28px;
+  padding:0 12px;
+  border-radius:6px;
+  border:1px solid var(--panel-border);
+  background:rgba(125,165,205,0.10);
+  color:var(--text-sub);
+  font-size:12px;
+  transition:all .16s ease;
+}
+.collapse-btn:hover{border-color:var(--accent);color:var(--text-main)}
+
+/* 3D 视口舞台 */
+.stage-viewport{
+  position:relative;
+  width:1856px;
+  height:986px;
+  overflow:hidden;
+}
+#canvas-container{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+}
+#canvas-container canvas{display:block;width:100%;height:100%}
+
+/* 3D 标注层 */
+.label-layer{
+  position:absolute;
+  inset:0;
+  z-index:8;
+  pointer-events:none;
+  overflow:hidden;
+}
+.pin-3d{
+  position:absolute;
+  transform:translate(-50%,-100%);
+  pointer-events:auto;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:opacity .18s ease;
+}
+.pin-card{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:6px;
+  background:var(--label-bg);
+  border:1px solid var(--label-border);
+  color:var(--label-text);
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,0.34);
+  backdrop-filter:blur(6px);
+  transition:all .16s ease;
+}
+.pin-3d:hover .pin-card,.pin-3d.selected .pin-card{
+  border-color:var(--accent);
+  box-shadow:0 0 16px rgba(56,189,248,0.45);
+  transform:translateY(-2px);
+}
+.pin-stem{
+  width:1px;
+  height:16px;
+  background:linear-gradient(180deg,var(--label-border),rgba(56,189,248,0.18));
+}
+.pin-anchor{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+}
+.pin-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pin-dot.ok{background:var(--ok)}
+.pin-dot.warn{background:var(--warn)}
+.pin-dot.alarm{background:var(--alarm)}
+.pin-dot.offline{background:var(--offline)}
+.pin-val{font-size:11px;font-weight:500;color:var(--accent);margin-left:2px}
+
+/* 顶部居中视角工具条 */
+.view-toolbar{
+  position:absolute;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  border-radius:8px;
+  background:var(--panel-bg);
+  border:1px solid var(--panel-border);
+  backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-card);
+}
+.view-btn{
+  padding:5px 12px;
+  border-radius:6px;
+  font-size:12px;
+  color:var(--text-sub);
+  white-space:nowrap;
+  transition:all .16s ease;
+}
+.view-btn:hover{color:var(--text-main);background:rgba(125,165,205,0.12)}
+.view-btn.active{background:rgba(56,189,248,0.22);color:var(--accent);font-weight:600;border:1px solid rgba(56,189,248,0.38)}
+
+/* 底部居中 6 色管线图例条 */
+.pipe-legend{
+  position:absolute;
+  left:50%;
+  bottom:96px;
+  transform:translateX(-50%);
+  z-index:18;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px;
+  border-radius:8px;
+  background:var(--panel-bg);
+  border:1px solid var(--panel-border);
+  backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-card);
+}
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:var(--text-sub);
+  padding:2px 6px;
+  border-radius:4px;
+  cursor:pointer;
+  transition:all .16s ease;
+}
+.legend-item:hover{color:var(--text-main);background:rgba(125,165,205,0.12)}
+.legend-item.active{color:var(--text-main);background:rgba(56,189,248,0.20);outline:1px solid rgba(56,189,248,0.45)}
+.legend-line{width:14px;height:3px;border-radius:2px}
+
+/* 左右悬浮数据卡片 */
+.hud-panel{
+  position:absolute;
+  top:14px;
+  bottom:96px;
+  width:296px;
+  z-index:22;
+  background:var(--panel-bg);
+  border:1px solid var(--panel-border);
+  border-radius:10px;
+  backdrop-filter:blur(12px);
+  box-shadow:var(--shadow-card);
+  display:flex;
+  flex-direction:column;
+  padding:14px 16px;
+  overflow:hidden;
+  transition:transform .24s ease,opacity .22s ease;
+}
+.hud-left{left:16px}
+.hud-right{right:16px}
+.hud-panel.collapsed-left{transform:translateX(-330px);opacity:0;pointer-events:none}
+.hud-panel.collapsed-right{transform:translateX(330px);opacity:0;pointer-events:none}
+
+.sec-block{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-title{font-size:15px;font-weight:700;color:var(--text-main);display:flex;align-items:center;gap:6px}
+.sec-unit{font-size:11px;color:var(--text-dim)}
+
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.flow-box{
+  padding:8px 10px;
+  border-radius:7px;
+  background:rgba(125,165,205,0.08);
+  border:1px solid var(--divider);
+}
+.flow-label{font-size:11px;color:var(--text-sub);margin-bottom:4px}
+.flow-val{font-size:21px;font-weight:700;color:var(--accent);line-height:1.1}
+.flow-val.out{color:var(--ok)}
+.chart-box{width:100%;height:112px}
+
+.series-toggle{
+  display:inline-flex;
+  background:rgba(125,165,205,0.12);
+  border:1px solid var(--panel-border);
+  border-radius:5px;
+  padding:2px;
+  gap:2px;
+}
+.series-toggle button{
+  padding:2px 8px;
+  font-size:11px;
+  border-radius:4px;
+  color:var(--text-sub);
+}
+.series-toggle button.active{background:var(--accent-strong);color:#fff;font-weight:600}
+
+.metric-list{display:flex;flex-direction:column;gap:7px}
+.metric-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 10px;
+  border-radius:6px;
+  background:rgba(125,165,205,0.07);
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.metric-row:hover{border-color:var(--panel-border-strong);background:rgba(56,189,248,0.10)}
+.metric-name{font-size:13px;color:var(--text-main);display:flex;align-items:baseline;gap:5px}
+.metric-name small{font-size:11px;color:var(--text-dim)}
+.metric-val{font-size:15px;font-weight:700;color:var(--text-main);display:flex;align-items:center;gap:6px}
+.metric-val .chev{font-size:11px;color:var(--text-dim)}
+.metric-val.warn{color:var(--warn)}
+.metric-val.alarm{color:var(--alarm)}
+
+.equip-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 10px;
+  border-radius:6px;
+  background:rgba(125,165,205,0.07);
+  margin-bottom:6px;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.equip-row:last-child{margin-bottom:0}
+.equip-row:hover{background:rgba(56,189,248,0.12)}
+.equip-ratio{font-size:14px;font-weight:700;color:var(--ok)}
+.equip-ratio span{color:var(--text-dim);font-weight:500}
+
+/* 右侧出水水质表 */
+.compare-btn{
+  padding:3px 9px;
+  border-radius:5px;
+  font-size:11px;
+  border:1px solid var(--panel-border);
+  background:rgba(56,189,248,0.12);
+  color:var(--accent);
+  transition:all .15s ease;
+}
+.compare-btn.active{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
+.wq-table{width:100%;border-collapse:collapse;margin-top:4px}
+.wq-table th{
+  font-size:11px;
+  font-weight:500;
+  color:var(--text-dim);
+  text-align:right;
+  padding:6px 4px 8px;
+  border-bottom:1px solid var(--divider);
+}
+.wq-table th:first-child{text-align:left}
+.wq-table td{
+  padding:11px 4px;
+  font-size:13px;
+  text-align:right;
+  border-bottom:1px solid var(--divider);
+}
+.wq-table td:first-child{text-align:left}
+.wq-name{font-weight:600;color:var(--text-main);display:block;line-height:1.2}
+.wq-unit{font-size:10px;color:var(--text-dim)}
+.wq-out{font-size:15px;font-weight:700;color:var(--ok)}
+.wq-out.warn{color:var(--warn)}
+.wq-out.alarm{color:var(--alarm)}
+.wq-out.offline{color:var(--offline)}
+.wq-in{font-size:12px;color:var(--text-sub)}
+.wq-limit{font-size:12px;color:var(--text-dim)}
+
+.wq-summary{
+  margin-top:12px;
+  padding:10px;
+  border-radius:8px;
+  background:rgba(16,185,129,0.10);
+  border:1px solid rgba(16,185,129,0.28);
+  font-size:12px;
+  line-height:1.5;
+  color:var(--text-sub);
+}
+.wq-summary.warn{background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.34)}
+.wq-summary strong{color:var(--text-main)}
+
+.panel-foot{
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--divider);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--text-dim);
+}
+.link-btn{color:var(--accent);font-size:12px;font-weight:600}
+.link-btn:hover{text-decoration:underline}
+
+/* 底部 8 工段快捷卡片栏 */
+.bottom-dock{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:14px;
+  height:70px;
+  z-index:24;
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:10px;
+}
+.dock-card{
+  position:relative;
+  padding:10px 12px;
+  border-radius:8px;
+  background:var(--card-item-bg);
+  border:1px solid var(--panel-border);
+  backdrop-filter:blur(10px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:left;
+  transition:all .18s ease;
+  box-shadow:var(--shadow-card);
+}
+.dock-card:hover{background:var(--card-item-hover);border-color:var(--accent);transform:translateY(-2px)}
+.dock-card.active{
+  border-color:var(--accent);
+  background:rgba(14,165,233,0.18);
+  box-shadow:0 0 18px rgba(56,189,248,0.28);
+}
+.dock-top{display:flex;align-items:center;justify-content:space-between}
+.dock-title{font-size:13px;font-weight:600;color:var(--text-main);white-space:nowrap}
+.dock-arrow{font-size:12px;color:var(--text-dim)}
+.dock-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-status.ok{color:var(--ok)}
+.dock-status.warn{color:var(--warn)}
+.dock-status.alarm{color:var(--alarm)}
+.dock-status.offline{color:var(--offline)}
+
+/* 工段详情浮动卡片 */
+.inspector-card{
+  position:absolute;
+  left:328px;
+  top:64px;
+  width:340px;
+  z-index:28;
+  background:var(--panel-bg-solid);
+  border:1px solid var(--panel-border-strong);
+  border-radius:10px;
+  padding:14px 16px;
+  box-shadow:0 18px 46px rgba(0,0,0,0.52);
+}
+.inspector-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--divider)}
+.inspector-head h3{font-size:15px;font-weight:700;color:var(--text-main)}
+.close-x{width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:var(--text-sub);background:rgba(125,165,205,0.12)}
+.close-x:hover{color:var(--text-main);background:rgba(239,68,68,0.22)}
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ins-cell{padding:8px;border-radius:6px;background:rgba(125,165,205,0.08);border:1px solid var(--divider)}
+.ins-cell label{display:block;font-size:11px;color:var(--text-dim);margin-bottom:3px}
+.ins-cell strong{font-size:15px;color:var(--accent)}
+.ins-desc{font-size:12px;color:var(--text-sub);line-height:1.5;margin-bottom:10px}
+.ins-devs{display:flex;flex-direction:column;gap:5px}
+.ins-dev-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:5px 8px;border-radius:5px;background:rgba(125,165,205,0.06)}
+
+/* 弹窗 / 抽屉（告警中心、数据目录、主导航模块概览） */
+.modal-mask{
+  position:absolute;
+  inset:0;
+  z-index:50;
+  background:rgba(4,10,18,0.58);
+  backdrop-filter:blur(4px);
+  display:grid;
+  place-items:center;
+}
+.modal-box{
+  width:640px;
+  max-height:760px;
+  background:var(--panel-bg-solid);
+  border:1px solid var(--panel-border-strong);
+  border-radius:12px;
+  padding:18px 20px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.65);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.modal-list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto}
+.alarm-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 12px;
+  border-radius:8px;
+  background:rgba(125,165,205,0.08);
+  border-left:3px solid var(--warn);
+}
+.alarm-item.alarm{border-left-color:var(--alarm)}
+.alarm-item.ok{border-left-color:var(--ok)}
+.ack-btn{padding:4px 10px;border-radius:5px;background:rgba(56,189,248,0.18);color:var(--accent);font-size:11px;font-weight:600}
+.ack-btn:hover{background:var(--accent-strong);color:#fff}
+
+/* 沉浸全屏退出按钮 */
+.exit-fs-btn{
+  position:absolute;
+  top:16px;
+  right:18px;
+  z-index:45;
+  padding:7px 14px;
+  border-radius:8px;
+  background:rgba(12,24,38,0.88);
+  border:1px solid var(--accent);
+  color:#fff;
+  font-size:12px;
+  font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,0.45);
+}
+</style>
+</head>
+<body>
+<div id="screen" :class="{'theme-light': theme === 'light'}" v-cloak>
+  <!-- 左侧主导航栏 -->
+  <aside class="side-rail" v-show="!immersive">
+    <div class="rail-avatar" title="值班工艺工程师">工</div>
+    <nav class="rail-nav" aria-label="主功能导航">
+      <button v-for="item in railItems" :key="item.id"
+              class="rail-btn" :class="{active: activeRail === item.id}"
+              @click="selectRail(item.id)">
+        <svg viewBox="0 0 24 24"><path :d="item.icon"/></svg>
+        <span>{{ item.label }}</span>
+      </button>
+    </nav>
+    <div class="rail-footer">二期<br>31#</div>
+  </aside>
+
+  <!-- 右侧主工作区 -->
+  <div class="workspace" :style="immersive ? 'grid-column:1 / span 2;width:1920px' : ''">
+    <!-- 顶部通栏 -->
+    <header class="topbar" v-show="!immersive">
+      <div class="brand-group">
+        <span class="plant-title">污水处理厂</span>
+        <span class="phase-tag">二期</span>
+        <span class="module-pill">工艺控制</span>
+        <span class="quality-chip" :class="qualityClass">
+          <span class="dot" :class="{pulse: scenarioKey !== 'offline'}"></span>
+          <span>数据质量: {{ dataQualityText }}</span>
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <div class="scenario-switcher" role="group" aria-label="工况模式切换">
+          <button v-for="sc in scenarios" :key="sc.key"
+                  class="sc-btn" :class="{active: scenarioKey === sc.key}"
+                  @click="setScenario(sc.key)">{{ sc.label }}</button>
+        </div>
+
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input v-model.trim="searchQuery" @keydown.enter="locateBySearch" placeholder="定位构筑物/工段…">
+        </div>
+
+        <button class="icon-btn" :class="{active: showLabels}" @click="toggleLabels" title="切换3D标注">
+          <span>标</span>
+        </button>
+
+        <button class="icon-btn" @click="activeModal = 'alarms'" title="告警中心">
+          <svg viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0"/></svg>
+          <span class="badge-count" v-if="unackedAlarmCount > 0">{{ unackedAlarmCount }}</span>
+        </button>
+
+        <button class="icon-btn" @click="toggleTheme" title="切换日夜主题">
+          <svg v-if="theme === 'dark'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg v-else viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          <span>{{ theme === 'dark' ? '夜景' : '浅色' }}</span>
+        </button>
+
+        <button class="icon-btn" @click="immersive = true" title="仅显示三维场景">
+          <span>全屏</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 二级工艺工段导航 -->
+    <div class="subbar" v-show="!immersive">
+      <div class="stage-tabs" role="tablist">
+        <button class="stage-tab" :class="{active: activeStageId === 'overview'}"
+                @click="focusStage('overview')">全厂总览</button>
+        <button v-for="st in stages" :key="st.id"
+                class="stage-tab" :class="{active: activeStageId === st.id}"
+                @click="focusStage(st.id)">{{ st.name }}</button>
+      </div>
+      <button class="collapse-btn" @click="panelsCollapsed = !panelsCollapsed">
+        {{ panelsCollapsed ? '展开面板' : '收起面板' }}
+      </button>
+    </div>
+
+    <!-- 3D 舞台区 -->
+    <main class="stage-viewport" :style="immersive ? 'height:1080px;width:1920px' : ''">
+      <div id="canvas-container"
+           :data-scene-ready="sceneReady ? 'ready' : 'loading'"
+           :data-theme="theme"
+           :data-scenario="scenarioKey"
+           :data-view="cameraPreset"
+           :data-xray="xrayMode ? 'on' : 'off'"></div>
+
+      <!-- 3D 构筑物屏幕投影标注 -->
+      <div class="label-layer" v-show="showLabels">
+        <div v-for="pin in screenPins" :key="pin.id"
+             class="pin-3d" :class="{selected: selectedUnitId === pin.id}"
+             v-show="pin.visible"
+             :style="{left: pin.x + 'px', top: pin.y + 'px'}"
+             @click="selectUnit(pin.id)">
+          <div class="pin-card">
+            <span class="pin-dot" :class="pin.status"></span>
+            <span>{{ pin.name }}</span>
+            <span class="pin-val num" v-if="pin.metric">{{ pin.metric }}</span>
+          </div>
+          <div class="pin-stem"></div>
+          <div class="pin-anchor"></div>
+        </div>
+      </div>
+
+      <!-- 顶部居中视角控制条 -->
+      <div class="view-toolbar">
+        <button class="view-btn" :class="{active: cameraPreset === 'iso'}" @click="setCameraPreset('iso')">45° 轴测</button>
+        <button class="view-btn" :class="{active: cameraPreset === 'top'}" @click="setCameraPreset('top')">顶视</button>
+        <button class="view-btn" :class="{active: cameraPreset === 'side'}" @click="setCameraPreset('side')">侧视</button>
+        <button class="view-btn" @click="resetView">复位视角</button>
+        <button class="view-btn" :class="{active: xrayMode}" @click="toggleXray">构筑物透视</button>
+        <button class="view-btn" :class="{active: !showLabels}" @click="toggleLabels">{{ showLabels ? '隐藏标注' : '显示标注' }}</button>
+      </div>
+
+      <!-- 左侧悬浮面板：进出水量 / 关键工况 / 关键设备 -->
+      <section class="hud-panel hud-left" v-show="!immersive" :class="{'collapsed-left': panelsCollapsed}">
+        <div class="sec-block">
+          <div class="sec-head">
+            <span class="sec-title">进出水量</span>
+            <span class="sec-unit">m³/h</span>
+          </div>
+          <div class="flow-grid">
+            <div class="flow-box">
+              <div class="flow-label">进水流量</div>
+              <div class="flow-val num">{{ fmtVal(live.inflow, 0) }}</div>
+            </div>
+            <div class="flow-box">
+              <div class="flow-label">出水流量</div>
+              <div class="flow-val out num">{{ fmtVal(live.outflow, 0) }}</div>
+            </div>
+          </div>
+          <div class="sec-head" style="margin-bottom:4px">
+            <span class="sec-unit">近 24 小时</span>
+            <span class="sec-unit">日累计 {{ fmtVal(live.dailyTotal, 0) }} m³</span>
+          </div>
+          <div id="flowTrendChart" class="chart-box"></div>
+        </div>
+
+        <div class="sec-block">
+          <div class="sec-head">
+            <span class="sec-title">关键工况</span>
+            <div class="series-toggle">
+              <button :class="{active: bioSeries === '1#'}" @click="bioSeries = '1#'">1#</button>
+              <button :class="{active: bioSeries === '2#'}" @click="bioSeries = '2#'">2#</button>
+            </div>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row" @click="focusStage(bioSeries === '1#' ? 'bio1' : 'bio2')">
+              <span class="metric-name">DO <small>mg/L</small></span>
+              <span class="metric-val num" :class="currentBio.doStatus">{{ fmtVal(currentBio.do, 2) }} <span class="chev">›</span></span>
+            </div>
+            <div class="metric-row" @click="focusStage(bioSeries === '1#' ? 'bio1' : 'bio2')">
+              <span class="metric-name">ORP <small>mV</small></span>
+              <span class="metric-val num">{{ fmtVal(currentBio.orp, 0) }} <span class="chev">›</span></span>
+            </div>
+            <div class="metric-row" @click="focusStage(bioSeries === '1#' ? 'bio1' : 'bio2')">
+              <span class="metric-name">MLSS <small>mg/L</small></span>
+              <span class="metric-val num">{{ fmtVal(currentBio.mlss, 0) }} <span class="chev">›</span></span>
+            </div>
+            <div class="metric-row" @click="focusStage('pretreat')">
+              <span class="metric-name">调节池液位 <small>m</small></span>
+              <span class="metric-val num" :class="live.levelStatus">{{ fmtVal(live.regLevel, 2) }} <span class="chev">›</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-block">
+          <div class="sec-head">
+            <span class="sec-title">关键设备</span>
+            <span class="sec-unit">运行 / 登记</span>
+          </div>
+          <div class="equip-row" @click="selectUnit('pretreat')">
+            <span>提升泵</span>
+            <span class="equip-ratio num">{{ live.pumpsRun }} <span>/ 3</span></span>
+          </div>
+          <div class="equip-row" @click="selectUnit('blower')">
+            <span>鼓风机</span>
+            <span class="equip-ratio num">{{ live.blowersRun }} <span>/ 3</span></span>
+          </div>
+          <div class="equip-row" @click="selectUnit('sec')">
+            <span>回流泵</span>
+            <span class="equip-ratio num">{{ live.recycleRun }} <span>/ 8</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧悬浮面板：出水水质关注 + 进出水对照 -->
+      <section class="hud-panel hud-right" v-show="!immersive" :class="{'collapsed-right': panelsCollapsed}">
+        <div class="sec-head">
+          <span class="sec-title">出水水质 <small style="font-weight:500;color:var(--text-sub);font-size:12px">关注</small></span>
+          <button class="compare-btn" :class="{active: showInOutCompare}" @click="showInOutCompare = !showInOutCompare">
+            {{ showInOutCompare ? '仅看出水' : '进出水对照' }}
+          </button>
+        </div>
+
+        <table class="wq-table">
+          <thead>
+            <tr>
+              <th>指标</th>
+              <th v-if="showInOutCompare">进水</th>
+              <th>出水</th>
+              <th>配置限值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in waterQualityRows" :key="row.key">
+              <td>
+                <span class="wq-name">{{ row.name }}</span>
+                <span class="wq-unit">{{ row.unit }}</span>
+              </td>
+              <td v-if="showInOutCompare" class="wq-in num">{{ fmtVal(row.inlet, row.digits) }}</td>
+              <td class="wq-out num" :class="row.status">{{ fmtVal(row.outlet, row.digits) }}</td>
+              <td class="wq-limit num">{{ row.limit }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="wq-summary" :class="{warn: scenarioKey === 'warning' || scenarioKey === 'storm'}">
+          <strong>当前运行评价：</strong>{{ scenarioSummary }}
+        </div>
+
+        <div class="panel-foot">
+          <span>更新时间 {{ timestamp }}</span>
+          <button class="link-btn" @click="activeModal = 'catalog'">数据目录 ›</button>
+        </div>
+      </section>
+
+      <!-- 工段/构筑物详情浮窗 -->
+      <div class="inspector-card" v-if="selectedUnit" role="dialog" aria-label="构筑物工段详情">
+        <div class="inspector-head">
+          <h3>{{ selectedUnit.name }}</h3>
+          <button class="close-x" @click="selectedUnitId = null" title="关闭">✕</button>
+        </div>
+        <p class="ins-desc">{{ selectedUnit.desc }}</p>
+        <div class="ins-grid">
+          <div class="ins-cell" v-for="kpi in selectedUnit.kpis" :key="kpi.label">
+            <label>{{ kpi.label }}</label>
+            <strong class="num">{{ scenarioKey === 'offline' ? '--' : kpi.value }}</strong>
+          </div>
+        </div>
+        <div class="ins-devs">
+          <div class="ins-dev-row" v-for="dev in selectedUnit.devices" :key="dev.name">
+            <span>{{ dev.name }}</span>
+            <span :style="{color: scenarioKey === 'offline' ? 'var(--offline)' : (dev.warn ? 'var(--warn)' : 'var(--ok)')}">
+              ● {{ scenarioKey === 'offline' ? '离线待确认' : dev.state }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部居中 6 色工艺管线图例 -->
+      <div class="pipe-legend" v-show="!immersive">
+        <button v-for="lg in pipeLegends" :key="lg.key"
+                class="legend-item" :class="{active: activePipeType === lg.key}"
+                @click="togglePipeFilter(lg.key)">
+          <span class="legend-line" :style="{background: lg.color}"></span>
+          <span>{{ lg.label }}</span>
+        </button>
+      </div>
+
+      <!-- 底部 8 工段快捷卡片 -->
+      <footer class="bottom-dock" v-show="!immersive">
+        <button v-for="st in stages" :key="st.id"
+                class="dock-card" :class="{active: activeStageId === st.id}"
+                @click="focusStage(st.id)">
+          <div class="dock-top">
+            <span class="dock-title">{{ st.name }}</span>
+            <span class="dock-arrow">↗</span>
+          </div>
+          <div class="dock-status" :class="stageStatus(st).cls">
+            <span class="dot"></span>
+            <span>{{ stageStatus(st).text }}</span>
+          </div>
+        </button>
+      </footer>
+
+      <!-- 沉浸模式退出按钮 -->
+      <button class="exit-fs-btn" v-if="immersive" @click="immersive = false">退出全屏 (Esc)</button>
+
+      <!-- 通用弹窗：告警中心 / 数据目录 / 左侧导航概览 -->
+      <div class="modal-mask" v-if="activeModal" @click.self="activeModal = null">
+        <div class="modal-box" role="dialog">
+          <div class="inspector-head" style="margin-bottom:0">
+            <h3>{{ modalTitle }}</h3>
+            <button class="close-x" @click="activeModal = null">✕</button>
+          </div>
+
+          <template v-if="activeModal === 'alarms'">
+            <div class="modal-list">
+              <div v-for="al in alarms" :key="al.id" class="alarm-item" :class="al.level">
+                <div>
+                  <div style="font-size:13px;font-weight:600;margin-bottom:3px">{{ al.title }}</div>
+                  <div style="font-size:11px;color:var(--text-dim)">{{ al.unit }} · {{ al.time }} · {{ al.detail }}</div>
+                </div>
+                <button class="ack-btn" v-if="!al.acked" @click="al.acked = true">确认</button>
+                <span v-else style="font-size:11px;color:var(--ok)">已确认</span>
+              </div>
+            </div>
+          </template>
+
+          <template v-else-if="activeModal === 'catalog'">
+            <p class="ins-desc" style="margin-bottom:0">本页面当前采用离线可复现模拟数据源（演示模式），已按标准工艺点表预留 PLC / SCADA 实时接口映射：</p>
+            <div class="modal-list">
+              <div class="ins-dev-row" v-for="tag in dataCatalog" :key="tag.code">
+                <span><strong>{{ tag.code }}</strong> · {{ tag.name }}</span>
+                <span class="num" style="color:var(--accent)">{{ tag.range }}</span>
+              </div>
+            </div>
+          </template>
+
+          <template v-else>
+            <p class="ins-desc">{{ railNotice }}</p>
+            <div style="display:flex;justify-content:flex-end">
+              <button class="ack-btn" @click="activeRail = 'control'; activeModal = null">返回工艺控制总览</button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const { createApp, ref, reactive, computed, onMounted, onBeforeUnmount, nextTick } = Vue;
+
+  function safeInit(id) {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    try {
+      const existing = echarts.getInstanceByDom(el);
+      if (existing) existing.dispose();
+      return echarts.init(el);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyScale() {
+    try {
+      const el = document.getElementById('screen');
+      if (!el) return;
+      const sx = window.innerWidth / 1920;
+      const sy = window.innerHeight / 1080;
+      const s = Math.min(sx, sy);
+      el.style.transform = 'translate(-50%, -50%) scale(' + s.toFixed(4) + ')';
+    } catch (e) {}
+  }
+
+  const PIPE_TYPES = [
+    { key: 'raw', label: '原污水', color: '#e67e22', hex: 0xe67e22 },
+    { key: 'process', label: '工艺水/混合液', color: '#22d3ee', hex: 0x22d3ee },
+    { key: 'effluent', label: '澄清液/出水', color: '#38bdf8', hex: 0x38bdf8 },
+    { key: 'sludge', label: '污泥/回流', color: '#b4783c', hex: 0xb4783c },
+    { key: 'air', label: '曝气空气', color: '#facc15', hex: 0xfacc15 },
+    { key: 'chem', label: '药剂', color: '#a78bfa', hex: 0xa78bfa }
+  ];
+
+  const STAGES = [
+    { id: 'pretreat', name: '进水预处理', unitId: 'pretreat', cam: { pos: [34, 24, 34], target: [26, 2, -6] } },
+    { id: 'bio1', name: '1# 生化系列', unitId: 'bio1', cam: { pos: [4, 26, 30], target: [-2, 2, -4] } },
+    { id: 'bio2', name: '2# 生化系列', unitId: 'bio2', cam: { pos: [4, 26, 22], target: [-2, 2, -13] } },
+    { id: 'sec', name: '二沉池', unitId: 'sec', cam: { pos: [-26, 25, 28], target: [-22, 2, -8] } },
+    { id: 'hc1', name: '1# 高沉', unitId: 'hc1', cam: { pos: [-12, 22, 34], target: [-16, 2, 6] } },
+    { id: 'hc2', name: '2# 高沉', unitId: 'hc2', cam: { pos: [-24, 22, 34], target: [-25, 2, 6] } },
+    { id: 'uv', name: '紫外与排放', unitId: 'uv', cam: { pos: [-20, 22, 42], target: [-20, 1, 16] } },
+    { id: 'sludge', name: '储泥与脱水', unitId: 'sludge', cam: { pos: [30, 23, 36], target: [24, 2, 7] } }
+  ];
+
+  const UNITS_META = {
+    pretreat: {
+      id: 'pretreat', name: '进水调节池及预处理', anchor: [32, 6.2, -9], stageId: 'pretreat',
+      desc: '含粗细格栅、曝气沉砂池与均质调节池，承担厂外原污水截渣、除砂与水量水质均衡任务。',
+      kpis: [{ label: '瞬时进水', value: '1,685 m³/h' }, { label: '调节池液位', value: '4.28 m' }, { label: '格栅压差', value: '0.14 m' }, { label: '提升泵频率', value: '44.5 Hz' }],
+      devices: [{ name: '1# 进水提升泵 (P-101)', state: '运行 · 44.5 Hz' }, { name: '2# 进水提升泵 (P-102)', state: '运行 · 44.0 Hz' }, { name: '3# 进水提升泵 (P-103)', state: '热备待机' }]
+    },
+    odor: {
+      id: 'odor', name: '除臭装置', anchor: [34, 5.2, -2], stageId: 'pretreat',
+      desc: '生物滤池除臭系统，收集预处理段及污泥区臭气，稳定达标排放。',
+      kpis: [{ label: '处理风量', value: '28,500 m³/h' }, { label: '出口 H₂S', value: '0.02 mg/m³' }, { label: '循环喷淋', value: '自动间歇' }, { label: '滤层压损', value: '620 Pa' }],
+      devices: [{ name: '1# 除臭引风机', state: '运行 · 48 Hz' }, { name: '喷淋循环泵', state: '运行正常' }]
+    },
+    bio1: {
+      id: 'bio1', name: '1# 生化系列', anchor: [-2, 6.0, -4], stageId: 'bio1',
+      desc: '多段改良 A²/O 生化反应池（1# 线），配备精确曝气调节阀与内回流系统，高效脱氮除磷。',
+      kpis: [{ label: '好氧段 DO', value: '2.38 mg/L' }, { label: '缺氧段 ORP', value: '-142 mV' }, { label: '污泥浓度 MLSS', value: '3,860 mg/L' }, { label: '内回流比', value: '220 %' }],
+      devices: [{ name: '1# 推流搅拌器组', state: '6/6 运行' }, { name: '1# 精确曝气电动阀', state: '开度 64%' }, { name: '1# 混合液回流泵', state: '3/4 运行' }]
+    },
+    bio2: {
+      id: 'bio2', name: '2# 生化系列', anchor: [-2, 6.0, -13.5], stageId: 'bio2',
+      desc: '多段改良 A²/O 生化反应池（2# 线），与 1# 线并联均衡配水运行。',
+      kpis: [{ label: '好氧段 DO', value: '2.46 mg/L' }, { label: '缺氧段 ORP', value: '-136 mV' }, { label: '污泥浓度 MLSS', value: '3,910 mg/L' }, { label: '内回流比', value: '215 %' }],
+      devices: [{ name: '2# 推流搅拌器组', state: '6/6 运行' }, { name: '2# 精确曝气电动阀', state: '开度 62%' }, { name: '2# 混合液回流泵', state: '3/4 运行' }]
+    },
+    sec: {
+      id: 'sec', name: '二沉池', anchor: [-23, 6.0, -8.5], stageId: 'sec',
+      desc: '泥水分离核心构筑物，配备双跨桁车刮吸泥机，实现上清液溢流与活性污泥回流。',
+      kpis: [{ label: '表面负荷', value: '0.86 m³/(m²·h)' }, { label: '泥位高度', value: '1.18 m' }, { label: '外回流比', value: '75 %' }, { label: '出水浊度', value: '4.2 NTU' }],
+      devices: [{ name: '1# 桁车刮泥机', state: '往复运行' }, { name: '2# 桁车刮泥机', state: '往复运行' }, { name: '外回流污泥泵组', state: '2/3 运行' }]
+    },
+    wastewater: {
+      id: 'wastewater', name: '厂内废水池', anchor: [13, 5.2, -13], stageId: 'pretreat',
+      desc: '接纳反冲洗废水、滤液及厂区回用水，定量泵送回流至预处理前端。',
+      kpis: [{ label: '池体液位', value: '2.65 m' }, { label: '回流流量', value: '92 m³/h' }],
+      devices: [{ name: '废水回流泵', state: '1/2 运行' }]
+    },
+    hc1: {
+      id: 'hc1', name: '1# 高沉', anchor: [-16, 6.2, 6.5], stageId: 'hc1',
+      desc: '1# 高密度混凝沉淀池，强化除磷与悬浮物深度去除。',
+      kpis: [{ label: '出水 TP', value: '0.18 mg/L' }, { label: '出水 SS', value: '4.8 mg/L' }, { label: 'PAC 投加', value: '24.5 mg/L' }, { label: '污泥回流', value: '运行中' }],
+      devices: [{ name: '快速混合搅拌机', state: '运行 · 125 rpm' }, { name: '絮凝搅拌机', state: '运行 · 38 rpm' }]
+    },
+    hc2: {
+      id: 'hc2', name: '2# 高沉', anchor: [-25, 6.2, 6.5], stageId: 'hc2',
+      desc: '2# 高密度混凝沉淀池，与 1# 高沉并联运行，保障深度处理余量。',
+      kpis: [{ label: '出水 TP', value: '0.19 mg/L' }, { label: '出水 SS', value: '5.1 mg/L' }, { label: 'PAM 投加', value: '0.85 mg/L' }, { label: '刮泥机扭矩', value: '28 %' }],
+      devices: [{ name: '2# 絮凝搅拌机', state: '运行 · 36 rpm' }, { name: '2# 剩余污泥泵', state: '间歇运行' }]
+    },
+    uv: {
+      id: 'uv', name: '紫外消毒及计量', anchor: [-20, 5.5, 13.5], stageId: 'uv',
+      desc: '明渠式模块化紫外线消毒系统与超声波巴氏计量槽，确保尾水卫生学指标稳定达标。',
+      kpis: [{ label: '紫外透光率', value: '74.6 %' }, { label: '辐射剂量', value: '36.2 mJ/cm²' }, { label: '瞬时出水', value: '1,642 m³/h' }, { label: '灯管投运', value: '3/4 模块' }],
+      devices: [{ name: 'UV 模块 A/B/C', state: '稳定运行' }, { name: '自动清洗套管', state: '待命' }]
+    },
+    outfall: {
+      id: 'outfall', name: '清溪河生态排口', anchor: [-27, 4.2, 23.5], stageId: 'uv',
+      desc: '二期达标尾水生态排放口，配套在线水质自动监测站，稳定优于一级 A 标准。',
+      kpis: [{ label: '排放水质', value: '稳定达标' }, { label: '瞬时排放', value: '1,642 m³/h' }],
+      devices: [{ name: '在线 COD/NH₃-N 仪表', state: '通信正常' }, { name: '电动排放闸门', state: '全开 100%' }]
+    },
+    blower: {
+      id: 'blower', name: '鼓风机房及配电间', anchor: [4, 7.0, 9], stageId: 'bio1',
+      desc: '集中布置磁悬浮离心鼓风机与 10kV/0.4kV 变配电室，为生化池提供恒压精准供风。',
+      kpis: [{ label: '供风总管压力', value: '62.4 kPa' }, { label: '总供风量', value: '11,420 Nm³/h' }, { label: '全厂有功功率', value: '842 kW' }, { label: '吨水电耗', value: '0.26 kWh/m³' }],
+      devices: [{ name: '1# 磁悬浮鼓风机', state: '运行 · 78% 负荷' }, { name: '2# 磁悬浮鼓风机', state: '运行 · 76% 负荷' }, { name: '3# 磁悬浮鼓风机', state: '热备待机' }]
+    },
+    dosing: {
+      id: 'dosing', name: '加药间', anchor: [-34, 6.2, 1.5], stageId: 'hc1',
+      desc: '集中配置碳源（乙酸钠）、PAC 除磷剂与 PAM 助凝剂投加计量撬装系统。',
+      kpis: [{ label: 'PAC 储罐液位', value: '74 %' }, { label: '碳源液位', value: '68 %' }, { label: 'PAM 熟化槽', value: '自动配液' }, { label: '加药联动', value: '前馈+反馈' }],
+      devices: [{ name: 'PAC 计量泵组', state: '2/3 运行' }, { name: '碳源计量泵组', state: '1/2 运行' }]
+    },
+    sludge: {
+      id: 'sludge', name: '现状污泥脱水间', anchor: [24, 6.5, 4.5], stageId: 'sludge',
+      desc: '离心浓缩脱水机房，将剩余污泥脱水至含水率 ≤ 80% 后装车外运资源化处置。',
+      kpis: [{ label: '进泥流量', value: '38.4 m³/h' }, { label: '泥饼含水率', value: '76.8 %' }, { label: '日产湿泥', value: '18.6 t/d' }, { label: '药耗比', value: '3.4 kg/tDS' }],
+      devices: [{ name: '1# 卧螺离心脱水机', state: '运行 · 2,850 rpm' }, { name: '2# 卧螺离心脱水机', state: '清洗待机' }]
+    },
+    sludgeTank: {
+      id: 'sludgeTank', name: '储泥池', anchor: [32, 5.2, 8.5], stageId: 'sludge',
+      desc: '接纳二沉池与高沉池剩余污泥，配有潜水搅拌防止板结沉淀。',
+      kpis: [{ label: '储泥液位', value: '3.12 m' }, { label: '污泥含固率', value: '1.85 %' }],
+      devices: [{ name: '储泥池搅拌器', state: '2/2 运行' }]
+    },
+    inletExt: {
+      id: 'inletExt', name: '厂外提升来水', anchor: [39, 4.8, 12.5], stageId: 'pretreat',
+      desc: '片区污水主干管来水接入井与流量计量节点。',
+      kpis: [{ label: '来水压力', value: '0.18 MPa' }, { label: '来水流量', value: '1,685 m³/h' }],
+      devices: [{ name: '进水电动总阀', state: '全开 100%' }]
+    },
+    office: {
+      id: 'office', name: '综合楼', anchor: [-42, 8.5, -9], stageId: 'overview',
+      desc: '包含中控调度中心、水质化验室及运维办公区。',
+      kpis: [{ label: '当班人员', value: '6 人' }, { label: '环境温度', value: '22.5 ℃' }],
+      devices: [{ name: '中控上位机集群', state: '在线运行' }]
+    }
+  };
+
+  const SCENARIO_PRESETS = {
+    normal: {
+      label: '稳态运行',
+      qualityText: '模拟数据 · GOOD',
+      inflow: 1685, outflow: 1642, dailyTotal: 38940, regLevel: 4.28, levelStatus: '',
+      pumpsRun: 2, blowersRun: 2, recycleRun: 6,
+      bio1: { do: 2.38, doStatus: '', orp: -142, mlss: 3860 },
+      bio2: { do: 2.46, doStatus: '', orp: -136, mlss: 3910 },
+      wq: {
+        cod: { in: 312, out: 18.6, status: '' },
+        nh3: { in: 32.4, out: 0.72, status: '' },
+        tn: { in: 44.8, out: 8.6, status: '' },
+        tp: { in: 4.12, out: 0.18, status: '' },
+        ss: { in: 196, out: 4.8, status: '' },
+        ph: { in: 7.42, out: 7.28, status: '' }
+      },
+      flow24In: [1320, 1260, 1180, 1150, 1240, 1460, 1690, 1820, 1760, 1680, 1650, 1685],
+      flow24Out: [1295, 1240, 1165, 1140, 1210, 1420, 1640, 1775, 1730, 1655, 1620, 1642],
+      summary: '全厂各工艺段运行平稳，6 项出水水质均远优于一级 A 配置限值，能耗处于经济区间。'
+    },
+    storm: {
+      label: '雨季高峰',
+      qualityText: '高负荷模拟 · GOOD',
+      inflow: 2340, outflow: 2265, dailyTotal: 52180, regLevel: 5.42, levelStatus: 'warn',
+      pumpsRun: 3, blowersRun: 3, recycleRun: 8,
+      bio1: { do: 1.92, doStatus: 'warn', orp: -118, mlss: 3420 },
+      bio2: { do: 1.98, doStatus: 'warn', orp: -112, mlss: 3480 },
+      wq: {
+        cod: { in: 228, out: 26.4, status: '' },
+        nh3: { in: 24.6, out: 1.48, status: '' },
+        tn: { in: 34.2, out: 10.9, status: '' },
+        tp: { in: 3.15, out: 0.28, status: '' },
+        ss: { in: 268, out: 7.6, status: 'warn' },
+        ph: { in: 7.18, out: 7.12, status: '' }
+      },
+      flow24In: [1480, 1450, 1520, 1680, 1950, 2180, 2360, 2420, 2390, 2350, 2320, 2340],
+      flow24Out: [1450, 1420, 1490, 1620, 1880, 2110, 2280, 2340, 2310, 2280, 2250, 2265],
+      summary: '受降雨入渗影响，进水流量增至设计峰值 118%，3 台提升泵与 3 台鼓风机已全部联动投运。'
+    },
+    warning: {
+      label: '水质预警',
+      qualityText: '模拟预警 · CHECK',
+      inflow: 1890, outflow: 1840, dailyTotal: 42360, regLevel: 4.86, levelStatus: '',
+      pumpsRun: 2, blowersRun: 3, recycleRun: 7,
+      bio1: { do: 1.35, doStatus: 'alarm', orp: -168, mlss: 4180 },
+      bio2: { do: 2.15, doStatus: '', orp: -140, mlss: 3960 },
+      wq: {
+        cod: { in: 468, out: 38.5, status: 'warn' },
+        nh3: { in: 52.8, out: 3.85, status: 'warn' },
+        tn: { in: 66.5, out: 13.8, status: 'warn' },
+        tp: { in: 6.40, out: 0.44, status: 'warn' },
+        ss: { in: 245, out: 8.4, status: 'warn' },
+        ph: { in: 7.62, out: 7.36, status: '' }
+      },
+      flow24In: [1420, 1380, 1360, 1410, 1560, 1740, 1860, 1920, 1910, 1880, 1875, 1890],
+      flow24Out: [1395, 1355, 1340, 1385, 1520, 1690, 1810, 1865, 1855, 1835, 1825, 1840],
+      summary: '上游工业来水浓度冲击，1# 生化段 DO 偏低，出水氨氮与总氮接近预警阈值，建议核查碳源与供风。'
+    },
+    offline: {
+      label: '通信离线',
+      qualityText: '通信中断 · OFFLINE',
+      inflow: null, outflow: null, dailyTotal: null, regLevel: null, levelStatus: '',
+      pumpsRun: '--', blowersRun: '--', recycleRun: '--',
+      bio1: { do: null, doStatus: '', orp: null, mlss: null },
+      bio2: { do: null, doStatus: '', orp: null, mlss: null },
+      wq: {
+        cod: { in: null, out: null, status: 'offline' },
+        nh3: { in: null, out: null, status: 'offline' },
+        tn: { in: null, out: null, status: 'offline' },
+        tp: { in: null, out: null, status: 'offline' },
+        ss: { in: null, out: null, status: 'offline' },
+        ph: { in: null, out: null, status: 'offline' }
+      },
+      flow24In: [],
+      flow24Out: [],
+      summary: '数采网关心跳超时，各工艺段实时反馈待确认；界面已冻结动态水流并置灰数值，不伪造正常读数。'
+    }
+  };
+
+  createApp({
+    setup() {
+      const theme = ref('dark');
+      const immersive = ref(false);
+      const panelsCollapsed = ref(false);
+      const showLabels = ref(true);
+      const xrayMode = ref(false);
+      const showInOutCompare = ref(false);
+      const bioSeries = ref('1#');
+      const scenarioKey = ref('normal');
+      const activeStageId = ref('overview');
+      const selectedUnitId = ref(null);
+      const cameraPreset = ref('iso');
+      const activePipeType = ref(null);
+      const activeRail = ref('control');
+      const activeModal = ref(null);
+      const searchQuery = ref('');
+      const sceneReady = ref(false);
+      const timestamp = ref('');
+
+      const railItems = [
+        { id: 'control', label: '工艺控制', icon: 'M4 6h16M4 12h10M4 18h16M18 10l2 2-2 2' },
+        { id: 'ops', label: '运行管理', icon: 'M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5' },
+        { id: 'maint', label: '运维管理', icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z' },
+        { id: 'report', label: '统计报表', icon: 'M4 20h16M7 16V9m5 7V5m5 11v-4' },
+        { id: 'process', label: '工艺管理', icon: 'M12 3v18M5 8h14M5 16h14' },
+        { id: 'docs', label: '图纸资料', icon: 'M6 2h9l5 5v15H6zM14 2v6h6' },
+        { id: 'settings', label: '平台设置', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z' }
+      ];
+
+      const scenarios = Object.keys(SCENARIO_PRESETS).map(k => ({ key: k, label: SCENARIO_PRESETS[k].label }));
+      const stages = STAGES;
+      const pipeLegends = PIPE_TYPES;
+
+      const alarms = reactive([
+        { id: 1, level: 'warn', title: '1# 生化池好氧段末端 DO 偏低预警', unit: '1# 生化系列', time: '16:18:24', detail: '当前 1.92 mg/L，低于设定下限 2.00 mg/L', acked: false },
+        { id: 2, level: 'warn', title: '调节池高液位关注提示', unit: '进水预处理', time: '16:05:10', detail: '雨季高峰模拟下液位升至 5.42 m，已联动 3# 提升泵', acked: false },
+        { id: 3, level: 'ok', title: '紫外消毒模块自动套管清洗完成', unit: '紫外与排放', time: '15:40:00', detail: '透光率恢复至 74.6%', acked: true }
+      ]);
+
+      const dataCatalog = [
+        { code: 'FIT-101', name: '二期总进水电磁流量计', range: '0 ~ 3,000 m³/h' },
+        { code: 'FIT-601', name: '巴氏计量槽超声波流量计', range: '0 ~ 3,000 m³/h' },
+        { code: 'DO-201A/B', name: '1#/2# 生化池好氧段溶解氧', range: '0 ~ 10.0 mg/L' },
+        { code: 'ORP-202A/B', name: '1#/2# 生化池缺氧段氧化还原电位', range: '-500 ~ +500 mV' },
+        { code: 'MLSS-203A/B', name: '1#/2# 生化池混合液污泥浓度', range: '0 ~ 10,000 mg/L' },
+        { code: 'WQ-OUT-01', name: '生态排口在线 COD / NH₃-N / TN / TP', range: '一级 A 标准限值' }
+      ];
+
+      const live = reactive({
+        inflow: 1685, outflow: 1642, dailyTotal: 38940, regLevel: 4.28, levelStatus: '',
+        pumpsRun: 2, blowersRun: 2, recycleRun: 6,
+        bio1: { do: 2.38, doStatus: '', orp: -142, mlss: 3860 },
+        bio2: { do: 2.46, doStatus: '', orp: -136, mlss: 3910 },
+        wq: JSON.parse(JSON.stringify(SCENARIO_PRESETS.normal.wq))
+      });
+
+      const screenPins = reactive(Object.values(UNITS_META).map(u => ({
+        id: u.id, name: u.name, x: 0, y: 0, visible: false, status: 'ok', metric: ''
+      })));
+
+      const currentBio = computed(() => bioSeries.value === '1#' ? live.bio1 : live.bio2);
+      const dataQualityText = computed(() => SCENARIO_PRESETS[scenarioKey.value].qualityText);
+      const qualityClass = computed(() => scenarioKey.value === 'offline' ? 'offline' : (scenarioKey.value === 'warning' ? 'warn' : ''));
+      const scenarioSummary = computed(() => SCENARIO_PRESETS[scenarioKey.value].summary);
+      const unackedAlarmCount = computed(() => alarms.filter(a => !a.acked).length);
+      const selectedUnit = computed(() => selectedUnitId.value ? UNITS_META[selectedUnitId.value] : null);
+
+      const waterQualityRows = computed(() => [
+        { key: 'cod', name: 'COD', unit: 'mg/L', digits: 1, limit: '≤ 50', ...live.wq.cod, inlet: live.wq.cod.in, outlet: live.wq.cod.out },
+        { key: 'nh3', name: '氨氮', unit: 'mg/L', digits: 2, limit: '≤ 5.0', ...live.wq.nh3, inlet: live.wq.nh3.in, outlet: live.wq.nh3.out },
+        { key: 'tn', name: '总氮', unit: 'mg/L', digits: 1, limit: '≤ 15', ...live.wq.tn, inlet: live.wq.tn.in, outlet: live.wq.tn.out },
+        { key: 'tp', name: '总磷', unit: 'mg/L', digits: 2, limit: '≤ 0.5', ...live.wq.tp, inlet: live.wq.tp.in, outlet: live.wq.tp.out },
+        { key: 'ss', name: '悬浮物', unit: 'mg/L', digits: 1, limit: '≤ 10', ...live.wq.ss, inlet: live.wq.ss.in, outlet: live.wq.ss.out },
+        { key: 'ph', name: 'pH', unit: '无量纲', digits: 2, limit: '6.0 ~ 9.0', ...live.wq.ph, inlet: live.wq.ph.in, outlet: live.wq.ph.out }
+      ]);
+
+      const modalTitle = computed(() => {
+        if (activeModal.value === 'alarms') return '全厂工艺告警与事件中心';
+        if (activeModal.value === 'catalog') return '模拟点表与数据目录';
+        const r = railItems.find(i => i.id === activeRail.value);
+        return r ? (r.label + '（总览演示模块）') : '模块说明';
+      });
+
+      const railNotice = computed(() => {
+        const r = railItems.find(i => i.id === activeRail.value);
+        return `当前 31 号场景聚焦「工艺控制 · 全厂总览」3D 数字孪生主界面。「${r ? r.label : ''}」模块已预留导航入口，实际项目中可挂载对应子系统页面。`;
+      });
+
+      function fmtVal(v, digits) {
+        if (v === null || v === undefined || v === '--') return '--';
+        if (typeof v !== 'number') return String(v);
+        return digits > 0 ? v.toFixed(digits) : Math.round(v).toLocaleString('en-US');
+      }
+
+      function stageStatus(st) {
+        if (scenarioKey.value === 'offline') return { cls: 'offline', text: '反馈待确认' };
+        if (scenarioKey.value === 'warning' && st.id === 'bio1') return { cls: 'alarm', text: 'DO 偏低 · 1.35' };
+        if (scenarioKey.value === 'storm' && st.id === 'pretreat') return { cls: 'warn', text: '高液位 · 3/3 泵' };
+        const map = {
+          pretreat: '运行正常 · ' + fmtVal(live.inflow, 0) + ' m³/h',
+          bio1: '运行正常 · DO ' + fmtVal(live.bio1.do, 2),
+          bio2: '运行正常 · DO ' + fmtVal(live.bio2.do, 2),
+          sec: '运行正常 · 刮泥中',
+          hc1: '运行正常 · TP ' + fmtVal(live.wq.tp.out, 2),
+          hc2: '运行正常 · 负荷 74%',
+          uv: '达标排放 · ' + fmtVal(live.outflow, 0),
+          sludge: '脱水运行 · 76.8%'
+        };
+        return { cls: 'ok', text: map[st.id] || '运行正常' };
+      }
+
+      // === ECharts 24小时趋势图 ===
+      let flowChart = null;
+      function renderFlowChart() {
+        try {
+          if (!flowChart) flowChart = safeInit('flowTrendChart');
+          if (!flowChart) return;
+          const preset = SCENARIO_PRESETS[scenarioKey.value];
+          const isLight = theme.value === 'light';
+          const axisColor = isLight ? '#5c7591' : '#7a95b3';
+          const gridColor = isLight ? 'rgba(48,96,148,0.12)' : 'rgba(100,150,200,0.14)';
+          const times = ['00', '02', '04', '06', '08', '10', '12', '14', '16', '18', '20', '22'];
+          flowChart.setOption({
+            animationDuration: 360,
+            grid: { left: 36, right: 8, top: 14, bottom: 20 },
+            tooltip: { trigger: 'axis', backgroundColor: isLight ? '#fff' : '#0d1d2f', borderColor: '#38bdf8', textStyle: { color: isLight ? '#10243a' : '#e6f0fa', fontSize: 11 } },
+            xAxis: { type: 'category', data: times, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: axisColor, fontSize: 10 }, axisTick: { show: false } },
+            yAxis: { type: 'value', splitNumber: 3, axisLabel: { color: axisColor, fontSize: 10 }, splitLine: { lineStyle: { color: gridColor, type: 'dashed' } } },
+            series: [
+              { name: '进水', type: 'line', smooth: true, symbol: 'none', lineStyle: { width: 2, color: '#38bdf8' }, areaStyle: { color: 'rgba(56,189,248,0.14)' }, data: preset.flow24In },
+              { name: '出水', type: 'line', smooth: true, symbol: 'none', lineStyle: { width: 2, color: '#10b981' }, data: preset.flow24Out }
+            ]
+          }, true);
+        } catch (e) {}
+      }
+
+      // === Three.js 全厂 3D 场景引擎 ===
+      let renderer, scene, camera, controls, rafId;
+      let ambientLight, dirLight, fillLight, gridHelper;
+      let camAnim = null;
+      const selectableMeshes = [];
+      const shellMaterials = [];
+      const pipeGroups = {};
+      const flowParticles = [];
+      const bubbleSystems = [];
+      const scraperBridges = [];
+      const waterPlanes = [];
+
+      const CAMERA_PRESETS = {
+        iso: { pos: [-2, 74, 108], target: [0, 0, 2] },
+        top: { pos: [0, 122, 10], target: [0, 0, 2] },
+        side: { pos: [0, 30, 114], target: [0, 2, 0] }
+      };
+
+      function flyCamera(pos, target) {
+        if (!camera || !controls) return;
+        camAnim = {
+          startPos: camera.position.clone(),
+          endPos: new THREE.Vector3(pos[0], pos[1], pos[2]),
+          startTarget: controls.target.clone(),
+          endTarget: new THREE.Vector3(target[0], target[1], target[2]),
+          t: 0
+        };
+      }
+
+      function makeWindowTexture(isLight) {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = isLight ? '#b8cadc' : '#354e6b';
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.fillStyle = isLight ? '#5c82a8' : '#7ec2f4';
+        for (let y = 12; y < 118; y += 22) {
+          for (let x = 10; x < 118; x += 22) {
+            ctx.fillRect(x, y, 14, 12);
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      function createTank(opts) {
+        const g = new THREE.Group();
+        const { w, h, d, wall = 0.45, waterColor = 0x1e6f8c, waterLevel = 0.78, cells = 1, unitId } = opts;
+        const wallMat = new THREE.MeshStandardMaterial({
+          color: 0x5c7999, roughness: 0.52, metalness: 0.18, transparent: true, opacity: 1.0
+        });
+        const rimMat = new THREE.MeshStandardMaterial({
+          color: 0x8ea9c7, roughness: 0.42, metalness: 0.22, transparent: true, opacity: 1.0
+        });
+        shellMaterials.push(wallMat, rimMat);
+
+        // 底板
+        const floor = new THREE.Mesh(new THREE.BoxGeometry(w, 0.4, d), wallMat);
+        floor.position.y = 0.2;
+        g.add(floor);
+
+        // 四周池壁
+        const front = new THREE.Mesh(new THREE.BoxGeometry(w, h, wall), wallMat);
+        front.position.set(0, h / 2, d / 2 - wall / 2);
+        const back = front.clone(); back.position.z = -d / 2 + wall / 2;
+        const left = new THREE.Mesh(new THREE.BoxGeometry(wall, h, d - wall * 2), wallMat);
+        left.position.set(-w / 2 + wall / 2, h / 2, 0);
+        const right = left.clone(); right.position.x = w / 2 - wall / 2;
+        g.add(front, back, left, right);
+
+        // 顶部压顶走道
+        const rimF = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.22, wall + 0.24), rimMat);
+        rimF.position.set(0, h + 0.11, d / 2 - wall / 2);
+        const rimB = rimF.clone(); rimB.position.z = -d / 2 + wall / 2;
+        g.add(rimF, rimB);
+
+        // 内部廊道隔墙
+        if (cells > 1) {
+          for (let i = 1; i < cells; i++) {
+            const x = -w / 2 + (w / cells) * i;
+            const sep = new THREE.Mesh(new THREE.BoxGeometry(0.32, h * 0.92, d - wall * 2), rimMat);
+            sep.position.set(x, h * 0.46, 0);
+            g.add(sep);
+          }
+        }
+
+        // 池内水面
+        const waterMat = new THREE.MeshStandardMaterial({
+          color: waterColor, roughness: 0.18, metalness: 0.25, transparent: true, opacity: 0.86,
+          emissive: waterColor, emissiveIntensity: 0.18
+        });
+        const water = new THREE.Mesh(new THREE.PlaneGeometry(w - wall * 2.1, d - wall * 2.1), waterMat);
+        water.rotation.x = -Math.PI / 2;
+        water.position.y = h * waterLevel;
+        water.userData.baseY = h * waterLevel;
+        water.userData.phase = Math.random() * Math.PI * 2;
+        waterPlanes.push(water);
+        g.add(water);
+
+        if (unitId) {
+          const hit = new THREE.Mesh(new THREE.BoxGeometry(w, h + 0.8, d), new THREE.MeshBasicMaterial({ visible: false }));
+          hit.position.y = h / 2;
+          hit.userData.unitId = unitId;
+          g.add(hit);
+          selectableMeshes.push(hit);
+        }
+        return g;
+      }
+
+      function createBuilding(opts) {
+        const g = new THREE.Group();
+        const { w, h, d, color = 0x526f8f, roofColor = 0x7b98b8, unitId, withWindows = false } = opts;
+        const mat = new THREE.MeshStandardMaterial({
+          color, roughness: 0.5, metalness: 0.2, transparent: true, opacity: 1.0,
+          map: withWindows ? makeWindowTexture(false) : null
+        });
+        const roofMat = new THREE.MeshStandardMaterial({
+          color: roofColor, roughness: 0.45, metalness: 0.24, transparent: true, opacity: 1.0
+        });
+        shellMaterials.push(mat, roofMat);
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        body.position.y = h / 2;
+        body.castShadow = true;
+        body.receiveShadow = true;
+        g.add(body);
+
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.35, d + 0.35), roofMat);
+        roof.position.y = h + 0.18;
+        g.add(roof);
+
+        // 屋顶设备间/通风百叶细节
+        const vent = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, 0.65, d * 0.32), roofMat);
+        vent.position.set(0, h + 0.65, 0);
+        g.add(vent);
+
+        if (unitId) {
+          body.userData.unitId = unitId;
+          selectableMeshes.push(body);
+        }
+        return g;
+      }
+
+      function addAerationBubbles(parent, w, d, y, count) {
+        const pos = new Float32Array(count * 3);
+        const baseY = new Float32Array(count);
+        for (let i = 0; i < count; i++) {
+          pos[i * 3] = (Math.random() - 0.5) * w;
+          pos[i * 3 + 1] = y + Math.random() * 0.65;
+          pos[i * 3 + 2] = (Math.random() - 0.5) * d;
+          baseY[i] = y;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const mat = new THREE.PointsMaterial({ color: 0xbef2ff, size: 0.35, transparent: true, opacity: 0.78 });
+        const pts = new THREE.Points(geo, mat);
+        pts.userData = { baseY };
+        parent.add(pts);
+        bubbleSystems.push(pts);
+      }
+
+      function addPipeRoute(typeKey, pointsArr, radius = 0.26) {
+        const typeObj = PIPE_TYPES.find(p => p.key === typeKey);
+        if (!pipeGroups[typeKey]) {
+          pipeGroups[typeKey] = new THREE.Group();
+          scene.add(pipeGroups[typeKey]);
+        }
+        const vecs = pointsArr.map(p => new THREE.Vector3(p[0], p[1], p[2]));
+        const curve = new THREE.CatmullRomCurve3(vecs, false, 'catmullrom', 0.08);
+        const geo = new THREE.TubeGeometry(curve, Math.max(24, pointsArr.length * 14), radius, 8, false);
+        const mat = new THREE.MeshStandardMaterial({
+          color: typeObj.hex, roughness: 0.32, metalness: 0.3,
+          emissive: typeObj.hex, emissiveIntensity: 0.25, transparent: true, opacity: 0.94
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.userData.pipeType = typeKey;
+        pipeGroups[typeKey].add(mesh);
+
+        // 沿管线流动的光球粒子
+        const particleCount = Math.max(4, Math.floor(curve.getLength() / 7));
+        const dotGeo = new THREE.SphereGeometry(radius * 1.45, 8, 8);
+        const dotMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        for (let i = 0; i < particleCount; i++) {
+          const orb = new THREE.Mesh(dotGeo, dotMat);
+          pipeGroups[typeKey].add(orb);
+          flowParticles.push({
+            mesh: orb,
+            curve,
+            t: i / particleCount,
+            speed: 0.075 + (typeKey === 'air' ? 0.05 : 0),
+            typeKey
+          });
+        }
+      }
+
+      function buildPlantScene() {
+        const container = document.getElementById('canvas-container');
+        if (!container) return;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0b1623);
+        scene.fog = new THREE.FogExp2(0x0b1623, 0.0046);
+
+        camera = new THREE.PerspectiveCamera(34, container.clientWidth / container.clientHeight, 0.5, 450);
+        camera.position.set(...CAMERA_PRESETS.iso.pos);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.target.set(...CAMERA_PRESETS.iso.target);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.maxPolarAngle = Math.PI * 0.46;
+        controls.minDistance = 20;
+        controls.maxDistance = 165;
+
+        // 灯光系统
+        ambientLight = new THREE.AmbientLight(0xaac8e8, 0.72);
+        scene.add(ambientLight);
+
+        dirLight = new THREE.DirectionalLight(0xeef6ff, 1.05);
+        dirLight.position.set(42, 68, 38);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.set(2048, 2048);
+        dirLight.shadow.camera.left = -72; dirLight.shadow.camera.right = 72;
+        dirLight.shadow.camera.top = 56; dirLight.shadow.camera.bottom = -56;
+        scene.add(dirLight);
+
+        fillLight = new THREE.DirectionalLight(0x38bdf8, 0.36);
+        fillLight.position.set(-48, 26, -32);
+        scene.add(fillLight);
+
+        // 地面测绘网格
+        gridHelper = new THREE.GridHelper(220, 44, 0x264362, 0x16293d);
+        gridHelper.position.y = -0.08;
+        scene.add(gridHelper);
+
+        // 不规则多边形厂区底板（还原总工意图总图轮廓）
+        const sitePts = [
+          [-52, -25], [52, -19], [46, 17], [15, 19], [10, 29], [-33, 27], [-53, 8]
+        ];
+        const shape = new THREE.Shape();
+        shape.moveTo(sitePts[0][0], -sitePts[0][1]);
+        for (let i = 1; i < sitePts.length; i++) shape.lineTo(sitePts[i][0], -sitePts[i][1]);
+        shape.closePath();
+
+        const siteGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.55, bevelEnabled: false });
+        siteGeo.rotateX(-Math.PI / 2);
+        const siteMat = new THREE.MeshStandardMaterial({ color: 0x192b3e, roughness: 0.88, metalness: 0.08 });
+        const siteMesh = new THREE.Mesh(siteGeo, siteMat);
+        siteMesh.position.y = -0.5;
+        siteMesh.receiveShadow = true;
+        scene.add(siteMesh);
+
+        // 厂区围墙亮边线
+        const fenceVecs = sitePts.concat([sitePts[0]]).map(p => new THREE.Vector3(p[0], 0.55, p[1]));
+        const fenceLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(fenceVecs),
+          new THREE.LineBasicMaterial({ color: 0x4b77a6, transparent: true, opacity: 0.78 })
+        );
+        scene.add(fenceLine);
+
+        // 厂区主干道路
+        const roadMat = new THREE.MeshStandardMaterial({ color: 0x24384e, roughness: 0.92 });
+        const roadH = new THREE.Mesh(new THREE.BoxGeometry(92, 0.08, 3.4), roadMat);
+        roadH.position.set(0, 0.08, 2.2);
+        const roadV1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 42), roadMat);
+        roadV1.position.set(-34, 0.08, -2);
+        const roadV2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 38), roadMat);
+        roadV2.position.set(17, 0.08, -1);
+        scene.add(roadH, roadV1, roadV2);
+
+        // 绿化带与程序化低模树木
+        const treeGeo = new THREE.ConeGeometry(0.95, 2.6, 6);
+        const trunkGeo = new THREE.CylinderGeometry(0.18, 0.22, 0.8, 5);
+        const treeMat = new THREE.MeshStandardMaterial({ color: 0x265c4b, roughness: 0.85 });
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4e3b2c, roughness: 0.9 });
+        const treeCoords = [
+          [-48, -18], [-48, -10], [-48, -2], [-47, 5], [-38, -21], [-22, -21], [-4, -21],
+          [16, -20], [34, -18], [46, -12], [43, 4], [40, 14], [26, 16], [-30, 23], [-42, 14]
+        ];
+        treeCoords.forEach(([tx, tz]) => {
+          const tg = new THREE.Group();
+          const tr = new THREE.Mesh(trunkGeo, trunkMat); tr.position.y = 0.4;
+          const lf = new THREE.Mesh(treeGeo, treeMat); lf.position.y = 1.9;
+          tg.add(tr, lf);
+          tg.position.set(tx, 0.05, tz);
+          scene.add(tg);
+        });
+
+        // === 14+ 核心工艺构筑物与建筑群 ===
+        // 1. 综合楼（最左）
+        const office = createBuilding({ w: 6.5, h: 7.2, d: 15.5, color: 0x4b6a8a, roofColor: 0x7e9ec0, unitId: 'office', withWindows: true });
+        office.position.set(-42, 0, -9);
+        scene.add(office);
+
+        // 2. 加药间（左中）
+        const dosing = createBuilding({ w: 8.5, h: 4.4, d: 5.5, color: 0x4d6c8c, roofColor: 0x7695b5, unitId: 'dosing' });
+        dosing.position.set(-34, 0, 1.5);
+        // 室外药剂罐
+        for (let i = 0; i < 3; i++) {
+          const cyl = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.7, 0.7, 3.2, 12),
+            new THREE.MeshStandardMaterial({ color: 0x8eaac8, roughness: 0.35, metalness: 0.4 })
+          );
+          cyl.position.set(-2.5 + i * 2.1, 1.6, 3.6);
+          dosing.add(cyl);
+        }
+        scene.add(dosing);
+
+        // 3. 二沉池（中左大型多格沉淀池 + 桁车刮泥桥）
+        const sec = createTank({ w: 16.5, h: 3.4, d: 13.5, waterColor: 0x1b7fa6, cells: 4, unitId: 'sec' });
+        sec.position.set(-23, 0, -8.5);
+        const bridge1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.65, 14.0), new THREE.MeshStandardMaterial({ color: 0x9ec5e8, metalness: 0.35 }));
+        bridge1.position.set(-3, 3.85, 0);
+        bridge1.userData = { minX: -7.2, maxX: 7.2, dir: 1, speed: 1.35 };
+        sec.add(bridge1);
+        scraperBridges.push(bridge1);
+        scene.add(sec);
+
+        // 4. 1# 生化系列（中上核心 A2O 廊道池 + 曝气微气泡）
+        const bio1 = createTank({ w: 20.5, h: 3.8, d: 7.4, waterColor: 0x1d687d, cells: 5, unitId: 'bio1' });
+        bio1.position.set(-2, 0, -4);
+        addAerationBubbles(bio1, 12, 5.5, 3.05, 85);
+        scene.add(bio1);
+
+        // 5. 2# 生化系列（1# 后侧平行 A2O 廊道池）
+        const bio2 = createTank({ w: 20.5, h: 3.8, d: 7.4, waterColor: 0x1d687d, cells: 5, unitId: 'bio2' });
+        bio2.position.set(-2, 0, -13.5);
+        addAerationBubbles(bio2, 12, 5.5, 3.05, 85);
+        scene.add(bio2);
+
+        // 6. 厂内废水池
+        const ww = createTank({ w: 7.2, h: 3.0, d: 6.8, waterColor: 0x3b6770, cells: 2, unitId: 'wastewater' });
+        ww.position.set(13, 0, -13);
+        scene.add(ww);
+
+        // 7. 进水调节池及预处理（右上部）
+        const pretreat = createTank({ w: 16.5, h: 3.6, d: 8.8, waterColor: 0x4d6b63, cells: 4, unitId: 'pretreat' });
+        pretreat.position.set(32, 0, -9);
+        scene.add(pretreat);
+
+        // 8. 除臭装置
+        const odor = createBuilding({ w: 6.4, h: 3.2, d: 3.8, color: 0x456582, roofColor: 0x7090b0, unitId: 'odor' });
+        odor.position.set(34, 0, -2);
+        const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 5.4, 10), new THREE.MeshStandardMaterial({ color: 0x9bb7d4, metalness: 0.35 }));
+        chimney.position.set(2.2, 2.7, 0);
+        odor.add(chimney);
+        scene.add(odor);
+
+        // 9. 1# 高沉 & 2# 高沉
+        const hc1 = createTank({ w: 7.6, h: 4.0, d: 6.6, waterColor: 0x1e8ab3, cells: 2, unitId: 'hc1' });
+        hc1.position.set(-16, 0, 6.5);
+        scene.add(hc1);
+
+        const hc2 = createTank({ w: 7.6, h: 4.0, d: 6.6, waterColor: 0x1e8ab3, cells: 2, unitId: 'hc2' });
+        hc2.position.set(-25, 0, 6.5);
+        scene.add(hc2);
+
+        // 10. 紫外消毒及计量（含紫蓝紫外灯效）
+        const uv = createTank({ w: 10.5, h: 2.8, d: 5.4, waterColor: 0x259ed9, cells: 3, unitId: 'uv' });
+        uv.position.set(-20, 0, 13.5);
+        const uvGlow = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.35, 2.8), new THREE.MeshBasicMaterial({ color: 0x60a5fa }));
+        uvGlow.position.set(0, 2.45, 0);
+        uv.add(uvGlow);
+        scene.add(uv);
+
+        // 11. 清溪河生态排口
+        const outfall = createTank({ w: 6.2, h: 1.8, d: 3.8, waterColor: 0x38bdf8, cells: 1, unitId: 'outfall' });
+        outfall.position.set(-27, 0, 23.5);
+        scene.add(outfall);
+
+        // 12. 鼓风机房及配电间（中下主建筑 + 附属配电楼）
+        const blower = createBuilding({ w: 14.5, h: 5.2, d: 8.6, color: 0x4c6b8b, roofColor: 0x7c9cbe, unitId: 'blower' });
+        blower.position.set(4, 0, 9);
+        scene.add(blower);
+
+        const subPower1 = createBuilding({ w: 10.5, h: 4.5, d: 7.5, color: 0x44607e, roofColor: 0x6e8dad });
+        subPower1.position.set(-3, 0, 19);
+        const subPower2 = createBuilding({ w: 8.2, h: 4.2, d: 6.8, color: 0x44607e, roofColor: 0x6e8dad });
+        subPower2.position.set(8, 0, 19);
+        scene.add(subPower1, subPower2);
+
+        // 13. 现状污泥脱水间 & 储泥池
+        const sludge = createBuilding({ w: 10.8, h: 4.8, d: 7.2, color: 0x4a6988, roofColor: 0x7796b7, unitId: 'sludge' });
+        sludge.position.set(24, 0, 4.5);
+        scene.add(sludge);
+
+        const sludgeTank = createTank({ w: 6.2, h: 3.4, d: 5.6, waterColor: 0x6b533b, cells: 2, unitId: 'sludgeTank' });
+        sludgeTank.position.set(32, 0, 8.5);
+        scene.add(sludgeTank);
+
+        // 14. 厂外提升来水节点
+        const inletExt = createBuilding({ w: 4.2, h: 2.8, d: 4.2, color: 0x4b6a88, roofColor: 0x7c9bbc, unitId: 'inletExt' });
+        inletExt.position.set(39, 0, 12.5);
+        scene.add(inletExt);
+
+        // === 6 色三维工艺管网 ===
+        // 1) 原污水（橙棕）：厂外提升来水 → 预处理 → 1#/2#生化
+        addPipeRoute('raw', [[39, 1.1, 10.4], [39, 1.1, -9], [35, 1.8, -9]], 0.30);
+        addPipeRoute('raw', [[23.6, 1.8, -9], [14, 1.8, -9], [14, 1.8, -4], [8.5, 2.2, -4]], 0.28);
+        addPipeRoute('raw', [[14, 1.8, -9], [14, 1.8, -13.5], [8.5, 2.2, -13.5]], 0.28);
+
+        // 2) 工艺水/混合液（青色）：1#/2#生化 → 二沉池 → 1#/2#高沉
+        addPipeRoute('process', [[-12.2, 2.0, -4], [-14.8, 2.0, -4], [-14.8, 2.0, -7.5]], 0.28);
+        addPipeRoute('process', [[-12.2, 2.0, -13.5], [-14.8, 2.0, -13.5], [-14.8, 2.0, -9.5]], 0.28);
+        addPipeRoute('process', [[-23, 1.6, -1.6], [-23, 1.6, 3.2], [-16, 1.8, 3.2]], 0.26);
+        addPipeRoute('process', [[-23, 1.6, 3.2], [-25, 1.8, 3.2]], 0.26);
+
+        // 3) 澄清液/出水（天蓝）：高沉 → 紫外消毒 → 生态排口
+        addPipeRoute('effluent', [[-16, 1.5, 9.8], [-16, 1.5, 11.4], [-20, 1.5, 11.4]], 0.26);
+        addPipeRoute('effluent', [[-25, 1.5, 9.8], [-25, 1.5, 11.4], [-20, 1.5, 11.4]], 0.26);
+        addPipeRoute('effluent', [[-20, 1.2, 16.3], [-20, 1.2, 23.5], [-24, 1.2, 23.5]], 0.32);
+
+        // 4) 污泥/回流（棕褐）：二沉池 / 高沉 → 储泥池 → 脱水间
+        addPipeRoute('sludge', [[-18, 0.9, -1.5], [-10, 0.9, 1.4], [19, 0.9, 1.4], [19, 0.9, 8.5], [29, 1.4, 8.5]], 0.24);
+        addPipeRoute('sludge', [[32, 1.4, 5.8], [29.4, 1.4, 4.5]], 0.24);
+
+        // 5) 曝气空气（金黄）：鼓风机房 → 1#/2#生化池
+        addPipeRoute('air', [[4, 2.8, 4.6], [4, 2.8, -4], [0, 3.5, -4]], 0.28);
+        addPipeRoute('air', [[4, 2.8, -4], [4, 2.8, -13.5], [0, 3.5, -13.5]], 0.26);
+
+        // 6) 药剂（紫罗兰）：加药间 → 高沉 & 脱水间
+        addPipeRoute('chem', [[-29.6, 1.4, 2.4], [-25, 1.4, 2.4], [-25, 1.4, 3.6]], 0.20);
+        addPipeRoute('chem', [[-25, 1.4, 2.4], [-16, 1.4, 2.4], [-16, 1.4, 3.6]], 0.20);
+
+        // 点击拾取构筑物
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let downPos = null;
+        renderer.domElement.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
+        renderer.domElement.addEventListener('pointerup', (e) => {
+          if (!downPos || Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
+          const rect = renderer.domElement.getBoundingClientRect();
+          mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          const hits = raycaster.intersectObjects(selectableMeshes, false);
+          if (hits.length > 0 && hits[0].object.userData.unitId) {
+            selectUnit(hits[0].object.userData.unitId);
+          }
+        });
+
+        sceneReady.value = true;
+        animate();
+      }
+
+      const projVec = new THREE.Vector3();
+      function updateScreenPins() {
+        if (!camera || !renderer) return;
+        const w = renderer.domElement.clientWidth || 1856;
+        const h = renderer.domElement.clientHeight || 986;
+        for (let i = 0; i < screenPins.length; i++) {
+          const pin = screenPins[i];
+          const meta = UNITS_META[pin.id];
+          projVec.set(meta.anchor[0], meta.anchor[1], meta.anchor[2]).project(camera);
+          if (projVec.z < 1) {
+            pin.x = (projVec.x * 0.5 + 0.5) * w;
+            pin.y = (-projVec.y * 0.5 + 0.5) * h;
+            pin.visible = pin.x > 40 && pin.x < w - 40 && pin.y > 40 && pin.y < h - 40;
+          } else {
+            pin.visible = false;
+          }
+          // 动态更新标注状态灯与主读数
+          if (scenarioKey.value === 'offline') {
+            pin.status = 'offline';
+            pin.metric = '';
+          } else if (scenarioKey.value === 'warning' && pin.id === 'bio1') {
+            pin.status = 'alarm';
+            pin.metric = 'DO ' + fmtVal(live.bio1.do, 2);
+          } else if (scenarioKey.value === 'storm' && pin.id === 'pretreat') {
+            pin.status = 'warn';
+            pin.metric = fmtVal(live.inflow, 0) + ' m³/h';
+          } else {
+            pin.status = 'ok';
+            pin.metric = pin.id === 'bio1' ? ('DO ' + fmtVal(live.bio1.do, 2))
+              : pin.id === 'bio2' ? ('DO ' + fmtVal(live.bio2.do, 2))
+              : pin.id === 'pretreat' ? (fmtVal(live.inflow, 0) + ' m³/h')
+              : pin.id === 'uv' ? (fmtVal(live.outflow, 0) + ' m³/h') : '';
+          }
+        }
+      }
+
+      let lastTime = performance.now();
+      function animate(now) {
+        rafId = requestAnimationFrame(animate);
+        try {
+          const dt = Math.min(0.05, ((now || performance.now()) - lastTime) / 1000);
+          lastTime = now || performance.now();
+
+          if (camAnim) {
+            camAnim.t = Math.min(1, camAnim.t + dt * 2.2);
+            const ease = 1 - Math.pow(1 - camAnim.t, 3);
+            camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+            controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+            if (camAnim.t >= 1) camAnim = null;
+          }
+          controls.update();
+
+          const running = scenarioKey.value !== 'offline';
+          if (running) {
+            const speedMul = scenarioKey.value === 'storm' ? 1.55 : 1.0;
+            // 管线流动光球
+            for (let i = 0; i < flowParticles.length; i++) {
+              const p = flowParticles[i];
+              p.t = (p.t + dt * p.speed * speedMul) % 1;
+              p.curve.getPointAt(p.t, p.mesh.position);
+            }
+            // 曝气上升微气泡
+            for (let i = 0; i < bubbleSystems.length; i++) {
+              const pts = bubbleSystems[i];
+              const arr = pts.geometry.attributes.position.array;
+              const baseY = pts.userData.baseY;
+              for (let j = 0; j < baseY.length; j++) {
+                arr[j * 3 + 1] += dt * (0.45 + (j % 5) * 0.08) * speedMul;
+                if (arr[j * 3 + 1] > baseY[j] + 0.72) arr[j * 3 + 1] = baseY[j];
+              }
+              pts.geometry.attributes.position.needsUpdate = true;
+            }
+            // 二沉池刮泥桥缓慢往复
+            for (let i = 0; i < scraperBridges.length; i++) {
+              const b = scraperBridges[i];
+              b.position.x += b.userData.dir * b.userData.speed * dt;
+              if (b.position.x > b.userData.maxX) b.userData.dir = -1;
+              if (b.position.x < b.userData.minX) b.userData.dir = 1;
+            }
+            // 水面微幅波动
+            const tSec = lastTime * 0.0022;
+            for (let i = 0; i < waterPlanes.length; i++) {
+              const wp = waterPlanes[i];
+              wp.position.y = wp.userData.baseY + Math.sin(tSec + wp.userData.phase) * 0.04;
+            }
+          }
+
+          renderer.render(scene, camera);
+          if (showLabels.value) updateScreenPins();
+        } catch (e) {}
+      }
+
+      // === 交互控制方法 ===
+      function setScenario(key) {
+        scenarioKey.value = key;
+        const p = SCENARIO_PRESETS[key];
+        live.inflow = p.inflow; live.outflow = p.outflow; live.dailyTotal = p.dailyTotal;
+        live.regLevel = p.regLevel; live.levelStatus = p.levelStatus;
+        live.pumpsRun = p.pumpsRun; live.blowersRun = p.blowersRun; live.recycleRun = p.recycleRun;
+        Object.assign(live.bio1, p.bio1);
+        Object.assign(live.bio2, p.bio2);
+        live.wq = JSON.parse(JSON.stringify(p.wq));
+        renderFlowChart();
+      }
+
+      function setCameraPreset(preset) {
+        cameraPreset.value = preset;
+        activeStageId.value = 'overview';
+        const cfg = CAMERA_PRESETS[preset] || CAMERA_PRESETS.iso;
+        flyCamera(cfg.pos, cfg.target);
+      }
+
+      function resetView() {
+        selectedUnitId.value = null;
+        activeStageId.value = 'overview';
+        activePipeType.value = null;
+        applyPipeFilter();
+        setCameraPreset('iso');
+      }
+
+      function focusStage(stageId) {
+        activeStageId.value = stageId;
+        if (stageId === 'overview') {
+          selectedUnitId.value = null;
+          setCameraPreset('iso');
+          return;
+        }
+        const st = STAGES.find(s => s.id === stageId);
+        if (!st) return;
+        cameraPreset.value = 'focus';
+        selectedUnitId.value = st.unitId;
+        flyCamera(st.cam.pos, st.cam.target);
+      }
+
+      function selectUnit(unitId) {
+        selectedUnitId.value = unitId;
+        const u = UNITS_META[unitId];
+        if (!u) return;
+        activeStageId.value = u.stageId || 'overview';
+        flyCamera([u.anchor[0] + 10, 22, u.anchor[2] + 24], [u.anchor[0], 2, u.anchor[2]]);
+      }
+
+      function toggleLabels() {
+        showLabels.value = !showLabels.value;
+      }
+
+      function toggleXray() {
+        xrayMode.value = !xrayMode.value;
+        const op = xrayMode.value ? 0.38 : 1.0;
+        shellMaterials.forEach(m => { m.opacity = op; m.needsUpdate = true; });
+      }
+
+      function applyPipeFilter() {
+        Object.keys(pipeGroups).forEach(k => {
+          const dim = activePipeType.value && activePipeType.value !== k;
+          pipeGroups[k].visible = !dim;
+        });
+      }
+
+      function togglePipeFilter(key) {
+        activePipeType.value = activePipeType.value === key ? null : key;
+        applyPipeFilter();
+      }
+
+      function toggleTheme() {
+        theme.value = theme.value === 'dark' ? 'light' : 'dark';
+        const isLight = theme.value === 'light';
+        const screenEl = document.getElementById('screen');
+        if (screenEl) screenEl.classList.toggle('theme-light', isLight);
+        if (scene) {
+          scene.background = new THREE.Color(isLight ? 0xdbe5f0 : 0x0b1623);
+          scene.fog = new THREE.FogExp2(isLight ? 0xdbe5f0 : 0x0b1623, isLight ? 0.0024 : 0.0040);
+          ambientLight.intensity = isLight ? 1.05 : 0.72;
+          dirLight.intensity = isLight ? 1.15 : 1.05;
+          if (gridHelper) {
+            scene.remove(gridHelper);
+            gridHelper = new THREE.GridHelper(240, 48, isLight ? 0x9bb3cb : 0x264362, isLight ? 0xc0d1e2 : 0x16293d);
+            gridHelper.position.y = -0.08;
+            scene.add(gridHelper);
+          }
+        }
+        renderFlowChart();
+      }
+
+      function selectRail(id) {
+        activeRail.value = id;
+        if (id !== 'control') activeModal.value = 'rail';
+      }
+
+      function locateBySearch() {
+        if (!searchQuery.value) return;
+        const kw = searchQuery.value.toLowerCase();
+        const hit = Object.values(UNITS_META).find(u => u.name.toLowerCase().includes(kw));
+        if (hit) selectUnit(hit.id);
+      }
+
+      function updateClock() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        timestamp.value = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+
+      function onKeyDown(e) {
+        if (e.key === 'Escape') {
+          if (activeModal.value) activeModal.value = null;
+          else if (selectedUnitId.value) selectedUnitId.value = null;
+          else if (immersive.value) immersive.value = false;
+        }
+      }
+
+      let clockTimer = null;
+      let simTimer = null;
+
+      onMounted(() => {
+        applyScale();
+        window.addEventListener('resize', applyScale);
+        window.addEventListener('keydown', onKeyDown);
+        updateClock();
+
+        nextTick(() => {
+          buildPlantScene();
+          renderFlowChart();
+        });
+
+        clockTimer = setInterval(() => {
+          try { updateClock(); } catch (e) {}
+        }, 1000);
+
+        // 确定性微幅工艺脉动（保持业务结论稳定、不跳变）
+        let tick = 0;
+        simTimer = setInterval(() => {
+          try {
+            if (scenarioKey.value === 'offline') return;
+            tick++;
+            const p = SCENARIO_PRESETS[scenarioKey.value];
+            const wave = Math.sin(tick * 0.7);
+            live.inflow = Math.round(p.inflow + wave * 12);
+            live.outflow = Math.round(p.outflow + wave * 10);
+            live.bio1.do = Number((p.bio1.do + wave * 0.03).toFixed(2));
+            live.bio2.do = Number((p.bio2.do - wave * 0.03).toFixed(2));
+          } catch (e) {}
+        }, 2500);
+
+        // 自动化验收诊断接口
+        window.getPlant31Diagnostics = () => ({
+          ready: sceneReady.value,
+          unitCount: Object.keys(UNITS_META).length,
+          pipeCount: Object.keys(pipeGroups).length,
+          particleCount: flowParticles.length,
+          theme: theme.value,
+          scenario: scenarioKey.value,
+          cameraPreset: cameraPreset.value,
+          xray: xrayMode.value,
+          camera: camera ? [Number(camera.position.x.toFixed(1)), Number(camera.position.y.toFixed(1)), Number(camera.position.z.toFixed(1))] : []
+        });
+      });
+
+      onBeforeUnmount(() => {
+        window.removeEventListener('resize', applyScale);
+        window.removeEventListener('keydown', onKeyDown);
+        if (clockTimer) clearInterval(clockTimer);
+        if (simTimer) clearInterval(simTimer);
+        if (rafId) cancelAnimationFrame(rafId);
+      });
+
+      return {
+        theme, immersive, panelsCollapsed, showLabels, xrayMode, showInOutCompare,
+        bioSeries, scenarioKey, activeStageId, selectedUnitId, cameraPreset,
+        activePipeType, activeRail, activeModal, searchQuery, sceneReady, timestamp,
+        railItems, scenarios, stages, pipeLegends, alarms, dataCatalog, live, screenPins,
+        currentBio, dataQualityText, qualityClass, scenarioSummary, unackedAlarmCount,
+        selectedUnit, waterQualityRows, modalTitle, railNotice,
+        fmtVal, stageStatus, setScenario, setCameraPreset, resetView, focusStage,
+        selectUnit, toggleLabels, toggleXray, togglePipeFilter, toggleTheme,
+        selectRail, locateBySearch
+      };
+    }
+  }).mount('#screen');
+})();
+</script>
+</body>
+</html>

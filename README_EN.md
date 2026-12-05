@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> Offline-first productization workspace for industrial dashboards · 30 ready-to-run templates + reusable runtime + SCADA designer + 6 deliverable Skills
+> Offline-first productization workspace for industrial dashboards · 31 ready-to-run templates + reusable runtime + SCADA designer + 6 deliverable Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | Entry | Preview |
 |------|------|
-| **Showcase landscape entry (All 30 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase landscape entry (All 31 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA scenario designer** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>Expand: All 29 scenario categories & screenshots</b></summary>
+<summary><b>Expand: All 31 scenario categories & screenshots</b></summary>
+
+### Full-Plant WWTP Process Overview · 3D Digital Twin (Latest New)
+
+| Scenario | File | Preview |
+|------|------|------|
+| 31 WWTP Full-Plant Process Overview 3D Digital Twin | `scenarios/water-treatment/31-污水处理厂全厂工艺总览3D数字孪生.html` | ![31](docs/screenshots/31-wwtp-plant-overview-3d.png) |
 
 ### Single-equipment blower local panel (newest)
 
@@ -154,6 +160,20 @@ open apps/scada-designer/index.html
 ---
 
 ## Scenario details
+
+### 31 WWTP Full-Plant Process Overview 3D Digital Twin (Latest New)
+- **Layout**: Full-plant process control overview — 64px deep-blue navigation rail, top bar + 9-stage secondary tabs, full-bleed Three.js 3D plant canvas, collapsible left/right glass HUD panels, and 8 bottom stage quick-focus cards.
+- **Capabilities**: 16 procedural hydraulic structures & buildings with 6-color animated process pipework; supports 45° isometric / top / side / reset / structure X-ray / label toggle, 1#/2# series switch, inlet-vs-outlet water quality comparison, dark/light dual theme, and 4 repeatable simulated conditions (steady / storm peak / quality warning / offline).
+- **File**: `scenarios/water-treatment/31-污水处理厂全厂工艺总览3D数字孪生.html`
+
+<details>
+<summary>Multi-view & dark/light theme screenshots (31)</summary>
+
+| Plant Overview (Dark) | 1# Bio Focus + In/Out Compare | Light Theme + Storm Peak |
+|---|---|---|
+| ![31 main](docs/screenshots/31-wwtp-plant-overview-3d.png) | ![31 bio1](docs/screenshots/states/31-bio1-focus-compare.png) | ![31 light](docs/screenshots/states/31-light-theme-storm.png) |
+
+</details>
 
 ### 01 A2O nutrient-removal control dashboard
 - **Layout**: `process-overview` — 52–60% central SVG process flow, left wing for inlet conditions/quality KPIs, right wing for equipment groups/alarms, bottom compliance trends
@@ -549,7 +569,7 @@ apps/
   scada-designer/      # SCADA scenario designer
 scenarios/
   building-automation/ # 22 Intelligent building automation & spatial microclimate twin
-  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28 (full water chain, including 25 Sludge Dewatering, 26 Water Quality Prediction, 27 Blower Efficiency & 28 Local Panel)
+  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28,29,31 (full water chain, incl. 31 Full-Plant 3D Digital Twin Overview)
   predictive-maintenance/ # 02 Critical-unit predictive maintenance
   reactor-safety/      # 03 Reactor safety interlock
   process-control/     # 15 Continuous separation process, 23 Local DCS panel
