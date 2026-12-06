@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> Offline-first productization workspace for industrial dashboards · 32 ready-to-run templates + reusable runtime + SCADA designer + 6 deliverable Skills
+> Offline-first productization workspace for industrial dashboards · 33 ready-to-run templates + reusable runtime + SCADA designer + 7 deliverable Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | Entry | Preview |
 |------|------|
-| **Showcase landscape entry (All 32 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase landscape entry (All 33 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA scenario designer** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>Expand: All 32 scenario categories & screenshots</b></summary>
+<summary><b>Expand: All 33 scenario categories & screenshots</b></summary>
+
+### High-Efficiency Sedimentation & UV Disinfection · 2.5D SCADA HMI (Latest New)
+
+| Scenario | File | Preview |
+|------|------|------|
+| 33 High-Efficiency Sedimentation & UV Disinfection 2.5D HMI | `scenarios/water-treatment/33-高效沉淀池及紫外消毒渠2.5D组态HMI.html` | ![33](docs/screenshots/33-high-sed-uv-25d.png) |
 
 ### Chemical Dosing & Chlorination · DWG-to-2.5D SCADA HMI (Latest New)
 
@@ -166,6 +172,20 @@ open apps/scada-designer/index.html
 ---
 
 ## Scenario details
+
+### 33 High-Efficiency Sedimentation & UV Disinfection 2.5D HMI (Latest New)
+- **Engineering Basis**: Built from process CAD drawings and I&C equipment schedules using `scada-25d-builder` 2.5D SCADA conventions (all runtime data are simulated client-side with project identifiers removed).
+- **Capabilities**: Covers **Rapid Mixing Tank → Dual Flocculation Basins → Dual High-Efficiency Sedimentation Tanks (Central Drive Thickener Scraper + 60° Lamella Settlers + Skimmers) → 6 Sludge Return/Waste Screw Pumps → 12-Module UV Channel & Parshall Flume → Reclaimed Water & Constant-Pressure Pumps**; supports zoned fly-to views, pump standby switchover, high-mud interlocks, and offline mode.
+- **File**: `scenarios/water-treatment/33-高效沉淀池及紫外消毒渠2.5D组态HMI.html`
+
+<details>
+<summary>Multi-view & closeup screenshots (33)</summary>
+
+| Full Plant Overview | 1# High-Eff Sed Closeup | UV Channel Closeup | Pump Fault Switchover |
+|---|---|---|---|
+| ![33 main](docs/screenshots/33-high-sed-uv-25d.png) | ![33 sed1](docs/screenshots/states/33-sed1-closeup.png) | ![33 uv](docs/screenshots/states/33-uv-closeup.png) | ![33 fault](docs/screenshots/states/33-fault-switch.png) |
+
+</details>
 
 ### 32 WWTP Chemical Dosing & Chlorination 2.5D HMI
 - **Engineering Basis**: Built directly from the dosing house process CAD layout, equipment schedule, and I&C instrument list, following `scada-25d-builder` 2.5D SCADA visual & simulation conventions.

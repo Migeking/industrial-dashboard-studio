@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> 工业大屏产品化工作区 · 32 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 6 个可交付 Skill
+> 工业大屏产品化工作区 · 33 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 7 个可交付 Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | 入口 | 预览 |
 |------|------|
-| **Showcase 横屏互动入口 (32 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase 横屏互动入口 (33 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA 场景设计器** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>展开查看 32 套场景全量分类与截图</b></summary>
+<summary><b>展开查看 33 套场景全量分类与截图</b></summary>
+
+### 高效沉淀池及紫外消毒渠 · CAD 工艺 2.5D 组态 HMI（最新上线）
+
+| 场景 | 文件 | 预览 |
+|------|------|------|
+| 33 高效沉淀池及紫外消毒渠 2.5D 组态 HMI | `scenarios/water-treatment/33-高效沉淀池及紫外消毒渠2.5D组态HMI.html` | ![33](docs/screenshots/33-high-sed-uv-25d.png) |
 
 ### 加药加氯间 · DWG 竣工图转 2.5D 组态 HMI（最新上线）
 
@@ -167,6 +173,20 @@ open apps/scada-designer/index.html
 ---
 
 ## 场景详解
+
+### 33 高效沉淀池及紫外消毒渠 2.5D 组态 HMI（最新上线）
+- **工程来源与架构**：对照高效沉淀池及紫外消毒渠工艺 CAD 图纸与自控设备清册，采用 `scada-25d-builder` 2.5D 组态视觉规范构建（全部运行数据为前端模拟仿真，已去除项目专有标识）。
+- **核心能力**：完整呈现**混合池（PAC投加）→ 1#/2# 絮凝反应池（带反应筒与加药环管）→ 1#/2# 高效沉淀池（中心传动浓缩刮泥机 + 60°斜管沉淀区 + 电动撇渣器）→ 6台污泥回流及剩余排泥螺杆泵 → 紫外消毒渠（12模块96灯管）与巴氏计量槽 → 中水及恒压供水泵组**；支持按混凝絮凝/1#高沉/2#高沉/污泥泵/紫外渠/中水区视角飞镜、污泥回流泵故障自动切换、高泥位排泥联动与离线模式。
+- **文件**：`scenarios/water-treatment/33-高效沉淀池及紫外消毒渠2.5D组态HMI.html`
+
+<details>
+<summary>查看 33 多视角与特写截图</summary>
+
+| 全工段总览 | 1#高沉池特写 | 紫外消毒渠特写 | 污泥泵故障切换 |
+|---|---|---|---|
+| ![33 main](docs/screenshots/33-high-sed-uv-25d.png) | ![33 sed1](docs/screenshots/states/33-sed1-closeup.png) | ![33 uv](docs/screenshots/states/33-uv-closeup.png) | ![33 fault](docs/screenshots/states/33-fault-switch.png) |
+
+</details>
 
 ### 32 污水厂加药加氯间 2.5D 组态 HMI
 - **工程来源与架构**：依据加药间工艺平面图、设备一览表及自控设备清册构建，采用 `scada-25d-builder` 2.5D 组态视觉规范与台账仿真架构。

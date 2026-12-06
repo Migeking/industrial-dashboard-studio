@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高效沉淀池及紫外消毒渠 · 2.5D 组态 HMI</title>
+<style>
+:root {
+  --navy: #12346b;
+  --ink: #1b3460;
+  --ink-2: #4a5d7a;
+  --blue: #1d6ee6;
+  --blue-d: #0b4fc0;
+  --line: #d7e3f1;
+  --panel: rgba(255, 255, 255, 0.88);
+  --bg: #e4edf6;
+  --ok: #17955d;
+  --warn: #d97706;
+  --danger: #d23a3f;
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --num: "DIN Alternate", "Bahnschrift", "Consolas", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; font-family: var(--font); color: var(--ink); }
+button { font-family: inherit; }
+
+#viewport { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 30%, #f1f6fc, #dbe6f2); }
+#screen {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  transform-origin: 0 0; overflow: hidden;
+  background: linear-gradient(180deg, #eaf2fa 0%, #e4edf6 48%, #dde8f3 100%);
+}
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; outline: none; }
+#labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+
+/* ---------------- 顶栏 ---------------- */
+#header {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 74px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.74) 72%, rgba(255,255,255,0) 100%);
+  z-index: 5;
+}
+.hd-left { display: flex; align-items: center; gap: 12px; padding-left: 24px; width: 640px; }
+.brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #2a7ff0, #0b4fc0); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; box-shadow: 0 3px 8px rgba(16,80,190,.25); }
+.brand-txt { display: flex; align-items: center; line-height: 1; }
+.brand-txt b { font: 700 17px/1 var(--num); letter-spacing .8px; color: var(--navy); }
+.brand-txt b span { margin-left: 4px; font-weight: 600; color: var(--blue); }
+.brand-txt em { position: relative; margin-left: 10px; padding-left: 10px; font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--ink-2); }
+.brand-txt em::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 14px; margin-top: -7px; background: #b9c8dc; }
+.hd-sep { flex: none; width: 1px; height: 30px; background: linear-gradient(#0000, #9db4d3, #0000); }
+.plc-group { display: flex; gap: 8px; white-space: nowrap; }
+.plc {
+  display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 4px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; font-size: 12px; color: var(--ink-2);
+  box-shadow: 0 2px 6px rgba(30,80,150,.08);
+}
+.plc b { font-size: 11px; color: #fff; background: linear-gradient(#2c7be5, #1557c2); border-radius: 10px; padding: 2px 8px; font-weight: 600; }
+.plc .dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 3px rgba(229,72,77,.18); }
+.plc.ok .dot { background: #22b573; box-shadow: 0 0 0 3px rgba(34,181,115,.2); }
+.plc.ok span { color: var(--ok); font-weight: 600; }
+.plc span { color: var(--danger); font-weight: 600; }
+.plc.cpu b { background: linear-gradient(#5a6f8f, #3b4e6c); }
+.cpu-bar { width: 44px; height: 8px; border-radius: 4px; background: #e6edf5; overflow: hidden; }
+.cpu-bar i { display: block; height: 100%; background: linear-gradient(90deg, #22b573, #7bd88f); border-radius: 4px; transition: width .4s; }
+
+.hd-title { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+.title-plate {
+  position: relative; width: 690px; height: 62px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #2a7ff0 0%, #0f55c8 55%, #0a43a8 100%);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  box-shadow: inset 0 -2px 0 rgba(255,255,255,.4);
+}
+.title-plate::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: 3px; height: 2px;
+  background: linear-gradient(90deg, transparent, #8fe3ff, #ffffff, #8fe3ff, transparent);
+}
+.title-plate h1 {
+  position: relative; margin: 0; color: #fff; font-size: 26px; font-weight: 700; letter-spacing: 2.5px;
+  text-shadow: 0 2px 6px rgba(0,30,90,.45);
+}
+.hd-right { display: flex; align-items: center; gap: 12px; padding-right: 26px; width: 640px; justify-content: flex-end; }
+.q-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 14px;
+  background: rgba(255,255,255,.92); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-2);
+}
+.q-badge b { color: var(--blue-d); }
+.hd-time { font-family: var(--num); font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: .5px; }
+.hd-user {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: 16px; background: rgba(255,255,255,.92); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: var(--ink);
+}
+
+/* ---------------- 导航栏 ---------------- */
+#nav {
+  position: absolute; left: 14px; right: 14px; top: 76px; height: 42px; z-index: 5;
+  display: flex; align-items: center; gap: 4px; padding: 0 8px;
+  background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.95); border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(40,90,160,.10); backdrop-filter: blur(8px);
+}
+#nav a {
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; height: 32px;
+  border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; user-select: none; white-space: nowrap; transition: all .15s;
+}
+#nav a:hover { background: rgba(29,110,230,.08); color: var(--blue-d); }
+#nav a.active { background: linear-gradient(180deg, #2a7ff0, #1258cc); color: #fff; box-shadow: 0 2px 8px rgba(18,88,204,.28); }
+.nav-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.switch { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; margin-right: 4px; }
+.switch input { display: none; }
+.switch i { position: relative; width: 38px; height: 20px; border-radius: 10px; background: #cbd5e1; transition: background .2s; }
+.switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.switch input:checked + i { background: #22b573; }
+.switch input:checked + i::after { transform: translateX(18px); }
+.tool-btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px;
+  border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.tool-btn:hover { border-color: var(--blue); color: var(--blue); }
+.tool-btn.warn { color: #b91c1c; border-color: #fecaca; background: #fff5f5; }
+.tool-btn.warn:hover { background: #fee2e2; }
+.tool-btn.primary { background: linear-gradient(180deg, #2a7ff0, #1258cc); color: #fff; border-color: transparent; }
+.tool-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------- 玻璃面板与图例 ---------------- */
+.glass {
+  background: var(--panel); border: 1px solid rgba(255,255,255,.95); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(24,58,110,.12); backdrop-filter: blur(10px);
+}
+.card-hd { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--navy); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.hd-ico { width: 22px; height: 22px; border-radius: 6px; background: rgba(29,110,230,.12); color: var(--blue); display: grid; place-items: center; }
+.hd-ico.red { background: rgba(229,72,77,.14); color: var(--danger); }
+.hd-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+
+#legend-wrap {
+  position: absolute; left: 18px; top: 130px; z-index: 4; display: flex; flex-direction: column; gap: 8px;
+}
+.legend-bar {
+  padding: 7px 14px; display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: var(--ink);
+}
+.lg-title { color: var(--ink-2); font-weight: 700; padding-right: 6px; border-right: 1px solid var(--line); }
+.legend-bar span { display: inline-flex; align-items: center; gap: 5px; }
+.legend-bar i { width: 14px; height: 5px; border-radius: 3px; background: var(--c); display: inline-block; }
+.legend-bar i.dot { width: 9px; height: 9px; border-radius: 50%; }
+
+/* ---------------- 右上运行参数卡 ---------------- */
+#param-card { position: absolute; right: 18px; top: 130px; width: 396px; padding: 12px 14px; z-index: 4; }
+#param-card .fold { margin-left: auto; width: 26px; height: 26px; border-radius: 13px; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; }
+#param-card .fold svg { width: 16px; height: 16px; fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+#param-card.collapsed .fold svg { transform: rotate(180deg); }
+#param-card.collapsed .param-body { display: none; }
+.ptable { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.ptable td { padding: 5px 4px; border-bottom: 1px dashed #e2ecf6; }
+.ptable td.k { color: var(--ink-2); font-weight: 600; }
+.ptable td.v { text-align: right; font-family: var(--num); font-weight: 700; color: var(--navy); }
+.ptable .val { display: inline-block; min-width: 56px; padding: 2px 7px; border-radius: 4px; background: #142a4f; color: #7ce8ff; text-align: right; font-size: 13px; }
+.ptable .val.warn { background: #78350f; color: #fde68a; }
+.ptable .val.alarm { background: #7f1d1d; color: #fecaca; }
+.ptable .unit { margin-left: 5px; font-size: 11px; color: var(--ink-2); font-weight: 600; width: 42px; display: inline-block; text-align: left; }
+#trend-box { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.trend-hd { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+#trendChart { width: 100%; height: 132px; }
+
+/* ---------------- 设备详情卡 ---------------- */
+#detail-card {
+  position: absolute; top: 130px; left: 18px; width: 372px; max-height: 730px; overflow-y: auto;
+  padding: 14px; z-index: 6;
+}
+#detail-card.on-right { left: auto; right: 18px; top: 530px; max-height: 330px; }
+.det-hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.det-tag { padding: 2px 8px; border-radius: 5px; background: #e0edff; color: var(--blue-d); font: 700 12px var(--num); }
+.det-title { font-size: 15px; font-weight: 700; color: var(--navy); flex: 1; }
+.det-pill { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.det-pill.ok { background: #dcfce7; color: #15803d; }
+.det-pill.fault { background: #fee2e2; color: #b91c1c; }
+.det-pill.off { background: #e2e8f0; color: #475569; }
+.det-close { border: 0; background: transparent; font-size: 18px; color: var(--ink-2); cursor: pointer; line-height: 1; }
+.det-sec { margin-top: 10px; }
+.det-sec-title { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.dev-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px;
+  border-radius: 7px; background: rgba(241,246,252,.85); border: 1px solid var(--line); margin-bottom: 6px; font-size: 12px;
+}
+.dev-row b { color: var(--navy); font-family: var(--num); }
+.dev-ops { display: flex; gap: 4px; }
+.mini-btn {
+  height: 24px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--line); background: #fff;
+  font-size: 11px; font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.mini-btn.on { background: var(--blue); color: #fff; border-color: transparent; }
+.mini-btn.run { background: #16a34a; color: #fff; border-color: transparent; }
+.mini-btn.rst { background: #dc2626; color: #fff; border-color: transparent; }
+.mini-btn:disabled { opacity: .45; cursor: not-allowed; }
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+.spec-item { padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,.7); border: 1px solid #e4edf6; }
+.spec-item span { display: block; font-size: 11px; color: var(--ink-2); }
+.spec-item b { color: var(--navy); }
+.lock-note { margin-top: 8px; padding: 7px 9px; border-radius: 6px; background: #fffbeb; border: 1px solid #fde68a; font-size: 11px; color: #92400e; line-height: 1.5; }
+
+/* ---------------- 左下视角条 & 底部报警区 ---------------- */
+#views {
+  position: absolute; left: 18px; bottom: 204px; z-index: 4; padding: 0 12px; height: 40px;
+  display: flex; align-items: center; gap: 7px;
+}
+#views button {
+  height: 28px; padding: 0 11px; border-radius: 14px; border: 1px solid var(--line); background: #fff;
+  font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap;
+}
+#views button.on { color: #fff; border-color: transparent; background: linear-gradient(180deg, #2f86f6, #0f5bd3); }
+
+#footer {
+  position: absolute; left: 18px; right: 18px; bottom: 14px; height: 178px; z-index: 4;
+  display: grid; grid-template-columns: 1fr 340px; gap: 14px;
+}
+.panel { padding: 10px 14px; display: flex; flex-direction: column; min-height: 0; }
+.badge { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; background: #e5484d; color: #fff; font: 700 12px var(--num); }
+.atable { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+.atable th { text-align: left; color: var(--ink-2); font-weight: 700; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.atable td { padding: 5px 6px; border-bottom: 1px dashed #e6eef7; color: var(--ink); }
+.atable td.empty { text-align: center; color: var(--ink-2); padding: 18px; }
+.atable tr { cursor: pointer; }
+.atable tr:hover td { background: rgba(29,110,230,.05); }
+.statusbar { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+.sb-warn { display: inline-flex; align-items: center; gap: 6px; color: var(--danger); font-weight: 600; }
+.sb-warn.ok { color: var(--ok); }
+.sb-warn .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.q-btn {
+  height: 36px; border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--navy);
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s;
+}
+.q-btn:hover { border-color: var(--blue); color: var(--blue); background: #f4f8ff; }
+
+/* ---------------- 三维投影标签 ---------------- */
+.lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
+.lbl.name {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px;
+  background: linear-gradient(180deg, rgba(22,74,162,.92), rgba(14,51,118,.94));
+  color: #fff; font-size: 13px; font-weight: 700; border: 1px solid rgba(135,197,255,.55);
+  box-shadow: 0 4px 12px rgba(10,35,80,.24);
+}
+.lbl.name.sm { font-size: 12px; padding: 3px 8px; }
+.lbl.name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22e58a; box-shadow: 0 0 6px #22e58a; }
+.lbl.name.st-fault::before { background: #ff4d4f; box-shadow: 0 0 8px #ff4d4f; animation: blink .7s infinite; }
+.lbl.name.st-off::before { background: #94a3b8; box-shadow: none; }
+@keyframes blink { 50% { opacity: .3; } }
+
+.lbl.tag {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 5px;
+  background: rgba(16, 36, 68, .88); color: #fff; border: 1px solid rgba(97,201,255,.45);
+  font: 700 12px var(--num); box-shadow: 0 3px 10px rgba(0,0,0,.22);
+}
+.lbl.tag .ic { color: #7ce8ff; font-size: 11px; }
+.lbl.tag .v { color: #ffffff; }
+.lbl.tag .u { color: #9ec5eb; font-size: 11px; }
+.lbl.tag.warn { border-color: #f59e0b; background: rgba(120, 53, 15, .92); }
+.lbl.tag.alarm { border-color: #ef4444; background: rgba(127, 29, 29, .94); }
+
+.lbl.pump {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 10px;
+  background: rgba(255,255,255,.92); border: 1px solid #cbd5e1; color: var(--ink); font: 700 11px var(--num);
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+.lbl.pump::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+.lbl.pump.run::before { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+.lbl.pump.fault::before { background: #dc2626; animation: blink .7s infinite; }
+
+.lbl.flow {
+  padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,.88); border: 1px solid var(--line);
+  color: var(--navy); font-size: 11px; font-weight: 700;
+}
+#screen.far .lbl.pump, #screen.far .lbl.flow, #screen.far .lbl.tag.sec { display: none !important; }
+
+/* ---------------- 全屏仅场景 / 提示 ---------------- */
+#fs-exit {
+  display: none; position: absolute; right: 22px; top: 18px; z-index: 30; height: 34px; padding: 0 14px;
+  border-radius: 17px; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.78);
+  font: 700 13px var(--font); color: var(--ink); cursor: pointer; align-items: center; gap: 6px; opacity: .75;
+}
+#fs-exit:hover { opacity: 1; }
+#fs-exit svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+#screen.only #fs-exit { display: inline-flex; }
+#screen.only #header, #screen.only #nav, #screen.only #footer, #screen.only #legend-wrap, #screen.only #param-card, #screen.only #views, #screen.only #detail-card { display: none !important; }
+
+#tooltip {
+  position: absolute; display: none; pointer-events: none; z-index: 20; min-width: 190px;
+  padding: 9px 12px; border-radius: 8px; background: rgba(15, 34, 66, .93); color: #e2e8f0;
+  border: 1px solid rgba(97,201,255,.45); font-size: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.28);
+}
+#tooltip h4 { margin: 0 0 6px; font-size: 13px; color: #7ce8ff; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 4px; }
+#tooltip .r { display: flex; justify-content: space-between; gap: 14px; line-height: 1.6; }
+#toast {
+  position: absolute; left: 50%; top: 132px; transform: translateX(-50%); z-index: 25;
+  padding: 8px 18px; border-radius: 20px; background: rgba(15, 34, 66, .92); color: #fff;
+  font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="screen" :class="{ far: isFar, only: isOnlyScene }">
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+
+  <header id="header">
+    <div class="hd-left">
+      <div class="brand">
+        <div class="brand-mark">HD</div>
+        <div class="brand-txt"><b>HYDRO<span>SCADA</span></b><em>深度处理</em></div>
+      </div>
+      <span class="hd-sep"></span>
+      <div class="plc-group">
+        <div class="plc" :class="{ ok: sim.demo }"><b>IOT2</b><i class="dot"></i><span>{{ sim.demo ? '通信正常' : '通信失败' }}</span></div>
+        <div class="plc cpu"><b>CPU</b><span class="cpu-bar"><i :style="{ width: cpuPct + '%' }"></i></span></div>
+      </div>
+    </div>
+    <div class="hd-title"><div class="title-plate"><h1>高效沉淀池及紫外消毒渠 · 2.5D HMI</h1></div></div>
+    <div class="hd-right">
+      <span class="q-badge">数据质量: <b>{{ sim.demo ? 'GOOD (模拟仿真)' : 'BAD (离线)' }}</b></span>
+      <span class="hd-time">{{ clockText }}</span>
+      <span class="hd-user">工艺值守</span>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <a v-for="v in viewsList" :key="v.k" :class="{ active: activeView === v.k }" @click="flyView(v.k)">{{ v.label }}</a>
+    <div class="nav-tools">
+      <label class="switch"><input type="checkbox" v-model="sim.demo" @change="onDemoToggle"><i></i><span>演示数据</span></label>
+      <button id="btn-fault" class="tool-btn warn" @click="triggerFault">模拟异常</button>
+      <button id="btn-reset-fault" class="tool-btn" @click="resetFault">故障复位</button>
+      <button id="btn-reset" class="tool-btn" @click="flyView('all')">复位视角</button>
+      <button id="btn-fullscreen" class="tool-btn" @click="toggleFullscreen" title="全屏：只显示模型场景 (F)">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg><span>全屏</span>
+      </button>
+      <button id="btn-export" class="tool-btn primary" @click="exportPNG">导出PNG</button>
+    </div>
+  </nav>
+
+  <div id="legend-wrap">
+    <section class="glass legend-bar">
+      <span class="lg-title">管线图例</span>
+      <span><i style="--c:#4fa3d9"></i>二沉来水/出水</span>
+      <span><i style="--c:#22b573"></i>PAC/PAM加药</span>
+      <span><i style="--c:#b87638"></i>回流/剩余污泥</span>
+      <span><i style="--c:#38bdf8"></i>中水/恒压供水</span>
+    </section>
+    <section class="glass legend-bar">
+      <span class="lg-title">设备状态</span>
+      <span><i class="dot" style="--c:#22e58a"></i>正常</span>
+      <span><i class="dot" style="--c:#ff4d4f"></i>故障报警</span>
+      <span><i class="dot" style="--c:#94a3b8"></i>通信离线</span>
+      <span style="color:var(--ink-2);margin-left:6px">点击 3D 设备查看台账与手/自动控制</span>
+    </section>
+  </div>
+
+  <section id="param-card" class="glass" :class="{ collapsed: paramCollapsed }">
+    <div class="card-hd">
+      <span class="hd-ico"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0 M12 18l4-6"/></svg></span>
+      <span>运行参数 · 混凝絮凝与紫外消毒</span>
+      <button class="fold" @click="toggleFold" title="收起 / 展开"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="param-body">
+      <table class="ptable">
+        <tbody>
+          <tr v-for="row in paramRows" :key="row.k">
+            <td class="k">{{ row.name }}</td>
+            <td class="v"><span class="val" :class="row.cls">{{ row.val }}</span><span class="unit">{{ row.unit }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="trend-box">
+        <div class="trend-hd"><span>巴氏槽流量 &amp; 出水正磷酸盐趋势</span><span>更新时间: {{ lastSeen }}</span></div>
+        <div id="trendChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detail-card" class="glass" v-if="selectedDevGroup" :class="{ 'on-right': detailOnRight }">
+    <div class="det-hd">
+      <span class="det-tag">{{ selectedDevGroup.tag }}</span>
+      <span class="det-title">{{ selectedDevGroup.title }}</span>
+      <span class="det-pill" :class="groupStateClass">{{ groupStateText }}</span>
+      <button class="det-close" @click="selectedDevGroup = null">×</button>
+    </div>
+    <div class="det-sec" v-if="selectedDevGroup.ids.length">
+      <div class="det-sec-title">设备控制（仅手动模式可启停）</div>
+      <div class="dev-row" v-for="id in selectedDevGroup.ids" :key="id">
+        <div>
+          <b>{{ devMeta[id].tag }}</b> {{ devMeta[id].name }}
+          <div style="font-size:11px;color:var(--ink-2)">{{ devPillText(id) }}</div>
+        </div>
+        <div class="dev-ops">
+          <button class="mini-btn" :class="{ on: devState[id].auto }" :disabled="!sim.demo" @click="toggleAuto(id)">{{ devState[id].auto ? '自动' : '手动' }}</button>
+          <button class="mini-btn" :class="{ run: devState[id].run }" :disabled="!sim.demo || devState[id].auto || devState[id].fault" @click="toggleRun(id)">{{ devState[id].run ? '停止' : '启动' }}</button>
+          <button class="mini-btn rst" v-if="devState[id].fault" :disabled="!sim.demo" @click="resetOneFault(id)">复位</button>
+        </div>
+      </div>
+    </div>
+    <div class="det-sec">
+      <div class="det-sec-title">实时测点（模拟）</div>
+      <div class="spec-grid">
+        <div class="spec-item" v-for="r in selectedLiveRows" :key="r[0]">
+          <span>{{ r[0] }}</span><b>{{ r[1] }}</b>
+        </div>
+      </div>
+    </div>
+    <div class="det-sec" v-if="selectedSpecs.length">
+      <div class="det-sec-title">工艺设计铭牌参数</div>
+      <div class="spec-grid">
+        <div class="spec-item" v-for="sp in selectedSpecs" :key="sp[0]">
+          <span>{{ sp[0] }}</span><b>{{ sp[1] }}</b>
+        </div>
+      </div>
+    </div>
+    <div class="lock-note" v-if="selectedLock"><b>联锁说明：</b>{{ selectedLock }}</div>
+  </section>
+
+  <section id="views" class="glass">
+    <span class="lg-title">分区视角</span>
+    <button v-for="v in viewsList" :key="v.k" :class="{ on: activeView === v.k }" @click="flyView(v.k)">{{ v.label }}</button>
+  </section>
+
+  <footer id="footer">
+    <section class="panel glass">
+      <div class="card-hd">
+        <span class="hd-ico red"><svg viewBox="0 0 24 24"><path d="M12 3l9 17H3z M12 10v4 M12 17v.5"/></svg></span>
+        <span>报警与联锁事件</span>
+        <span class="badge">{{ activeAlarmCount }}</span>
+        <span style="margin-left:auto;font-size:11px;color:var(--ink-2)">点击报警行确认</span>
+      </div>
+      <div style="overflow-y:auto;flex:1">
+        <table class="atable">
+          <thead><tr><th style="width:96px">日期</th><th style="width:84px">时间</th><th>事件与联锁信息</th><th style="width:80px">确认</th><th style="width:74px">状态</th></tr></thead>
+          <tbody>
+            <tr v-if="!displayAlarms.length"><td colspan="5" class="empty">暂无报警信息，双系列高沉与紫外消毒运行平稳</td></tr>
+            <tr v-for="a in displayAlarms" :key="a.id" @click="ackAlarm(a)">
+              <td>{{ a.date }}</td>
+              <td>{{ a.time }}</td>
+              <td :style="{ color: a.clr || a.l==='i' ? 'var(--ink)' : '#c62f34', fontWeight: 600 }">{{ a.text }}</td>
+              <td>{{ a.ack ? '已确认' : '未确认' }}</td>
+              <td>{{ a.clr ? '已恢复' : ({ a: '报警中', w: '预警', i: '信息' }[a.l]) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="statusbar">
+        <span class="sb-warn" :class="{ ok: sim.demo }"><i class="dot"></i><span>{{ sim.demo ? 'IOT2 边缘基站及各电控箱（GXAC01~09 / ZWAC01 / HYAC01~02）通信正常。' : '所有现场电控箱通信连接失败。' }}</span></span>
+        <span>数据更新时间: {{ lastSeen }}</span>
+      </div>
+    </section>
+    <section class="panel glass">
+      <div class="card-hd">
+        <span class="hd-ico"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/></svg></span>
+        <span>工况快捷演练</span>
+      </div>
+      <div class="quick-grid">
+        <button class="q-btn" @click="triggerFault">污泥回流泵故障切换</button>
+        <button class="q-btn" @click="simulateHighMud">高泥位及排泥联动</button>
+        <button class="q-btn" @click="resetFault">一键全部复位</button>
+        <button class="q-btn" @click="flyView('all')">回到全工段视角</button>
+      </div>
+      <div style="margin-top:auto;font-size:11px;color:var(--ink-2);line-height:1.5">
+        当前模式：<b>纯前端离线模拟模式</b>（依据深度处理工艺图纸构建，所有运行数据均为模拟值）。
+      </div>
+    </section>
+  </footer>
+
+  <button id="fs-exit" @click="toggleFullscreen"><svg viewBox="0 0 24 24"><path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5"/></svg>退出全屏</button>
+  <div id="tooltip" ref="tooltipEl"></div>
+  <div id="toast" :class="{ show: !!toastMsg }">{{ toastMsg }}</div>
+</div>
+</div>
+
+<script src="../../vendor/vue.global.prod.js"></script>
+<script src="../../vendor/echarts.min.js"></script>
+<script src="../../vendor/three.min.js"></script>
+<script src="../../vendor/OrbitControls.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  function safeInit(fn) {
+    try { fn(); } catch (err) { console.error('[safeInit]', err); }
+  }
+
+  function applyScale() {
+    const el = document.getElementById('screen');
+    if (!el) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.min(vw / 1920, vh / 1080);
+    el.style.transform = `translate(${(vw - 1920 * s) / 2}px, ${(vh - 1080 * s) / 2}px) scale(${s})`;
+  }
+  window.addEventListener('resize', applyScale);
+  applyScale();
+
+  const QS = new URLSearchParams(location.search);
+  const two = n => String(n).padStart(2, '0');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // ==================== 1. 台账与工艺仿真层（纯模拟数据） ====================
+  const DEV = {};
+  const def = (id, o) => (DEV[id] = { id, ...o });
+  const pr = (a, b) => [a, b];
+
+  // 混合池与絮凝反应区
+  def('MIX-1', { kind: 'mot', tag: 'GXAC01', name: '混合搅拌机', spec: [pr('叶轮形式', '4叶片双层 Ø1.2m'), pr('转速 / 功率', '68 rpm · 7.5 kW')], lock: 'PAC 投加点位于混合池，与进水同步联锁' });
+  [1, 2].forEach(i => def('FLOC-' + i, { kind: 'mot', tag: `GXAC0${i + 1}`, name: `${i}#絮凝反应搅拌机`, spec: [pr('反应筒', 'Ø2.0m 含加药环管'), pr('转速 / 功率', '8-22 rpm · 3.0 kW')], lock: '变频调速控制絮凝 G 值，PAM 环管投加点' }));
+
+  // 1# / 2# 高效沉淀池（中心传动浓缩刮泥机 + 撇渣器）
+  [1, 2].forEach(i => {
+    def('SCR-' + i, { kind: 'mot', tag: `GXAC0${i + 3}`, name: `${i}#中心传动浓缩刮泥机`, spec: [pr('池径', 'D=10m 60°斜管 140m²'), pr('转速 / 功率', '0.02-0.15 rpm · 1.1 kW')], lock: '变频调速，带两级扭矩保护开关；配套污泥界面仪 WN0' + i });
+    def('SKM-' + i, { kind: 'mot', tag: `GXAC0${i + 7}`, name: `${i}#电动撇渣器`, spec: [pr('集水槽', '20套 4200×300×350mm'), pr('材质', '不锈钢 304')], lock: '定时或就地远程启停，清除液面浮渣' });
+  });
+
+  // 污泥回流及剩余排泥螺杆泵 (1#系列: GXAC06 1控3, 2#系列: GXAC07 1控3)
+  [1, 2].forEach(s => {
+    ['R1', 'R2', 'W1'].forEach((role, idx) => {
+      const id = `SLP-${s}-${role}`;
+      const isWaste = role === 'W1';
+      def(id, {
+        kind: 'pump',
+        tag: `GXAC0${s + 5}-P${idx + 1}`,
+        name: isWaste ? `${s}#剩余排泥螺杆泵` : `${s}#污泥回流螺杆泵${idx + 1}`,
+        spec: [pr('流量 / 扬程', '30 m³/h · 10 m'), pr('功率', isWaste ? '5.5 kW 工频' : '5.5 kW 变频')],
+        lock: isWaste ? '根据污泥界面仪 WN0' + s + ' 泥位自动启停排泥' : '1 用 1 备变频回流至絮凝反应筒，带干运行保护'
+      });
+    });
+  });
+
+  // 紫外消毒渠 & 巴氏计量槽 (ZWAC01)
+  def('UV-1', { kind: 'uv', tag: 'ZWAC01', name: '紫外线消毒装置', spec: [pr('模块 / 灯管', '12模块 · 96支×320W'), pr('总功率 / 剂量', '30.72 kW · ≥25 mJ/cm²')], lock: '渠深 2.6m，配导流板、固定溢流堰、液压站及水位传感器' });
+
+  // 中水回用泵 & 恒压供水泵组 (HYAC02, HYAC01)
+  [1, 2].forEach(k => def('MW-' + k, { kind: 'pump', tag: `HYAC02-P${k}`, name: `${k}#中水泵`, spec: [pr('流量 / 扬程', '28 m³/h · 74 m'), pr('功率', '15.0 kW')], lock: '1 用 1 备，供斜管底/池顶冲洗及厂区中水' }));
+  [1, 2].forEach(k => def('CP-' + k, { kind: 'pump', tag: `HYAC01-P${k}`, name: `${k}#恒压供水泵`, spec: [pr('流量 / 扬程', '40 m³/h · 40 m'), pr('功率', '11.0 kW 变频')], lock: '1 用 1 备变频恒压，配稳压罐' }));
+
+  const PUMPS = [
+    'MIX-1', 'FLOC-1', 'FLOC-2', 'SCR-1', 'SCR-2', 'SKM-1', 'SKM-2',
+    'SLP-1-R1', 'SLP-1-R2', 'SLP-1-W1', 'SLP-2-R1', 'SLP-2-R2', 'SLP-2-W1',
+    'UV-1', 'MW-1', 'MW-2', 'CP-1', 'CP-2'
+  ];
+
+  const DUTY_PAIRS = [
+    { ids: ['SLP-1-R1', 'SLP-1-R2'], n: 1 },
+    { ids: ['SLP-2-R1', 'SLP-2-R2'], n: 1 },
+    { ids: ['MW-1', 'MW-2'], n: 1 },
+    { ids: ['CP-1', 'CP-2'], n: 1 }
+  ];
+
+  const D = Vue.reactive({});
+  PUMPS.forEach(id => { D[id] = { run: false, fault: false, auto: true, rt: 0 }; });
+  ['MIX-1', 'FLOC-1', 'FLOC-2', 'SCR-1', 'SCR-2', 'UV-1'].forEach(id => { D[id].run = true; });
+
+  const S = Vue.reactive({
+    t: 0,
+    demo: QS.get('demo') !== '0',
+    q_in: 418.5,       // 进水流量 L/s (巴氏计量槽 Q=4.3~630 L/s)
+    mud1: 1.45,        // 1#污泥界面 m (WN01)
+    mud2: 1.38,        // 2#污泥界面 m (WN02)
+    po4: 0.22,         // 正磷酸盐 mg/L (PP01)
+    uv_dose: 31.6,     // 紫外有效剂量 mJ/cm2
+    uv_lvl: 1.72,      // 紫外渠水位 m
+    mw_p: 0.42,        // 恒压中水压力 MPa
+    floc_rpm: 15.2,    // 絮凝搅拌转速 rpm
+    alarms: [],
+    active: {},
+    hist: { t: [], q: [], po4: [] }
+  });
+
+  const run = id => S.demo && D[id].run && !D[id].fault;
+  const LIM = {
+    mud1: [null, null, 2.1, 2.5],
+    mud2: [null, null, 2.1, 2.5],
+    po4: [null, null, 0.40, 0.50],
+    uv_dose: [25.0, 27.0, null, null]
+  };
+  const VAL_FN = { mud1: () => S.mud1, mud2: () => S.mud2, po4: () => S.po4, uv_dose: () => S.uv_dose };
+  const LIM_NAME = { mud1: '1#高沉污泥界面', mud2: '2#高沉污泥界面', po4: '出水正磷酸盐', uv_dose: '紫外消毒剂量' };
+
+  function lvl(k, v) {
+    const m = LIM[k]; if (!m) return '';
+    if ((m[0] != null && v < m[0]) || (m[3] != null && v > m[3])) return 'alarm';
+    if ((m[1] != null && v < m[1]) || (m[2] != null && v > m[2])) return 'warn';
+    return '';
+  }
+
+  function emitAlarm(l, text) {
+    const now = new Date();
+    S.alarms.unshift({
+      id: 'e' + Math.random().toString(36).slice(2, 8),
+      l, text,
+      date: `${now.getFullYear()}/${two(now.getMonth() + 1)}/${two(now.getDate())}`,
+      time: `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`,
+      ack: l === 'i', clr: l === 'i'
+    });
+    if (S.alarms.length > 40) S.alarms.length = 40;
+  }
+
+  function duty(ids, n, want) {
+    const need = want ? n : 0;
+    const cand = ids.filter(i => D[i].auto && !D[i].fault).sort((a, b) => D[a].rt - D[b].rt);
+    const pick = cand.filter(i => D[i].run).slice(0, need);
+    cand.forEach(i => { if (pick.length < need && !pick.includes(i)) pick.push(i); });
+    ids.filter(i => D[i].auto).forEach(i => {
+      const next = pick.includes(i);
+      if (!D[i].run && next && S.t > 2 && ids.some(j => D[j].fault)) {
+        emitAlarm('i', `${DEV[i].tag} ${DEV[i].name}备用自动投运`);
+      }
+      D[i].run = next;
+    });
+  }
+
+  function control() {
+    DUTY_PAIRS.forEach(g => duty(g.ids, g.n, true));
+    // 泥位高时自动启动剩余排泥泵
+    if (D['SLP-1-W1'].auto && !D['SLP-1-W1'].fault) D['SLP-1-W1'].run = S.mud1 > 1.75 ? true : S.mud1 < 1.30 ? false : D['SLP-1-W1'].run;
+    if (D['SLP-2-W1'].auto && !D['SLP-2-W1'].fault) D['SLP-2-W1'].run = S.mud2 > 1.75 ? true : S.mud2 < 1.30 ? false : D['SLP-2-W1'].run;
+    // 撇渣器间歇运行
+    if (D['SKM-1'].auto) D['SKM-1'].run = (Math.floor(S.t / 15) % 2) === 0;
+    if (D['SKM-2'].auto) D['SKM-2'].run = (Math.floor(S.t / 15) % 2) === 1;
+  }
+
+  function evalAlarms() {
+    const nowMap = {};
+    Object.keys(LIM).forEach(k => {
+      const v = VAL_FN[k](), l = lvl(k, v);
+      if (l) {
+        nowMap[k] = {
+          l: l === 'alarm' ? 'a' : 'w',
+          text: `${LIM_NAME[k]} ${LIM[k][0] != null && v < LIM[k][1] ? '偏低' : '偏高'}（${v.toFixed(2)}）`
+        };
+      }
+    });
+    PUMPS.forEach(id => {
+      if (D[id].fault) nowMap['f_' + id] = { l: 'a', text: `${DEV[id].tag} ${DEV[id].name} 故障停机` };
+    });
+    Object.keys(nowMap).forEach(k => {
+      if (!S.active[k]) {
+        const now = new Date();
+        const a = {
+          id: k, ...nowMap[k],
+          date: `${now.getFullYear()}/${two(now.getMonth() + 1)}/${two(now.getDate())}`,
+          time: `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`,
+          ack: false, clr: false
+        };
+        S.alarms.unshift(a);
+        S.active[k] = a;
+      } else {
+        S.active[k].l = nowMap[k].l;
+        S.active[k].text = nowMap[k].text;
+      }
+    });
+    Object.keys(S.active).forEach(k => {
+      if (!nowMap[k]) { S.active[k].clr = true; delete S.active[k]; }
+    });
+  }
+
+  function stepSim(dt) {
+    if (!S.demo) return;
+    S.t += dt;
+    control();
+
+    const k1 = 1 - Math.exp(-dt / 5);
+    S.q_in += (420 + 28 * Math.sin(S.t / 31) - S.q_in) * k1;
+    S.mud1 = clamp(S.mud1 + (0.008 - (run('SLP-1-W1') ? 0.038 : 0)) * dt, 0.9, 2.7);
+    S.mud2 = clamp(S.mud2 + (0.007 - (run('SLP-2-W1') ? 0.036 : 0)) * dt, 0.9, 2.7);
+
+    const tgtPO4 = run('MIX-1') && (run('FLOC-1') || run('FLOC-2')) ? 0.22 + 0.03 * Math.sin(S.t / 22) : 0.48;
+    S.po4 += (tgtPO4 - S.po4) * (1 - Math.exp(-dt / 7));
+
+    const tgtDose = run('UV-1') ? 32.0 + 1.8 * Math.cos(S.t / 17) : 12.0;
+    S.uv_dose += (tgtDose - S.uv_dose) * k1;
+    S.uv_lvl = clamp(1.4 + S.q_in * 0.0008, 1.1, 2.3);
+    S.mw_p = (run('CP-1') || run('CP-2')) ? clamp(0.42 + 0.015 * Math.sin(S.t / 9), 0.35, 0.48) : 0.02;
+    S.floc_rpm = (run('FLOC-1') || run('FLOC-2')) ? +(15.0 + 1.5 * Math.sin(S.t / 14)).toFixed(1) : 0;
+
+    PUMPS.forEach(id => { if (run(id)) D[id].rt += dt; });
+    evalAlarms();
+  }
+
+  if (S.demo) {
+    const warmSec = +(QS.get('warm') || 80);
+    for (let i = 0; i < warmSec * 2; i++) stepSim(0.5);
+    S.alarms.length = 0; S.active = {};
+  }
+
+  // ==================== 2. Three.js 2.5D 组态场景构建（在 Vue 挂载后执行） ====================
+  const PIPE_COLORS = {
+    water: '#4fa3d9',   // 二沉来水/高沉出水
+    dosing: '#22b573',  // PAC/PAM加药
+    sludge: '#b87638',  // 回流/剩余污泥
+    reuse: '#38bdf8'    // 中水/恒压供水
+  };
+
+  const flowTextures = [];
+  const animated = [];
+  const selectables = [];
+  const labelList = [];
+  let canvas, renderer, scene, camera, controls;
+
+  const VIEWS = {
+    all: { target: new THREE.Vector3(11, 1.5, 0), pos: new THREE.Vector3(11, 74, 138) },
+    mix: { target: new THREE.Vector3(-28, 2, 0), pos: new THREE.Vector3(-22, 26, 44) },
+    sed1: { target: new THREE.Vector3(-4, 2, -10), pos: new THREE.Vector3(-2, 30, 32) },
+    sed2: { target: new THREE.Vector3(-4, 2, 10), pos: new THREE.Vector3(-2, 30, 52) },
+    sludge: { target: new THREE.Vector3(-4, 1.5, 22), pos: new THREE.Vector3(-4, 18, 42) },
+    uv: { target: new THREE.Vector3(24, 2, 0), pos: new THREE.Vector3(24, 30, 46) },
+    reuse: { target: new THREE.Vector3(34, 2, 13), pos: new THREE.Vector3(34, 20, 36) }
+  };
+
+  function setViewDirect(k) {
+    if (!camera || !controls) return;
+    const v = VIEWS[k] || VIEWS.all;
+    camera.position.copy(v.pos);
+    controls.target.copy(v.target);
+    controls.update();
+  }
+
+  function init3DScene() {
+    function makeCanvasTex(w, h, draw, repeat = false) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      draw(c.getContext('2d'), w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 4;
+      return t;
+    }
+
+    const gridTex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#eef2f6'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#d3dbe4'; g.lineWidth = 2;
+      for (let i = 0; i <= 8; i++) {
+        const p = i * 32;
+        g.beginPath(); g.moveTo(p, 0); g.lineTo(p, h); g.stroke();
+        g.beginPath(); g.moveTo(0, p); g.lineTo(w, p); g.stroke();
+      }
+    }, true);
+    gridTex.repeat.set(22, 12);
+
+    const flowTexBase = makeCanvasTex(256, 16, (g, w, h) => {
+      const grd = g.createLinearGradient(0, 0, w, 0);
+      grd.addColorStop(0.0, 'rgba(255,255,255,0)');
+      grd.addColorStop(0.55, 'rgba(255,255,255,0)');
+      grd.addColorStop(0.85, 'rgba(255,255,255,0.9)');
+      grd.addColorStop(1.0, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    }, true);
+
+    const lamellaTex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#79b8e3'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#3b82b6'; g.lineWidth = 3;
+      for (let y = 0; y < h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+      for (let x = 0; x < w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    }, true);
+    lamellaTex.repeat.set(4, 3);
+
+    const MAT = {
+      concrete: new THREE.MeshStandardMaterial({ color: '#c4d0dd', roughness: 0.85 }),
+      concreteIn: new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.92 }),
+      grid: new THREE.MeshStandardMaterial({ map: gridTex, roughness: 0.95 }),
+      waterTurq: new THREE.MeshStandardMaterial({ color: '#3b9cd9', transparent: true, opacity: 0.78, roughness: 0.18 }),
+      waterClean: new THREE.MeshStandardMaterial({ color: '#38bdf8', transparent: true, opacity: 0.72, roughness: 0.14 }),
+      lamella: new THREE.MeshStandardMaterial({ map: lamellaTex, roughness: 0.45 }),
+      steel: new THREE.MeshStandardMaterial({ color: '#d0dae5', metalness: 0.55, roughness: 0.28 }),
+      steelD: new THREE.MeshStandardMaterial({ color: '#64748b', metalness: 0.6, roughness: 0.35 }),
+      pump: new THREE.MeshStandardMaterial({ color: '#2a78dc', metalness: 0.45, roughness: 0.32 }),
+      pumpD: new THREE.MeshStandardMaterial({ color: '#174ea6', metalness: 0.5, roughness: 0.35 }),
+      yellow: new THREE.MeshStandardMaterial({ color: '#f2c230', roughness: 0.45 }),
+      uvGlow: new THREE.MeshStandardMaterial({ color: '#4f46e5', emissive: '#3b82f6', emissiveIntensity: 0.65, roughness: 0.2 })
+    };
+
+    function makeBox(w, h, d, mat) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.castShadow = true; m.receiveShadow = true;
+      return m;
+    }
+
+    function makeRectTank(w, h, d, { waterMat = MAT.waterTurq } = {}) {
+      const g = new THREE.Group();
+      const wallT = 0.45;
+      const base = makeBox(w, 0.35, d, MAT.concreteIn); base.position.y = 0.175; g.add(base);
+      const nW = makeBox(w, h, wallT, MAT.concrete); nW.position.set(0, h / 2, -d / 2 + wallT / 2); g.add(nW);
+      const sW = makeBox(w, h, wallT, MAT.concrete); sW.position.set(0, h / 2, d / 2 - wallT / 2); g.add(sW);
+      const wW = makeBox(wallT, h, d - wallT * 2, MAT.concrete); wW.position.set(-w / 2 + wallT / 2, h / 2, 0); g.add(wW);
+      const eW = makeBox(wallT, h, d - wallT * 2, MAT.concrete); eW.position.set(w / 2 - wallT / 2, h / 2, 0); g.add(eW);
+      const water = makeBox(w - wallT * 2.1, h * 0.82, d - wallT * 2.1, waterMat);
+      water.position.y = h * 0.41; g.add(water);
+      return g;
+    }
+
+    function makePump(scale = 1) {
+      const g = new THREE.Group();
+      const skid = makeBox(2.2 * scale, 0.22 * scale, 1.15 * scale, MAT.steelD); skid.position.y = 0.11 * scale; g.add(skid);
+      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.42 * scale, 0.42 * scale, 1.05 * scale, 16), MAT.pump);
+      motor.rotation.z = Math.PI / 2; motor.position.set(-0.38 * scale, 0.65 * scale, 0); motor.castShadow = true; g.add(motor);
+      const volute = new THREE.Mesh(new THREE.CylinderGeometry(0.46 * scale, 0.46 * scale, 0.38 * scale, 16), MAT.pumpD);
+      volute.rotation.z = Math.PI / 2; volute.position.set(0.55 * scale, 0.65 * scale, 0); volute.castShadow = true; g.add(volute);
+      const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.14 * scale, 0.14 * scale, 0.52 * scale, 12), MAT.steel);
+      nozzle.position.set(0.55 * scale, 1.12 * scale, 0); nozzle.castShadow = true; g.add(nozzle);
+      return g;
+    }
+
+    function makePipe(pts, { kind = 'water', r = 0.15, flow = true, actId = null } = {}) {
+      const g = new THREE.Group();
+      const vecs = pts.map(p => new THREE.Vector3(...p));
+      const curve = new THREE.CurvePath();
+      for (let i = 0; i < vecs.length - 1; i++) curve.add(new THREE.LineCurve3(vecs[i], vecs[i + 1]));
+      const geo = new THREE.TubeGeometry(curve, vecs.length * 10, r, 10, false);
+      const mat = new THREE.MeshStandardMaterial({ color: PIPE_COLORS[kind] || '#4fa3d9', metalness: 0.35, roughness: 0.35 });
+      const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh);
+
+      if (flow) {
+        const fTex = flowTexBase.clone(); fTex.needsUpdate = true;
+        fTex.repeat.set(Math.max(2, curve.getLength() * 0.4), 1);
+        const fGeo = new THREE.TubeGeometry(curve, vecs.length * 10, r * 1.12, 10, false);
+        const fMat = new THREE.MeshBasicMaterial({ map: fTex, transparent: true, opacity: 0.9, depthWrite: false });
+        const fMesh = new THREE.Mesh(fGeo, fMat); g.add(fMesh);
+        flowTextures.push({ tex: fTex, mesh: fMesh, kind, actId });
+      }
+      return g;
+    }
+
+    canvas = document.getElementById('gl');
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(1920, 1080, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color('#e3ecf5');
+    scene.fog = new THREE.Fog('#e3ecf5', 220, 520);
+
+    scene.add(new THREE.HemisphereLight('#ffffff', '#a9bcd2', 1.05));
+    const sun = new THREE.DirectionalLight('#fffaf0', 1.85);
+    sun.position.set(-45, 85, 65); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -65, right: 65, top: 45, bottom: -45, near: 5, far: 250 });
+    scene.add(sun);
+
+    camera = new THREE.PerspectiveCamera(22, 1920 / 1080, 1, 900);
+    controls = new THREE.OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.08;
+    controls.maxPolarAngle = Math.PI * 0.46;
+    controls.minDistance = 24; controls.maxDistance = 175;
+    setViewDirect(QS.get('view') || 'all');
+
+    const floor = makeBox(98, 0.5, 56, MAT.grid);
+    floor.position.set(4, -0.25, 0); floor.receiveShadow = true; scene.add(floor);
+
+    const regSel = (group, title, tag, ids, rowsFn, specs = [], lock = '') => {
+      group.traverse(c => { if (c.isMesh) c.userData.selRoot = group; });
+      const rec = { group, title, tag, ids, rowsFn, specs, lock };
+      group.userData.selRec = rec;
+      selectables.push(rec);
+      return rec;
+    };
+    const labelContainer = document.getElementById('labels');
+    const addLabel = (kind, text, pos, extra = {}) => {
+      const el = document.createElement('div');
+      el.className = 'lbl ' + kind + (extra.sm ? ' sm' : '') + (extra.sec ? ' sec' : '');
+      if (kind === 'tag') el.innerHTML = `<span class="ic">${extra.ic || ''}</span><span class="v">--</span><span class="u">${extra.unit || ''}</span>`;
+      else el.textContent = text;
+      labelContainer.appendChild(el);
+      const rec = { kind, text, pos: new THREE.Vector3(...pos), el, ...extra };
+      labelList.push(rec);
+      return rec;
+    };
+
+    // --- 1) 混合池（左） ---
+    const mixTank = makeRectTank(7, 4.6, 12);
+    const mixBridge = makeBox(1.8, 0.25, 12.2, MAT.steel); mixBridge.position.y = 4.7; mixTank.add(mixBridge);
+    const mixMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.9, 16), MAT.pumpD);
+    mixMotor.position.y = 5.25; mixTank.add(mixMotor);
+    const mixBlade = makeBox(1.4, 0.1, 0.2, MAT.yellow); mixBlade.position.y = 5.75; mixTank.add(mixBlade);
+    animated.push({ update: (t, dt) => { if (run('MIX-1')) mixBlade.rotation.y += dt * 6.5; } });
+    mixTank.position.set(-32, 0, 0); scene.add(mixTank);
+    regSel(mixTank, '混合池 (PAC混凝)', 'GXAC01', ['MIX-1'], () => [['进水流量', S.demo ? S.q_in.toFixed(1) + ' L/s' : '--'], ['搅拌机', D['MIX-1'].run ? '68 rpm 运行' : '停止']], DEV['MIX-1'].spec, DEV['MIX-1'].lock);
+    addLabel('name', '混合池', [-32, 7.2, 0]);
+
+    // 二沉来水 D820x9 & PAC 加药管
+    scene.add(makePipe([[-44, 3.0, 0], [-35.5, 3.0, 0]], { kind: 'water', r: 0.45 }));
+    addLabel('flow', 'D820×9 自二沉池来水', [-41, 4.5, 0]);
+    scene.add(makePipe([[-32, 5.2, -11], [-32, 5.2, -2], [-32, 3.8, -2]], { kind: 'dosing', r: 0.14 }));
+    addLabel('flow', 'DN25 PAC加药', [-32, 6.2, -8], { sec: true });
+
+    // --- 2) 1# / 2# 絮凝反应池 + 1# / 2# 高效沉淀池（双系列） ---
+    [1, 2].forEach(series => {
+      const zCenter = series === 1 ? -10 : 10;
+      // 絮凝反应池 (带导流反应筒 + 搅拌器)
+      const flocTank = makeRectTank(9, 4.6, 13);
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 3.8, 24, 1, true), MAT.steel);
+      tube.position.y = 2.4; flocTank.add(tube);
+      const bridge = makeBox(1.8, 0.25, 13.2, MAT.steel); bridge.position.y = 4.7; flocTank.add(bridge);
+      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.45, 0.85, 16), MAT.pumpD);
+      motor.position.y = 5.2; flocTank.add(motor);
+      const blade = makeBox(1.6, 0.1, 0.22, MAT.yellow); blade.position.y = 5.68; flocTank.add(blade);
+      animated.push({ update: (t, dt) => { if (run('FLOC-' + series)) blade.rotation.y += dt * 2.5; } });
+      flocTank.position.set(-21, 0, zCenter); scene.add(flocTank);
+      regSel(flocTank, `${series}# 絮凝反应池`, `GXAC0${series + 1}`, [`FLOC-${series}`], () => [['搅拌转速', S.demo ? S.floc_rpm + ' rpm' : '--'], ['加药环管', 'DN32 PAM']], DEV[`FLOC-${series}`].spec, DEV[`FLOC-${series}`].lock);
+      addLabel('name', `${series}#絮凝池`, [-21, 6.8, zCenter], { sm: true });
+      scene.add(makePipe([[-21, 5.0, zCenter - 4], [-21, 3.8, zCenter]], { kind: 'dosing', r: 0.12 }));
+
+      // 高效沉淀池 (中心传动浓缩刮泥机 + 60度斜管沉淀区 + 电动撇渣器)
+      const sedTank = makeRectTank(20, 4.6, 13, { waterMat: MAT.waterClean });
+      // 60°斜管区贴图块
+      const lam = makeBox(10.5, 0.6, 11.8, MAT.lamella); lam.position.set(4.0, 3.5, 0); sedTank.add(lam);
+      // 中心传动浓缩刮泥机桁架
+      const scrRing = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.2, 28, 1, true), MAT.steelD);
+      scrRing.position.set(-4.2, 3.6, 0); sedTank.add(scrRing);
+      const scrArm = makeBox(8.2, 0.22, 0.55, MAT.steel); scrArm.position.set(-4.2, 4.75, 0); sedTank.add(scrArm);
+      animated.push({ update: (t, dt) => { if (run('SCR-' + series)) scrArm.rotation.y += dt * 0.35; } });
+      sedTank.position.set(-4, 0, zCenter); scene.add(sedTank);
+      regSel(sedTank, `${series}# 高效沉淀池 (浓缩+斜管)`, `GXAC0${series + 3}`, [`SCR-${series}`, `SKM-${series}`], () => [
+        ['污泥界面', S.demo ? S['mud' + series].toFixed(2) + ' m' : '--'],
+        ['斜管面积', '140 m² (60°)']
+      ], DEV[`SCR-${series}`].spec, DEV[`SCR-${series}`].lock);
+      addLabel('name', `${series}#高效沉淀池`, [-4, 7.6, zCenter + 1.5]);
+      addLabel('tag', '', [-4, 5.2, zCenter + 4.8], { ic: '泥位', key: `mud${series}`, unit: 'm' });
+
+      // 混合 -> 絮凝 -> 高沉 联络管
+      scene.add(makePipe([[-28.5, 3.2, 0], [-28.5, 3.2, zCenter], [-25.5, 3.2, zCenter]], { kind: 'water', r: 0.32 }));
+      scene.add(makePipe([[-16.5, 3.2, zCenter], [-14.0, 3.2, zCenter]], { kind: 'water', r: 0.34 }));
+      // 高沉 -> 紫外消毒渠 出水联络管
+      scene.add(makePipe([[6.0, 3.4, zCenter], [14.0, 3.4, zCenter], [14.0, 3.4, 0]], { kind: 'water', r: 0.34 }));
+    });
+
+    // --- 3) 污泥回流及剩余排泥螺杆泵组 (6台，前后排两侧) ---
+    [1, 2].forEach(series => {
+      const zPump = series === 1 ? -20 : 20;
+      const xList = [-9, -4, 1];
+      const roles = ['R1', 'R2', 'W1'];
+      xList.forEach((px, idx) => {
+        const id = `SLP-${series}-${roles[idx]}`;
+        const pm = makePump(0.85); pm.position.set(px, 0, zPump); pm.rotation.y = series === 1 ? Math.PI / 2 : -Math.PI / 2; scene.add(pm);
+        regSel(pm, DEV[id].name, DEV[id].tag, [id], () => [['状态', D[id].run ? '运行中' : '待机'], ['流量', '30 m³/h']], DEV[id].spec, DEV[id].lock);
+        addLabel('pump', roles[idx] === 'W1' ? `${series}#排泥` : `${series}#回流${idx + 1}`, [px, 1.9, zPump + (series === 1 ? -2.2 : 2.2)], { pid: id });
+        if (roles[idx] !== 'W1') {
+          scene.add(makePipe([[px, 0.9, zPump], [px, 2.2, zPump], [-21, 2.2, zPump], [-21, 2.2, series === 1 ? -10 : 10]], { kind: 'sludge', r: 0.14, actId: id }));
+        } else {
+          scene.add(makePipe([[px, 0.9, zPump], [px, 2.0, zPump], [px, 2.0, zPump + (series === 1 ? -5 : 5)]], { kind: 'sludge', r: 0.14, actId: id }));
+        }
+      });
+    });
+    addLabel('flow', 'D159×4.5 剩余排泥至总图', [1, 3.0, 24], { sec: true });
+
+    // --- 4) 紫外消毒渠及巴氏计量槽 (右) ---
+    const uvChannel = makeRectTank(20, 3.2, 7.5, { waterMat: MAT.waterClean });
+    // 12组紫外灯架发光模块
+    for (let i = -7; i <= 3; i += 2.2) {
+      const mod = makeBox(0.35, 1.6, 5.8, MAT.uvGlow);
+      mod.position.set(i, 1.8, 0);
+      uvChannel.add(mod);
+    }
+    // 巴氏计量槽喉道收窄区
+    const parshall = makeBox(3.5, 2.4, 2.4, MAT.steelD); parshall.position.set(7.5, 1.4, 0); uvChannel.add(parshall);
+    uvChannel.position.set(24, 0, 0); scene.add(uvChannel);
+    regSel(uvChannel, '紫外消毒渠及巴氏计量槽', 'ZWAC01', ['UV-1'], () => [
+      ['有效剂量', S.demo ? S.uv_dose.toFixed(1) + ' mJ/cm²' : '--'],
+      ['巴氏槽流量', S.demo ? S.q_in.toFixed(1) + ' L/s' : '--'],
+      ['渠道水位', S.demo ? S.uv_lvl.toFixed(2) + ' m' : '--']
+    ], DEV['UV-1'].spec, DEV['UV-1'].lock);
+    addLabel('name', '紫外消毒渠 · 巴氏槽', [24, 5.8, 0]);
+    addLabel('tag', '', [20, 4.0, 4.2], { ic: 'UV', key: 'uv_dose', unit: 'mJ/cm²' });
+    addLabel('tag', '', [29.5, 4.0, 4.2], { ic: 'Q', key: 'q_in', unit: 'L/s' });
+    addLabel('tag', '', [13, 4.6, 0], { ic: 'PO4', key: 'po4', unit: 'mg/L' });
+
+    scene.add(makePipe([[34, 2.2, 0], [43, 2.2, 0]], { kind: 'water', r: 0.42 }));
+    addLabel('flow', 'D820×9 达标出水至排放口', [40, 3.6, 0]);
+
+    // --- 5) 中水泵 & 恒压供水泵组 (右下) ---
+    [1, 2].forEach(k => {
+      const id = 'MW-' + k;
+      const pm = makePump(0.9); pm.position.set(20 + k * 4.5, 0, 13.5); scene.add(pm);
+      regSel(pm, DEV[id].name, DEV[id].tag, [id], () => [['流量 / 扬程', '28 m³/h · 74 m'], ['功率', '15.0 kW']], DEV[id].spec, DEV[id].lock);
+      addLabel('pump', `中水${k}#`, [20 + k * 4.5, 2.1, 13.5], { pid: id });
+      scene.add(makePipe([[20 + k * 4.5, 1.0, 13.5], [20 + k * 4.5, 2.6, 13.5], [-4, 2.6, 13.5]], { kind: 'reuse', r: 0.13, actId: id }));
+    });
+    [1, 2].forEach(k => {
+      const id = 'CP-' + k;
+      const pm = makePump(0.85); pm.position.set(31 + k * 4.2, 0, 13.5); scene.add(pm);
+      regSel(pm, DEV[id].name, DEV[id].tag, [id], () => [['供水压力', S.demo ? S.mw_p.toFixed(2) + ' MPa' : '--'], ['功率', '11.0 kW']], DEV[id].spec, DEV[id].lock);
+      addLabel('pump', `恒压${k}#`, [31 + k * 4.2, 2.0, 13.5], { pid: id });
+    });
+    addLabel('name', '中水及恒压供水区', [30, 4.8, 13.5], { sm: true });
+    addLabel('tag', '', [36, 3.2, 18.2], { ic: 'P', key: 'mw_p', unit: 'MPa', sec: true });
+  }
+
+  // ==================== 3. Vue 3 UI 状态与交互 ====================
+  const { createApp, ref, computed, onMounted } = Vue;
+  let trendChart = null;
+
+  createApp({
+    setup() {
+      const sim = S;
+      const devState = D;
+      const devMeta = DEV;
+      const activeView = ref(QS.get('view') || 'all');
+      const paramCollapsed = ref(false);
+      const isFar = ref(false);
+      const isOnlyScene = ref(false);
+      const selectedDevGroup = ref(null);
+      const clockText = ref('');
+      const lastSeen = ref('--:--:--');
+      const cpuPct = ref(24);
+      const toastMsg = ref('');
+      const tooltipEl = ref(null);
+
+      const viewsList = [
+        { k: 'all', label: '全工段总览' },
+        { k: 'mix', label: '混合与絮凝' },
+        { k: 'sed1', label: '1#高沉池' },
+        { k: 'sed2', label: '2#高沉池' },
+        { k: 'sludge', label: '污泥回流泵' },
+        { k: 'uv', label: '紫外消毒渠' },
+        { k: 'reuse', label: '中水供水区' }
+      ];
+
+      function toast(msg) {
+        toastMsg.value = msg;
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toastMsg.value = ''; }, 2400);
+      }
+
+      function flyView(k) {
+        activeView.value = k;
+        const v = VIEWS[k] || VIEWS.all;
+        const p0 = camera.position.clone(), t0 = controls.target.clone();
+        const start = performance.now(), dur = 750;
+        function anim(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          camera.position.lerpVectors(p0, v.pos, e);
+          controls.target.lerpVectors(t0, v.target, e);
+          controls.update();
+          if (p < 1) requestAnimationFrame(anim);
+        }
+        requestAnimationFrame(anim);
+      }
+
+      const paramRows = computed(() => [
+        { k: 'q_in', name: '巴氏计量槽瞬时流量', val: sim.demo ? sim.q_in.toFixed(1) : '--', unit: 'L/s', cls: '' },
+        { k: 'floc', name: '絮凝反应搅拌机转速', val: sim.demo ? sim.floc_rpm.toFixed(1) : '--', unit: 'rpm', cls: '' },
+        { k: 'mud1', name: '1#高沉池污泥界面 (WN01)', val: sim.demo ? sim.mud1.toFixed(2) : '--', unit: 'm', cls: sim.demo ? lvl('mud1', sim.mud1) : '' },
+        { k: 'mud2', name: '2#高沉池污泥界面 (WN02)', val: sim.demo ? sim.mud2.toFixed(2) : '--', unit: 'm', cls: sim.demo ? lvl('mud2', sim.mud2) : '' },
+        { k: 'po4', name: '出水正磷酸盐 (PP01)', val: sim.demo ? sim.po4.toFixed(2) : '--', unit: 'mg/L', cls: sim.demo ? lvl('po4', sim.po4) : '' },
+        { k: 'uv', name: '紫外线有效杀菌剂量', val: sim.demo ? sim.uv_dose.toFixed(1) : '--', unit: 'mJ/cm²', cls: sim.demo ? lvl('uv_dose', sim.uv_dose) : '' }
+      ]);
+
+      const displayAlarms = computed(() => sim.demo ? sim.alarms.slice(0, 6) : []);
+      const activeAlarmCount = computed(() => sim.demo ? sim.alarms.filter(a => !a.clr && a.l !== 'i').length : 0);
+
+      const detailOnRight = computed(() => {
+        if (!selectedDevGroup.value) return false;
+        return selectedDevGroup.value.group.position.x < 0;
+      });
+      const groupStateClass = computed(() => {
+        if (!sim.demo) return 'off';
+        if (selectedDevGroup.value?.ids.some(i => devState[i]?.fault)) return 'fault';
+        return 'ok';
+      });
+      const groupStateText = computed(() => ({ ok: '运行正常', fault: '故障报警', off: '离线' }[groupStateClass.value]));
+      const selectedLiveRows = computed(() => selectedDevGroup.value ? selectedDevGroup.value.rowsFn() : []);
+      const selectedSpecs = computed(() => selectedDevGroup.value?.specs || []);
+      const selectedLock = computed(() => selectedDevGroup.value?.lock || '');
+
+      function devPillText(id) {
+        if (!sim.demo) return '离线';
+        return (devState[id].fault ? '故障' : devState[id].run ? '运行中' : '停止') + ' · ' + (devState[id].auto ? '自动' : '手动');
+      }
+      function toggleAuto(id) {
+        devState[id].auto = !devState[id].auto;
+        toast(`${DEV[id].tag} 已切为${devState[id].auto ? '自动' : '手动'}模式`);
+      }
+      function toggleRun(id) {
+        if (devState[id].auto || devState[id].fault) return;
+        devState[id].run = !devState[id].run;
+        toast(`${DEV[id].tag} 手动${devState[id].run ? '启动' : '停止'}`);
+      }
+      function resetOneFault(id) {
+        devState[id].fault = false;
+        control(); evalAlarms();
+        toast(`${DEV[id].tag} 故障已复位`);
+      }
+
+      function onDemoToggle() {
+        if (sim.demo) {
+          for (let i = 0; i < 40; i++) stepSim(0.5);
+          toast('已恢复模拟仿真数据');
+        } else {
+          toast('已切换为通信离线状态');
+        }
+      }
+
+      function triggerFault() {
+        if (!sim.demo) sim.demo = true;
+        const id = ['SLP-1-R1', 'SLP-1-R2', 'MW-1', 'CP-1'].find(i => run(i)) || 'SLP-1-R1';
+        devState[id].fault = true;
+        devState[id].run = false;
+        control(); evalAlarms();
+        toast(`${DEV[id].tag} 模拟故障，备用泵自动投运`);
+      }
+
+      function simulateHighMud() {
+        if (!sim.demo) sim.demo = true;
+        sim.mud1 = 2.25;
+        control(); evalAlarms();
+        toast('已模拟 1#高沉高泥位，剩余排泥泵联动启动');
+      }
+
+      function resetFault() {
+        PUMPS.forEach(i => { devState[i].fault = false; });
+        sim.mud1 = 1.45; sim.mud2 = 1.38;
+        sim.alarms.forEach(a => { a.clr = true; a.ack = true; });
+        sim.active = {};
+        control(); evalAlarms();
+        toast('全部故障与报警已复位');
+      }
+
+      function ackAlarm(a) { a.ack = true; }
+      function toggleFold() { paramCollapsed.value = !paramCollapsed.value; }
+
+      function toggleFullscreen() {
+        const el = document.getElementById('screen');
+        if (!document.fullscreenElement) {
+          el?.requestFullscreen?.().catch(() => {});
+          isOnlyScene.value = !isOnlyScene.value;
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+          isOnlyScene.value = false;
+        }
+      }
+
+      function exportPNG() {
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url; a.download = '高效沉淀池及紫外消毒渠_2.5D组态.png';
+        a.click();
+        toast('已导出 1920×1080 场景截图');
+      }
+
+      onMounted(() => {
+        safeInit(() => {
+          init3DScene();
+          const chartEl = document.getElementById('trendChart');
+          if (chartEl && window.echarts) {
+            trendChart = echarts.init(chartEl);
+            trendChart.setOption({
+              grid: { left: 36, right: 34, top: 18, bottom: 22 },
+              tooltip: { trigger: 'axis' },
+              xAxis: { type: 'category', data: [], axisLabel: { fontSize: 10, color: '#4a5d7a' } },
+              yAxis: [
+                { type: 'value', name: 'L/s', nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } },
+                { type: 'value', name: 'PO4', min: 0, max: 0.6, nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } }
+              ],
+              series: [
+                { name: '巴氏槽流量', type: 'line', smooth: true, showSymbol: false, data: [], itemStyle: { color: '#1d6ee6' } },
+                { name: '正磷酸盐', type: 'line', yAxisIndex: 1, smooth: true, showSymbol: false, data: [], itemStyle: { color: '#22b573' } }
+              ]
+            });
+          }
+        });
+
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let downPos = null;
+
+        function pickAt(ev) {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          const hits = raycaster.intersectObjects(scene.children, true);
+          for (const h of hits) {
+            if (h.object.userData.selRoot) return h.object.userData.selRoot.userData.selRec;
+          }
+          return null;
+        }
+
+        canvas.addEventListener('pointerdown', ev => { downPos = { x: ev.clientX, y: ev.clientY }; });
+        canvas.addEventListener('pointerup', ev => {
+          if (!downPos || Math.hypot(ev.clientX - downPos.x, ev.clientY - downPos.y) > 6) return;
+          selectedDevGroup.value = pickAt(ev) || null;
+        });
+        canvas.addEventListener('pointermove', ev => {
+          const rec = pickAt(ev);
+          const tip = tooltipEl.value;
+          if (!tip) return;
+          if (!rec) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return; }
+          canvas.style.cursor = 'pointer';
+          const rect = document.getElementById('screen').getBoundingClientRect();
+          const sx = (ev.clientX - rect.left) / (rect.width / 1920);
+          const sy = (ev.clientY - rect.top) / (rect.height / 1080);
+          tip.style.left = Math.min(1680, sx + 16) + 'px';
+          tip.style.top = Math.min(940, sy + 12) + 'px';
+          tip.innerHTML = `<h4>${rec.title}</h4>` + rec.rowsFn().map(([k, v]) => `<div class="r"><span>${k}</span><b>${v}</b></div>`).join('');
+          tip.style.display = 'block';
+        });
+
+        document.addEventListener('fullscreenchange', () => { isOnlyScene.value = !!document.fullscreenElement; });
+        window.addEventListener('keydown', e => {
+          if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+          if (e.key === 'Escape' && isOnlyScene.value) isOnlyScene.value = false;
+        });
+
+        let lastT = performance.now();
+        function syncUI() {
+          const now = new Date();
+          clockText.value = `${now.getFullYear()}/${two(now.getMonth() + 1)}/${two(now.getDate())}  ${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
+          if (sim.demo) {
+            lastSeen.value = `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
+            cpuPct.value = 21 + Math.round(5 * Math.sin(sim.t / 5));
+          }
+          flowTextures.forEach(ft => { ft.mesh.visible = sim.demo && (!ft.actId || run(ft.actId)); });
+          if (trendChart && sim.demo) {
+            sim.hist.t.push(lastSeen.value);
+            sim.hist.q.push(+sim.q_in.toFixed(1));
+            sim.hist.po4.push(+sim.po4.toFixed(3));
+            if (sim.hist.t.length > 24) { sim.hist.t.shift(); sim.hist.q.shift(); sim.hist.po4.shift(); }
+            trendChart.setOption({ xAxis: { data: sim.hist.t }, series: [{ data: sim.hist.q }, { data: sim.hist.po4 }] });
+          }
+        }
+        syncUI();
+        setInterval(() => {
+          const now = performance.now(), dt = Math.min((now - lastT) / 1000, 1);
+          lastT = now;
+          if (sim.demo && QS.get('freeze') !== '1') stepSim(dt);
+          syncUI();
+        }, 600);
+
+        const proj = new THREE.Vector3();
+        let prevAnim = performance.now();
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const dt = Math.min((now - prevAnim) / 1000, 0.1);
+          prevAnim = now;
+          controls.update();
+          isFar.value = camera.position.distanceTo(controls.target) > 108;
+
+          if (sim.demo) {
+            animated.forEach(a => a.update(now / 1000, dt));
+            flowTextures.forEach(ft => { if (ft.mesh.visible) ft.tex.offset.x -= dt * 0.85; });
+          }
+
+          labelList.forEach(l => {
+            proj.copy(l.pos).project(camera);
+            if (proj.z > 1) { l.el.style.display = 'none'; return; }
+            l.el.style.display = '';
+            l.el.style.left = ((proj.x * 0.5 + 0.5) * 1920) + 'px';
+            l.el.style.top = ((-proj.y * 0.5 + 0.5) * 1080) + 'px';
+            if (l.kind === 'tag') {
+              const v = sim.demo ? sim[l.key] : null;
+              l.el.querySelector('.v').textContent = v != null ? v.toFixed(l.key === 'q_in' || l.key === 'uv_dose' ? 1 : 2) : '--';
+              l.el.classList.remove('warn', 'alarm');
+              const cls = sim.demo && LIM[l.key] ? lvl(l.key, v) : '';
+              if (cls) l.el.classList.add(cls);
+            } else if (l.kind === 'pump') {
+              const d = devState[l.pid];
+              l.el.classList.toggle('run', !!(sim.demo && d?.run && !d?.fault));
+              l.el.classList.toggle('fault', !!(sim.demo && d?.fault));
+            } else if (l.kind === 'name') {
+              l.el.classList.remove('st-ok', 'st-fault', 'st-off');
+              if (!sim.demo) l.el.classList.add('st-off');
+              else if (PUMPS.some(id => devState[id].fault)) l.el.classList.add('st-fault');
+              else l.el.classList.add('st-ok');
+            }
+          });
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      });
+
+      return {
+        sim, devState, devMeta, viewsList, activeView, paramCollapsed, isFar, isOnlyScene,
+        selectedDevGroup, detailOnRight, groupStateClass, groupStateText, selectedLiveRows,
+        selectedSpecs, selectedLock, paramRows, displayAlarms, activeAlarmCount,
+        clockText, lastSeen, cpuPct, toastMsg, tooltipEl,
+        flyView, onDemoToggle, triggerFault, simulateHighMud, resetFault, ackAlarm,
+        toggleFold, toggleFullscreen, exportPNG, devPillText, toggleAuto, toggleRun, resetOneFault
+      };
+    }
+  }).mount('#screen');
+})();
+</script>
+</body>
+</html>
