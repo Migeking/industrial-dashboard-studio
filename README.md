@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> 工业大屏产品化工作区 · 33 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 7 个可交付 Skill
+> 工业大屏产品化工作区 · 34 套离线可运行样板 + 可复用运行时 + SCADA 设计器 + 7 个可交付 Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | 入口 | 预览 |
 |------|------|
-| **Showcase 横屏互动入口 (33 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase 横屏互动入口 (34 套全量)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA 场景设计器** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>展开查看 33 套场景全量分类与截图</b></summary>
+<summary><b>展开查看 34 套场景全量分类与截图</b></summary>
+
+### 双格调节池提升泵站 · 经典上位 SCADA（最新）
+
+| 场景 | 文件 | 预览 |
+|------|------|------|
+| 34 双格调节池经典上位 SCADA | `scenarios/water-treatment/34-双格调节池经典上位SCADA.html` | ![34](docs/screenshots/34-dual-cell-classic-scada.png) |
 
 ### 高效沉淀池及紫外消毒渠 · CAD 工艺 2.5D 组态 HMI（最新上线）
 
@@ -173,6 +179,16 @@ open apps/scada-designer/index.html
 ---
 
 ## 场景详解
+
+### 34 双格调节池提升泵站经典上位 SCADA
+- **工艺布局**：A/B 双格调节池独立液位；每格独立进水与池外卧式提升泵，池壁水下吸入口接泵头轴向入口，泵顶出水经止回阀和隔离阀汇入总管。
+- **交互**：点击设备查看位号；同一泵可比较 A 参数卡片、B 给定反馈同行、C 紧凑操作三版。操作仅改变浏览器演示状态。
+- **演示边界**：参数、状态、变频和布置均是假设；不连现场，不执行液位控制或完整联锁。
+- **文件**：`scenarios/water-treatment/34-双格调节池经典上位SCADA.html`
+
+| 主画面 | 面板 A | 面板 B | 面板 C |
+|---|---|---|---|
+| ![34 主画面](docs/screenshots/34-dual-cell-classic-scada.png) | ![34 A](docs/screenshots/states/34-panel-a.png) | ![34 B](docs/screenshots/states/34-panel-b.png) | ![34 C](docs/screenshots/states/34-panel-c.png) |
 
 ### 33 高效沉淀池及紫外消毒渠 2.5D 组态 HMI（最新上线）
 - **工程来源与架构**：对照高效沉淀池及紫外消毒渠工艺 CAD 图纸与自控设备清册，采用 `scada-25d-builder` 2.5D 组态视觉规范构建（全部运行数据为前端模拟仿真，已去除项目专有标识）。
@@ -620,7 +636,7 @@ apps/
   scada-designer/      # SCADA 场景设计器
 scenarios/
   building-automation/ # 22 智能楼宇自控与空间微气候数字孪生、30 智慧园区多建筑集群运营管控
-  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28,29,31 (水务全流程，含31号全厂工艺总览3D数字孪生)
+  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28,29,31,32,33,34 (水务全流程，含31号全厂工艺总览3D数字孪生)
   predictive-maintenance/ # 02 关键机组预测性维护
   reactor-safety/      # 03 反应釜热失控安全联锁
   process-control/     # 15 连续分离工艺驾驶舱, 23 现场DCS就地控制屏

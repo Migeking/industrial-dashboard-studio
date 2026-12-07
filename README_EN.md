@@ -1,6 +1,6 @@
 # Industrial Dashboard Studio
 
-> Offline-first productization workspace for industrial dashboards · 33 ready-to-run templates + reusable runtime + SCADA designer + 7 deliverable Skills
+> Offline-first productization workspace for industrial dashboards · 34 ready-to-run templates + reusable runtime + SCADA designer + 7 deliverable Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Canvas: 1920×1080](https://img.shields.io/badge/canvas-1920%C3%971080-0ea5e9)](docs/architecture.md)
@@ -36,11 +36,17 @@
 
 | Entry | Preview |
 |------|------|
-| **Showcase landscape entry (All 33 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
+| **Showcase landscape entry (All 34 Scenarios)** `apps/showcase/index.html` | ![showcase](docs/screenshots/showcase.png) |
 | **SCADA scenario designer** `apps/scada-designer/index.html` | ![scada-designer](docs/screenshots/scada-designer.png) |
 
 <details open>
-<summary><b>Expand: All 33 scenario categories & screenshots</b></summary>
+<summary><b>Expand: All 34 scenario categories & screenshots</b></summary>
+
+### Dual-Cell Equalization Basin Pump Station · Classic SCADA
+
+| Scenario | File | Preview |
+|------|------|------|
+| 34 Dual-Cell Equalization Basin Classic SCADA | `scenarios/water-treatment/34-双格调节池经典上位SCADA.html` | ![34](docs/screenshots/34-dual-cell-classic-scada.png) |
 
 ### High-Efficiency Sedimentation & UV Disinfection · 2.5D SCADA HMI (Latest New)
 
@@ -172,6 +178,16 @@ open apps/scada-designer/index.html
 ---
 
 ## Scenario details
+
+### 34 Dual-Cell Equalization Basin Pump Station Classic SCADA
+- **Process layout**: Independent A/B basin levels; each cell has an inlet and an external horizontal pump. The submerged wall suction connects to the axial pump inlet; the top discharge passes a check valve and isolation valve before joining the header.
+- **Interaction**: Select devices for tag details. Compare three faceplate candidates on the same pump: A parameter cards, B aligned setpoint/feedback rows, and C compact controls. Actions change browser demo state only.
+- **Demo boundary**: Process values, equipment state, VFD, and layout are assumptions. No live connection, automatic level control, or complete interlock simulation.
+- **File**: `scenarios/water-treatment/34-双格调节池经典上位SCADA.html`
+
+| Main screen | Panel A | Panel B | Panel C |
+|---|---|---|---|
+| ![34 main](docs/screenshots/34-dual-cell-classic-scada.png) | ![34 A](docs/screenshots/states/34-panel-a.png) | ![34 B](docs/screenshots/states/34-panel-b.png) | ![34 C](docs/screenshots/states/34-panel-c.png) |
 
 ### 33 High-Efficiency Sedimentation & UV Disinfection 2.5D HMI (Latest New)
 - **Engineering Basis**: Built from process CAD drawings and I&C equipment schedules using `scada-25d-builder` 2.5D SCADA conventions (all runtime data are simulated client-side with project identifiers removed).
@@ -609,7 +625,7 @@ apps/
   scada-designer/      # SCADA scenario designer
 scenarios/
   building-automation/ # 22 Intelligent building automation & spatial microclimate twin
-  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28,29,31 (full water chain, incl. 31 Full-Plant 3D Digital Twin Overview)
+  water-treatment/     # 01,04,05,06,07,08,09,10,11,12,13,14,16,17,18,19,20,21,24,25,26,27,28,29,31,32,33,34 (full water chain, incl. 31 Full-Plant 3D Digital Twin Overview)
   predictive-maintenance/ # 02 Critical-unit predictive maintenance
   reactor-safety/      # 03 Reactor safety interlock
   process-control/     # 15 Continuous separation process, 23 Local DCS panel
